@@ -28,3 +28,8 @@ test('parseReply : lieu inconnu ou outil inconnu → pas d\'action', () => {
   assert.equal(parseReply(rep({ id: 'boutique' }, 'supprimer_tout')).action, null);
   assert.equal(parseReply({}).action, null);
 });
+test('voir_fourchette : pas de fourchette pour le musée', () => {
+  assert.ok(!TOOLS.find(t => t.name === 'voir_fourchette').input_schema.properties.id.enum.includes('musee'));
+  assert.equal(parseReply(rep({ id: 'musee' }, 'voir_fourchette')).action, null);
+  assert.deepEqual(parseReply(rep({ id: 'musee' })).action, { type: 'lieu', id: 'musee' });
+});

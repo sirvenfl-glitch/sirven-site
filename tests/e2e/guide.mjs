@@ -28,5 +28,20 @@ await check('IA indisponible : le guide repasse sur le script', async () => {
   await q.getByRole('button', { name: "C'est combien un site ?" }).click(); await q.waitForTimeout(800);
   assert.ok(await q.getByRole('button', { name: 'Oui', exact: true }).isVisible()); assert.ok(await q.getByRole('button', { name: 'Non', exact: true }).isVisible());
   assert.doesNotMatch(await q.locator('#log').innerText(), /503|erreur|error/i) });
+
+const f = await page({ contentType: 'application/json', body: JSON.stringify({ texte: 'Voici la fourchette.', action: { type: 'fourchette', id: 'refonte' } }) });
+await check('fourchette demandée depuis la ville : le formulaire reste affiché', async () => {
+  await f.click('#cta-aide'); await f.waitForTimeout(300);
+  await f.fill('#gtxt', 'Combien pour refaire mon site ?'); await f.press('#gtxt', 'Enter');
+  await f.waitForTimeout(7000); assert.ok(await f.locator('#f-form').count() === 1, 'formulaire absent') });
+
+const d = await page({ contentType: 'application/json', body: JSON.stringify({ texte: 'Bonne question.' }) });
+await check('double envoi rapide : un seul appel', async () => {
+  await d.click('#cta-aide'); await d.waitForTimeout(300);
+  await d.fill('#gtxt', 'un'); await d.evaluate(() => { const f = document.getElementById('gin'); f.requestSubmit(); document.getElementById('gtxt').value = 'deux'; f.requestSubmit() });
+  await d.waitForTimeout(800); assert.equal(d.appels.length, 1) });
+await check('12 questions au plus, puis renvoi vers le contact', async () => {
+  for (let i = 0; i < 13; i++) { await d.fill('#gtxt', 'question ' + i); await d.press('#gtxt', 'Enter'); await d.waitForTimeout(250) }
+  assert.equal(d.appels.length, 12); assert.match(await d.locator('#log').innerText(), /écrire directement/) });
 await check('aucune erreur JS', async () => assert.deepEqual(errs, []));
 await b.close(); console.log(fails ? `${fails} échec(s)` : 'tout passe'); process.exit(fails ? 1 : 0);

@@ -34,10 +34,11 @@ ${works}
 ${ici ? `\nLe visiteur est en ce moment dans le lieu : ${ici.n} (id : ${ici.id}).` : '\nLe visiteur est dans la ville, devant les lieux.'}`;
 }
 
-const idProp = { type: 'object', properties: { id: { type: 'string', enum: IDS } }, required: ['id'], additionalProperties: false };
+const F_IDS = IDS.filter(id => id !== 'musee'); // le musée montre des réalisations : pas de fourchette
+const idProp = ids => ({ type: 'object', properties: { id: { type: 'string', enum: ids } }, required: ['id'], additionalProperties: false });
 export const TOOLS = [
-  { name: 'aller_au_lieu', description: 'Emmène le visiteur au lieu du service qui correspond à son besoin.', input_schema: idProp, strict: true },
-  { name: 'voir_fourchette', description: 'Ouvre la fourchette de prix d\'un service : quelques questions, puis le prix. À utiliser quand le visiteur demande combien ça coûte.', input_schema: idProp, strict: true },
+  { name: 'aller_au_lieu', description: 'Emmène le visiteur au lieu du service qui correspond à son besoin.', input_schema: idProp(IDS), strict: true },
+  { name: 'voir_fourchette', description: 'Ouvre la fourchette de prix d\'un service : quelques questions, puis le prix. À utiliser quand le visiteur demande combien ça coûte.', input_schema: idProp(F_IDS), strict: true },
   { name: 'ouvrir_contact', description: 'Ouvre la page pour écrire à Sirven.', input_schema: { type: 'object', properties: {}, additionalProperties: false }, strict: true },
 ];
 
@@ -59,7 +60,7 @@ export function parseReply(json) {
   if (t) {
     const type = ACTIONS[t.name];
     if (type === 'contact') action = { type };
-    else if (IDS.includes(t.input?.id)) action = { type, id: t.input.id };
+    else if ((type === 'fourchette' ? F_IDS : IDS).includes(t.input?.id)) action = { type, id: t.input.id };
   }
   return { texte, action };
 }

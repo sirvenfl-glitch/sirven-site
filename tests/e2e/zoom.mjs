@@ -43,5 +43,13 @@ await check('iPad paysage : aucune étiquette sous le titre', async () => {
   const h = await q.locator('.hero h1').boundingBox();
   const r = await q.locator('#tags a').evaluateAll(els => els.filter(e => e.style.visibility !== 'hidden').map(e => e.getBoundingClientRect().toJSON()));
   for (const x of r) assert.ok(!overlap(x, h), JSON.stringify(x)) });
+
+const r = await page(devices['iPhone 13']);
+await check('dans une pièce : pincement et ctrl + molette bloqués aussi', async () => {
+  await r.evaluate(() => { location.hash = 'boutique' }); await r.waitForTimeout(3500);
+  assert.equal(await r.evaluate(() => document.body.classList.contains('inside')), true);
+  assert.equal(await r.evaluate(() => getComputedStyle(document.body).touchAction), 'pan-x pan-y');
+  assert.equal(await r.evaluate(() => { const e = new Event('gesturestart', { cancelable: true }); document.dispatchEvent(e); return e.defaultPrevented }), true);
+  assert.equal(await r.evaluate(() => { const e = new WheelEvent('wheel', { deltaY: -40, ctrlKey: true, cancelable: true, bubbles: true }); document.getElementById('inside').dispatchEvent(e); return e.defaultPrevented }), true) });
 await check('aucune erreur JS', async () => assert.deepEqual(errs, []));
 await b.close(); console.log(fails ? `${fails} échec(s)` : 'tout passe'); process.exit(fails ? 1 : 0);

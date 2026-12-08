@@ -39,7 +39,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Onest',sans-serif;-webkit
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .d{font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:-.05em}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-body:not(.inside){touch-action:pan-x pan-y} /* vue ville : un pincement ne zoome jamais la page */
+body{touch-action:pan-x pan-y} /* ville, trajet ou pièce : un pincement ne zoome jamais la page */
 #zoom{position:fixed;z-index:4;right:16px;bottom:76px;display:flex;flex-direction:column;gap:6px;transition:opacity .3s}
 #zoom button{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 8px 20px rgba(20,20,60,.12);font-size:20px;font-weight:600;display:grid;place-items:center}
 #zoom svg{width:18px;height:18px}
@@ -561,8 +561,8 @@ const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);cv.style.cu
  if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside){const i=pick(e.clientX,e.clientY);if(i===NS)openGuide();else if(i===NS+1)location.href='/contact';else if(i>=0)location.hash=NEEDS[i].id;else poke(e.clientX,e.clientY)}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // molette sur la ville, ou pincement au trackpad (ctrl + molette) n'importe où : on zoome la ville, jamais la page
-addEventListener('wheel',e=>{if(inside||trip||(e.target!==cv&&!e.ctrlKey))return;e.preventDefault();zoomT=clampZ(zoomT*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)));clampPan()},{passive:false});
-['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(!inside)e.preventDefault()})); // Safari iOS
+addEventListener('wheel',e=>{if(e.target!==cv&&!e.ctrlKey)return;e.preventDefault();if(inside||trip)return;zoomT=clampZ(zoomT*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)));clampPan()},{passive:false});
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault())); // Safari iOS
 const zoomBy=f=>{zoomT=clampZ(zoomT*f);clampPan()};
 document.getElementById('zoom-in').onclick=()=>zoomBy(1.25);document.getElementById('zoom-out').onclick=()=>zoomBy(1/1.25);
 document.getElementById('zoom-home').onclick=()=>{zoomT=HOMEZ;pan.set(0,0,0)};
@@ -572,18 +572,19 @@ if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},_
 let inside=null,gen=0;const later=(ms,f)=>{const g=++gen;setTimeout(()=>g===gen&&f(),still?0:ms)};
 const insideEl=document.getElementById('inside');
 insideEl.addEventListener('scroll',()=>{const m=insideEl.scrollHeight-insideEl.clientHeight;scrollP=m>0?insideEl.scrollTop/m:0},{passive:true});
+let wantF=null;
 function enter(id){const i=NEEDS.findIndex(n=>n.id===id);if(i<0)return leave();if(inside===id)return;
  if(!inside&&canTrip&&!still){if(trip&&trip.i===i)return;endTrip(false);drive(i).then(ok=>ok&&location.hash.slice(1)===id&&goIn(id,i));return}
  goIn(id,i)}
 function goIn(id,i){const first=!inside;sfx.in();inside=id;sel(i);insideEl.classList.remove('show');
  document.body.classList.add('inside');
  // ponytail: le HTML de la pièce arrive quand la caméra est posée : son premier rendu ne coupe pas le mouvement
- clearTimeout(enter.t);enter.t=setTimeout(()=>{if(inside!==id)return;renderRoom(NEEDS[i]);insideEl.scrollTop=0;scrollP=0;insideEl.classList.add('show')},still?0:first?800:350);
+ clearTimeout(enter.t);enter.t=setTimeout(()=>{if(inside!==id)return;scrollP=0;if(wantF===id){wantF=null;openFourchette(id)}else{renderRoom(NEEDS[i]);insideEl.scrollTop=0}insideEl.classList.add('show')},still?0:first?800:350);
  layout(i);
  if(first){const p=new THREE.Vector3();spots[i].getWorldPosition(p);p.y+=1.4;focusT.copy(p);zoomT=tripZ()}
  later(first?520:0,()=>{focusT.copy(roomOff);zoomT=ROOMZ});
  guideSay(`Vous êtes dans « ${NEEDS[i].n} ». Je peux vous expliquer une étape ou vous aider à remplir le brief.`,true)}
-function leave(){endTrip(false);if(!inside)return;inside=null;clearTimeout(enter.t);insideEl.classList.remove('show');document.body.classList.remove('inside');++gen;
+function leave(){wantF=null;endTrip(false);if(!inside)return;inside=null;clearTimeout(enter.t);insideEl.classList.remove('show');document.body.classList.remove('inside');++gen;
  layout(-1);zoomT=HOMEZ;setStep('ville');sfx.out()}
 const route=()=>{const h=location.hash.slice(1);if(h==='guide'){openGuide();return}h?enter(h):leave()};
 addEventListener('hashchange',route);
@@ -614,7 +615,8 @@ function renderRoom(n){setStep('lieu');document.getElementById('crumb-cur').text
 
 /* ================= LA FOURCHETTE : questions → prix tout de suite → e-mail → devis précis sous 24 h ================= */
 const CONSENT='Vos réponses me sont envoyées par e-mail et rangées dans mon tableau de suivi (Google Sheets). Elles servent uniquement à préparer votre devis et à vous recontacter. Elles ne sont ni revendues ni partagées. Vous pouvez demander leur suppression à tout moment.';
-function openFourchette(id){const n=NEEDS.find(x=>x.id===id);if(!n)return;if(inside!==id){location.hash=id;return setTimeout(()=>openFourchette(id),1800)}
+// ponytail: demandée depuis la ville, la fourchette s'ouvre à l'arrivée dans la pièce, à la place du panneau
+function openFourchette(id){const n=NEEDS.find(x=>x.id===id);if(!n)return;if(!Q_BRIEF[id]){location.hash=id;return}if(inside!==id){wantF=id;location.hash=id;return}
  const t0=Date.now(),ans={},qs=[...Q_BRIEF[id],['activite','Votre activité, en une phrase ?','text']],sansPrix=!fourchette(id,{});
  setStep('fourchette',sansPrix?'Audit offert':form==='phone'?'Fourchette':'Ma fourchette');
  insideEl.innerHTML=`<div class="room-head"><div class="k">${ICON[id]} · ${n.n}</div><h2 class="d">${sansPrix?'Votre audit offert':'Votre fourchette, tout de suite'}</h2><p>${sansPrix?'Deux questions, puis je vous recontacte sous 24 h pour l\'audit.':'Répondez, le prix s\'ajuste. Le devis précis arrive ensuite sous 24 h.'}</p></div>
@@ -786,10 +788,13 @@ function ia(){log.innerHTML='';ch.innerHTML='';
  ["Je veux plus de clients","C'est combien un site ?","Voir vos réalisations"].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>envoyer(t);ch.appendChild(b)});
  gin.hidden=false;gtxt.type='text';gtxt.inputMode='text';gtxt.autocomplete='off';gtxt.value='';gtxt.maxLength=400;gtxt.placeholder='Votre question';
  gin.onsubmit=e=>{e.preventDefault();const v=gtxt.value.trim();if(v)envoyer(v)}}
-async function envoyer(t){if(iaOff)return;ch.innerHTML='';say(t,1);gtxt.value='';hist.push({role:'user',content:t});
+let busy=false;
+async function envoyer(t){if(iaOff||busy)return;ch.innerHTML='';say(t,1);gtxt.value='';
+ if(hist.filter(m=>m.role==='user').length>=12){say(`Pour aller plus loin, le plus simple est d'écrire directement à Sirven.`);const b=document.createElement('button');b.textContent='Écrire à Sirven';b.onclick=()=>{location.href='/contact'};ch.appendChild(b);return}
+ busy=true;hist.push({role:'user',content:t});
  const w=document.createElement('div');w.className='m';w.textContent='…';log.appendChild(w);let r=null;
  try{const x=await fetch('/api/guide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist,lieu:inside||null})});if(x.ok)r=await x.json()}catch(e){}
- w.remove();
+ busy=false;w.remove();
  if(!r||(!r.texte&&!r.action)){iaOff=true;return start()}
  const texte=r.texte||'Je vous y emmène.';say(texte);hist.push({role:'assistant',content:texte});
  const a=r.action;if(!a)return;
