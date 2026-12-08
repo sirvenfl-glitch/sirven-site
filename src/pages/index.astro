@@ -151,7 +151,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 .guide-open #guide{transform:none;opacity:1;pointer-events:auto}.guide-open #guide-btn{opacity:0;pointer-events:none}
 #guide .top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eee}
 #guide .top i{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,#2B3BFF,#E9A4D6,#A9F0E4,#2B3BFF)}
-#guide .top b{font-size:14px}#guide .top small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+#guide .top b{font-size:14px}#guide .top .ia{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:var(--acc);color:#fff;margin-left:6px;vertical-align:2px}#guide .top small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
 #guide .top button{margin-left:auto;font-size:20px;opacity:.5}
 #log{padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
 .m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;background:#F1F0F5}
@@ -186,12 +186,17 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 }
 /* téléphone : une page qu'on fait défiler, la ville en bandeau au-dessus */
 #page,#plus{display:none}
-.tel .hero,.tel #tags,.tel #zoom,.tel #sheet,.tel .hint{display:none!important}
+.tel .hero,.tel:not(.explore) #tags,.tel:not(.explore) #zoom,.tel #sheet,.tel .hint{display:none!important}
 .tel .veil{height:110px}.tel:not(.inside) #guide-btn{bottom:16px}
 .tel header{background:linear-gradient(var(--bg) 72%,rgba(244,242,238,0))}.night.tel header{background:linear-gradient(#15172e 72%,rgba(21,23,46,0))}
 .tel #page{display:block;position:fixed;inset:0;z-index:3;overflow-y:auto;overscroll-behavior:contain;transition:opacity .4s}
 .tel.inside #page{opacity:0;pointer-events:none}
-#page .band{height:40vh;height:40dvh}
+#page .band{height:40vh;height:40dvh;position:relative}
+#explorer{position:absolute;left:20px;bottom:18px;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--fg);font-weight:600;font-size:13px;box-shadow:0 8px 20px -10px rgba(20,20,60,.4)}
+#explorer-fin{display:none}.tel.explore:not(.inside):not(.trip) #explorer-fin{display:block;position:fixed;z-index:6;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 20px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:600;font-size:14px}
+.tel.trip #page,.tel.explore #page{opacity:0;pointer-events:none}
+.tel.explore:not(.inside) #zoom{display:flex!important;bottom:90px}
+header .logo{cursor:pointer}
 #page .ct{background:var(--bg);border-radius:24px 24px 0 0;padding:26px 20px 90px;box-shadow:0 -20px 40px -24px rgba(20,20,60,.3);min-height:60dvh}
 #page .qui{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
 #page h1{font-size:31px;line-height:1;margin-top:10px}
@@ -281,8 +286,9 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
 <header>
  <div class="logo d">sirven<i>.</i>dev</div>
  <nav class="crumb" aria-label="Fil d'Ariane"><button id="back">La ville</button><span>›</span><button id="crumb-cur"></button><span class="cf">›</span><span id="crumb-f"></span></nav>
- <button id="plus" aria-label="Réglages" aria-expanded="false">⋯</button><div class="ctl"><button id="b-night" aria-pressed="false">Nuit</button><button id="b-sound" aria-pressed="false">Son</button><div class="lang">FR <span>/ EN</span></div></div>
+ <button id="plus" aria-label="Réglages" aria-expanded="false">⋯</button><div class="ctl"><button id="b-night" aria-pressed="false">Nuit</button><button id="b-sound" aria-pressed="false">Son</button></div>
 </header>
+<button id="explorer-fin">Revenir à la page</button>
 <div id="trip" aria-live="polite"><b></b><small>Touchez l'écran pour passer</small></div>
 <div class="veil"></div>
 <section class="hero">
@@ -313,7 +319,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
 <main id="inside" aria-live="polite"></main>
 <button id="guide-btn" aria-label="Ouvrir le guide"><i></i><span>Une question ? Demandez au guide</span></button>
 <aside id="guide" aria-label="Guide">
- <div class="top"><i></i><div><b id="gname">Le guide</b><small>Je vous oriente, sans engagement</small></div><button id="gclose" aria-label="Fermer">×</button></div>
+ <div class="top"><i></i><div><b id="gname">Le guide</b><em class="ia" hidden>IA</em><small>Je vous oriente, sans engagement</small></div><button id="gclose" aria-label="Fermer">×</button></div>
  <div id="log"></div><div id="choices"></div>
  <form id="gin" hidden><input id="gtxt" autocomplete="on"><button class="btn" aria-label="Valider">→</button></form>
 </aside>
@@ -562,16 +568,22 @@ const sheet=document.getElementById('sheet');
 // téléphone : une page de site qu'on fait défiler ; la ville reste en bandeau, toucher une offre entre dans sa pièce
 const tel=()=>form==='phone';
 const pageEl=document.getElementById('page');
-pageEl.innerHTML=`<div class="band"></div><div class="ct"><div class="qui">Sirven · développeur web indépendant</div>
-<h1 class="d">Dites-moi ce dont vous avez besoin.</h1><p>Sites, boutiques, publicité et automatisations. Je vous dis quoi faire, combien, et en combien de temps.</p>
+pageEl.innerHTML=`<div class="band"><button id="explorer">Explorer la ville</button></div><div class="ct"><div class="qui">Dev full stack · Ads · Automatisation IA</div>
+<h1 class="d">Des sites et des pubs qui vous ramènent des clients.</h1><p>Sites, boutiques, publicité et automatisations. Je vous dis quoi faire, combien, et en combien de temps.</p>
 <button class="btn" id="p-guide">Me faire guider</button>
-<h2>Ce que je fais</h2><div class="l">${NEEDS.filter(n=>!n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
-<h2>Mes réalisations</h2><div class="l">${NEEDS.filter(n=>n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
-<h2>Me contacter</h2><div class="l"><a href="/contact"><b>Parlons de votre projet</b><span>Cinq questions courtes, réponse sous 24 h</span></a></div>
+<h2>Ce que je construis pour vous</h2><div class="l">${NEEDS.filter(n=>!n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
+<h2>Déjà en ligne</h2><div class="l">${NEEDS.filter(n=>n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
+<h2>On en parle ?</h2><div class="l"><a href="/contact"><b>Parlons de votre projet</b><span>Cinq questions courtes, réponse sous 24 h</span></a></div>
 <p class="pied"><a href="/confidentialite">Confidentialité</a></p></div>`;
 document.getElementById('p-guide').onclick=()=>openGuide();
 function setTel(){document.body.classList.toggle('tel',tel());if(!tel())document.body.classList.remove('ctl-open')}
 setTel(); // avant le premier cadrage : il mesure le bandeau
+let explore=false;
+function setExplore(on){explore=on;document.body.classList.toggle('explore',on);pan.set(0,0,0);fitted=false;heroR=sheetR=zoomR=null}
+document.getElementById('explorer').onclick=e=>{e.stopPropagation();setExplore(true)};
+document.getElementById('explorer-fin').onclick=()=>setExplore(false);
+pageEl.querySelector('.band').addEventListener('click',e=>{if(e.target.id!=='explorer')touche(e.clientX,e.clientY)}); // le bandeau laisse voir la ville : on la touche à travers
+document.querySelector('header .logo').onclick=()=>{if(explore)setExplore(false);if(location.hash)location.hash='';else leave();pageEl.scrollTo({top:0,behavior:'smooth'})};
 const plus=document.getElementById('plus');plus.onclick=()=>plus.setAttribute('aria-expanded',document.body.classList.toggle('ctl-open'));
 function drawSheet(){
  const n=NEEDS[cur];sheet.innerHTML=`<div class="cur"><i>${String(cur+1).padStart(2,'0')}</i><b>${n.n}</b><small>${n.price}</small><a class="btn" href="#${n.id}">Entrer</a></div>
@@ -604,23 +616,25 @@ cv.addEventListener('pointermove',e=>{if(inside||trip)return;const q=ptr.get(e.p
  const d=ground(q.x,q.y).sub(ground(e.clientX,e.clientY));d.y=0;q.x=e.clientX;q.y=e.clientY; // caméra orthographique : le décalage écran → sol est le même partout
  pan.add(d);clampPan();focus.copy(homeOff).add(pan)});
 const up=e=>{if(!ptr.has(e.pointerId))return;const q=ptr.get(e.pointerId);ptr.delete(e.pointerId);cv.style.cursor='';
- if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside){const i=pick(e.clientX,e.clientY);if(i===NS)openGuide();else if(i===NS+1)location.href='/contact';else if(i>=0)location.hash=NEEDS[i].id;else poke(e.clientX,e.clientY)}};
+ if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside)touche(e.clientX,e.clientY)};
+function touche(x,y){const i=pick(x,y);if(i===NS)openGuide();else if(i===NS+1)location.href='/contact';else if(i>=0)location.hash=NEEDS[i].id;else poke(x,y)}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // molette sur la ville, ou pincement au trackpad (ctrl + molette) n'importe où : on zoome la ville, jamais la page
 addEventListener('wheel',e=>{if(e.target!==cv&&!e.ctrlKey)return;e.preventDefault();if(inside||trip)return;zoomT=clampZ(zoomT*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)));clampPan()},{passive:false});
-['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(!tel())e.preventDefault()})); // Safari iOS ; téléphone : page de texte, le pincement reste permis
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(!tel()||explore)e.preventDefault()})); // Safari iOS ; téléphone : page de texte, le pincement reste permis
 const zoomBy=f=>{zoomT=clampZ(zoomT*f);clampPan()};
 document.getElementById('zoom-in').onclick=()=>zoomBy(1.25);document.getElementById('zoom-out').onclick=()=>zoomBy(1/1.25);
 document.getElementById('zoom-home').onclick=()=>{zoomT=HOMEZ;pan.set(0,0,0)};
-if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},__homeZ:{get:()=>HOMEZ},__pr:{get:()=>R.getPixelRatio()},__page:{get:()=>pageEl.scrollTop},__focus:{get:()=>focusT.toArray()},__shadow:{get:()=>R.shadowMap.enabled?sun.shadow.mapSize.x:0},__frames:{get:()=>R.info.render.frame}});
+if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},__homeZ:{get:()=>HOMEZ},__pr:{get:()=>R.getPixelRatio()},__page:{get:()=>pageEl.scrollTop},__focus:{get:()=>focusT.toArray()},__shadow:{get:()=>R.shadowMap.enabled?sun.shadow.mapSize.x:0},__frames:{get:()=>R.info.render.frame},__ids:{get:()=>NEEDS.map(n=>n.id)}});
+if(import.meta.env.DEV)window.__xy=i=>{const v=new THREE.Vector3(0,anch[i],0);spots[i].localToWorld(v);v.project(cam);return[(v.x*.5+.5)*innerWidth,(-v.y*.5+.5)*innerHeight]};
 
 /* ================= ENTRER / SORTIR ================= */
 let inside=null,gen=0;const later=(ms,f)=>{const g=++gen;setTimeout(()=>g===gen&&f(),still?0:ms)};
 const insideEl=document.getElementById('inside');
 insideEl.addEventListener('scroll',()=>{const m=insideEl.scrollHeight-insideEl.clientHeight;scrollP=m>0?insideEl.scrollTop/m:0},{passive:true});
 let wantF=null;
-function enter(id){const i=NEEDS.findIndex(n=>n.id===id);if(i<0)return leave();if(inside===id)return;
- if(!inside&&canTrip&&!still&&form!=='phone'){ /* téléphone : pas de trajet, on entre directement */if(trip&&trip.i===i)return;endTrip(false);drive(i).then(ok=>ok&&location.hash.slice(1)===id&&goIn(id,i));return}
+function enter(id){const i=NEEDS.findIndex(n=>n.id===id);if(i<0)return leave();if(inside===id)return;document.body.classList.remove('ctl-open');plus.setAttribute('aria-expanded',false);
+ if(!inside&&canTrip&&!still){if(trip&&trip.i===i)return;endTrip(false);drive(i).then(ok=>ok&&location.hash.slice(1)===id&&goIn(id,i));return}
  goIn(id,i)}
 function goIn(id,i){const first=!inside,ph=form==='phone';sfx.in();inside=id;sel(i);insideEl.classList.remove('show');
  document.body.classList.add('inside');document.body.classList.remove('ctl-open');plus.setAttribute('aria-expanded',false);
@@ -831,7 +845,7 @@ function guideSay(t,quiet){if(!document.body.classList.contains('guide-open')&&q
 let iaOff=false;const hist=[];
 function ia(){log.innerHTML='';ch.innerHTML='';
  say(`Bonjour, je suis ${GUIDE}. Dites-moi en une phrase ce que vous cherchez, je vous emmène au bon endroit.`);
- const n=document.createElement('div');n.className='m note';n.textContent=`${GUIDE} est une IA. Vos messages sont traités par Anthropic pour vous répondre.`;log.appendChild(n);
+ document.querySelector('#guide .ia').hidden=false; // obligation d'information (règlement européen sur l'IA)
  ["Je veux plus de clients","C'est combien un site ?","Voir vos réalisations"].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>envoyer(t);ch.appendChild(b)});
  gin.hidden=false;gtxt.type='text';gtxt.inputMode='text';gtxt.autocomplete='off';gtxt.value='';gtxt.maxLength=400;gtxt.placeholder='Votre question';
  gin.onsubmit=e=>{e.preventDefault();const v=gtxt.value.trim();if(v)envoyer(v)}}
@@ -842,7 +856,7 @@ async function envoyer(t){if(iaOff||busy)return;ch.innerHTML='';say(t,1);gtxt.va
  const w=document.createElement('div');w.className='m';w.textContent='…';log.appendChild(w);let r=null;
  try{const x=await fetch('/api/guide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist,lieu:inside||null})});if(x.ok)r=await x.json()}catch(e){}
  busy=false;w.remove();
- if(!r||(!r.texte&&!r.action)){iaOff=true;return start()}
+ if(!r||(!r.texte&&!r.action)){iaOff=true;document.querySelector('#guide .ia').hidden=true;return start()}
  const texte=r.texte||'Je vous y emmène.';say(texte);hist.push({role:'assistant',content:texte});
  const a=r.action;if(!a)return;
  if(a.type==='lieu')setTimeout(()=>{location.hash=a.id;if(mobile)closeGuide()},700);
@@ -941,8 +955,8 @@ function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000)
  if(!inside&&!TW.length&&!still)spots.forEach((o,i)=>{o.position.y+=((i===cur&&!tel()?.3:0)-o.position.y)*k*.7});
  if(!still){spin.forEach((o,i)=>o.rotation.z=t*.8+i);if(life.visible)animLife(t);if(inside&&walls.visible)PANIM[inside]?.(t)}
  if(!fitted)fitHome();
- if(!(tel()&&!inside&&pageEl.scrollTop>=pageEl.firstElementChild.offsetHeight))R.render(S,cam); // téléphone : la ville a défilé sous la page, on économise la batterie
- if(!inside&&!TW.length&&!trip&&!tel())placeTags();
+ if(!(tel()&&!inside&&!trip&&!explore&&pageEl.scrollTop>=pageEl.firstElementChild.offsetHeight))R.render(S,cam); // téléphone : la ville a défilé sous la page, on économise la batterie
+ if(!inside&&!TW.length&&!trip&&(!tel()||explore))placeTags();
  requestAnimationFrame(frame)}
 /* étiquettes : jamais sous le titre ni sous la feuille du bas, jamais l'une sur l'autre ; le lieu choisi passe en premier.
    ponytail: tailles mises en cache, remises à zéro au redimensionnement */
@@ -956,15 +970,15 @@ function placeTags(){heroR||=document.querySelector('.hero').getBoundingClientRe
   el.style.visibility=off?'hidden':'';if(!off){put.push({x:b.x,y:b.y,right:b.x+b.w,bottom:b.y+b.h});el.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-100%)`}}}
 let lastW=innerWidth,lastMobile=mobile;
 addEventListener('resize',()=>{setForm();setTel();fit();heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._w=el._h=0);
- if(innerWidth===lastW&&mobile===lastMobile)return; // barre d'adresse mobile : seule la hauteur bouge
+ if(innerWidth===lastW&&mobile===lastMobile){if(tel())fitted=false;return} // seule la hauteur bouge : sur téléphone le bandeau change, on recadre (fitHome attend la sortie de pièce)
  lastW=innerWidth;lastMobile=mobile;camForm();pan.set(0,0,0);if(mobile){fitted=false}else{HOMEZ=1;zoom=zoomT=1}
  if(inside){focusT.copy(roomOff);zoomT=ROOMZ}});
 // mobile : on cadre la ville pour que tous les lieux et le kiosque tiennent entre le titre et la feuille du bas
 let fitted=!mobile; // ordinateur : on garde le cadrage large, le 01 se rejoint en glissant
-function fitHome(){if(inside||TW.length)return; // refait au retour en ville, lieux posés
+function fitHome(){if(inside||trip||TW.length)return; // refait au retour en ville, lieux posés
  fitted=true;cam.zoom=1;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(homeOff);cam.lookAt(homeOff);cam.updateMatrixWorld();const P=[...spots,...EXTRA].map((o,i)=>{const v=new THREE.Vector3(0,i<NS?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
  const xs=P.map(v=>v.x),ys=P.map(v=>v.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
- const tb=tel()?pageEl.querySelector('.band').offsetHeight:0,top=tel()?1-2*64/innerHeight:mobile?1-2*(document.querySelector('.hero').getBoundingClientRect().bottom+24)/innerHeight:1-2*150/innerHeight,bot=tel()?1-2*(tb-6)/innerHeight:-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z=Math.max(.3,Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1));
+ const tb=explore?innerHeight-96:tel()?pageEl.querySelector('.band').offsetHeight:0,top=tel()?1-2*64/innerHeight:mobile?1-2*(document.querySelector('.hero').getBoundingClientRect().bottom+24)/innerHeight:1-2*150/innerHeight,bot=tel()?1-2*(tb-6)/innerHeight:-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z=Math.max(.3,Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1));
  const hw=(cam.right-cam.left)/2/z,hh=(cam.top-cam.bottom)/2/z,r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);
  homeOff.addScaledVector(r,((x0+x1)/2*z-(L+Rr)/2)*hw).addScaledVector(u,((y0+y1)/2*z-(top+bot)/2)*hh);focus.copy(homeOff);focusT.copy(homeOff);zoom=zoomT=HOMEZ=z;cam.zoom=z;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(focus);cam.lookAt(focus)}
 frame();
