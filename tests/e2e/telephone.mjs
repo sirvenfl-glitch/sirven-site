@@ -24,12 +24,14 @@ const open = pg => pg.evaluate(() => document.getElementById('inside').classList
 const c = await page(phone);
 await check("une page de site : qui, quoi, offres, réalisations, contact", async () => {
   const t = await c.locator('#page').innerText();
-  assert.match(t, /développeur web/i); assert.match(t, /Ce que je fais/i); assert.match(t, /réalisations/i); assert.match(t, /contacter/i);
+  assert.match(t, /Dev full stack · Ads · Automatisation IA/i); assert.match(t, /Ce que je construis pour vous/i); assert.match(t, /Déjà en ligne/i); assert.match(t, /On en parle/i);
   assert.equal(await c.locator('#page .l a[href^="#"]').count(), 10); assert.equal(await c.locator('#page a[href="/contact"]').count(), 1) });
 await check("ni étiquettes, ni zoom, ni titre flottant, ni boutons d'accueil", async () => {
   assert.equal(await c.locator('#tags a:visible').count(), 0); assert.ok(!(await c.locator('#zoom').isVisible()));
   assert.ok(!(await c.locator('.hero').isVisible())); assert.ok(!(await c.locator('#cta-sais').isVisible())) });
-await check('la ville tient dans le bandeau', async () => assert.ok(await c.evaluate(() => window.__homeZ) > .4));
+const z0f = await c.evaluate(() => window.__homeZ);
+await check('la ville tient dans le bandeau', async () => assert.ok(z0f > .4));
+await check('pas de bouton de langue qui ne fait rien', async () => { await c.click('#plus'); assert.ok(!(await c.locator('.lang').isVisible())); await c.click('#plus') });
 await check('⋯ ouvre Nuit / Son', async () => {
   assert.ok(!(await c.locator('#b-night').isVisible())); await c.click('#plus'); assert.ok(await c.locator('#b-night').isVisible()); await c.click('#plus') });
 await check('Me faire guider ouvre Ren', async () => {
@@ -37,17 +39,45 @@ await check('Me faire guider ouvre Ren', async () => {
   await c.click('#gclose'); await c.waitForTimeout(300) });
 const e = await page(phone, '', { init: () => { window.__asked = false; window.DeviceOrientationEvent = window.DeviceOrientationEvent || function () {}; DeviceOrientationEvent.requestPermission = async () => { window.__asked = true; return 'granted' } } });
 await check("inclinaison : accès demandé au premier toucher", async () => { await e.mouse.click(195, 200); assert.equal(await e.evaluate(() => window.__asked), true) });
-await check('toucher une offre : pièce ouverte sans trajet, en moins de 1,5 s', async () => {
+await check('toucher une offre : la page s\'efface, Ren y va en voiture, puis la pièce', async () => {
   await e.evaluate(() => document.getElementById('page').scrollTop = 400); await e.waitForTimeout(300);
-  const r = await e.evaluate(() => new Promise(res => { const t0 = performance.now(); let trip = false; document.querySelector('#page a[href="#boutique"]').click();
-    const iv = setInterval(() => { trip ||= document.body.classList.contains('trip'); const ok = document.getElementById('inside').classList.contains('show');
-      if (ok || performance.now() - t0 > 1500) { clearInterval(iv); res({ ok, trip, ms: Math.round(performance.now() - t0) }) } }, 20) }));
-  assert.ok(!r.trip, 'trajet en voiture'); assert.ok(r.ok, 'pièce pas affichée en 1,5 s ' + JSON.stringify(r)) });
+  const r = await e.evaluate(() => new Promise(res => { const t0 = performance.now(); let trip = false, cache = false; document.querySelector('#page a[href="#boutique"]').click();
+    const iv = setInterval(() => { const tr = document.body.classList.contains('trip'); trip ||= tr; if (tr) cache ||= getComputedStyle(document.getElementById('page')).pointerEvents === 'none';
+      const ok = document.getElementById('inside').classList.contains('show'); if (ok || performance.now() - t0 > 5000) { clearInterval(iv); res({ ok, trip, cache }) } }, 20) }));
+  assert.ok(r.trip, 'pas de trajet'); assert.ok(r.cache, 'la page cache la ville pendant le trajet'); assert.ok(r.ok, 'pièce pas affichée') });
 await check("dans une pièce, le haut de l'écran appartient à la pièce (rien d'invisible dessus)", async () => {
   await e.waitForTimeout(500); assert.equal(await e.evaluate(() => document.elementFromPoint(195, 150).closest('#inside')?.id), 'inside') });
 await check('La ville ramène au même endroit de la page', async () => {
   await e.click('#back'); await e.waitForTimeout(1200); assert.ok(!(await open(e)));
   assert.ok(Math.abs(await e.evaluate(() => window.__page) - 400) < 5) });
+const k = await page(phone);
+await check('toucher l\'écran pendant le trajet le passe', async () => {
+  await k.click('#page a[href="#seo"]'); await k.waitForFunction(() => document.body.classList.contains('trip'), null, { timeout: 5000 });
+  await k.mouse.click(195, 300); await k.waitForTimeout(1200); assert.ok(await open(k)) });
+await check('le logo ramène à l\'accueil, en haut de la page', async () => {
+  await k.click('header .logo'); await k.waitForTimeout(1200); assert.ok(!(await open(k)));
+  assert.ok(await k.locator('#page').isVisible()); assert.equal(await k.evaluate(() => window.__page), 0) });
+const v = await page(phone);
+await check('toucher un bâtiment dans le bandeau y emmène en voiture', async () => {
+  const [x, y] = await v.evaluate(() => window.__xy(2)); await v.mouse.click(x, y);
+  await v.waitForFunction(() => document.body.classList.contains('trip'), null, { timeout: 5000 });
+  assert.equal(await v.evaluate(() => location.hash.slice(1)), await v.evaluate(() => window.__ids[2])) });
+const x = await page(phone);
+await check('Explorer la ville : plein écran, glisser déplace la ville, étiquettes visibles', async () => {
+  await x.click('#explorer'); await x.waitForTimeout(900);
+  assert.ok(await x.evaluate(() => document.body.classList.contains('explore')));
+  assert.equal(await x.evaluate(() => getComputedStyle(document.getElementById('page')).pointerEvents), 'none');
+  assert.ok(await x.locator('#tags a:visible').count() > 0, 'étiquettes');
+  const [px, py] = await x.evaluate(() => { for (let y = 300; y < 560; y += 20) for (let x = 60; x < 330; x += 20) if (document.elementFromPoint(x, y)?.id === 'gl') return [x, y] }); // un point de ville sans étiquette
+  const f0 = await x.evaluate(() => window.__focus); await x.mouse.move(px, py); await x.mouse.down(); await x.mouse.move(px - 60, py - 80, { steps: 6 }); await x.mouse.up(); await x.waitForTimeout(300);
+  assert.notDeepEqual(await x.evaluate(() => window.__focus), f0, 'la ville ne bouge pas') });
+await check('Explorer la ville : on en sort, la page revient', async () => {
+  await x.click('#explorer-fin'); await x.waitForTimeout(700);
+  assert.ok(!(await x.evaluate(() => document.body.classList.contains('explore')))); assert.ok(await x.locator('#page').isVisible()) });
+const hz = await page({ ...phone, viewport: { width: 390, height: 1500 } });
+await check('la hauteur de l\'écran change après le chargement (Safari, WhatsApp) : la ville se recadre', async () => {
+  await hz.setViewportSize({ width: 390, height: 664 }); await hz.waitForTimeout(1200);
+  const z = await hz.evaluate(() => window.__homeZ); assert.ok(Math.abs(z - z0f) < .05, `ville ${z} au lieu de ${z0f}`) });
 const g = await page(phone, '#boutique');
 await check('lien direct #boutique puis retour à la page', async () => {
   await g.waitForTimeout(1000); assert.ok(await open(g)); await g.click('#back'); await g.waitForTimeout(1200);

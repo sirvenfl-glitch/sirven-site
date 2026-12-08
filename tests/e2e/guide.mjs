@@ -13,7 +13,7 @@ const p = await page({ contentType: 'application/json', body: JSON.stringify({ t
 await check('aucun appel avant l\'ouverture du guide', async () => assert.equal(p.appels.length, 0));
 await check('ouverture : phrase IA, champ libre, 3 suggestions', async () => {
   await p.click('#guide-btn'); await p.waitForTimeout(300);
-  assert.match(await p.locator('#log').innerText(), /Ren est une IA/);
+  assert.ok(await p.locator('#guide .ia').isVisible(), 'badge IA'); assert.doesNotMatch(await p.locator('#log').innerText(), /est une IA/);
   assert.ok(await p.locator('#gtxt').isVisible());
   for (const s of ['Je veux plus de clients', "C'est combien un site ?", 'Voir vos réalisations']) assert.ok(await p.getByRole('button', { name: s }).isVisible(), s) });
 await check('une phrase libre : réponse affichée et lieu ouvert', async () => {

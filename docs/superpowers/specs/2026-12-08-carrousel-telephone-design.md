@@ -116,3 +116,16 @@ Ce qui est construit (téléphone, largeur < 700 px, hors pièce) :
 - Nuit, Son et FR/EN sont repliés derrière un bouton « ⋯ ».
 - Dans une pièce, le panneau part sous la pièce et remonte par-dessus en défilant ; plus rien d'invisible ne capte le doigt en haut de l'écran.
 - Tablette et ordinateur : inchangés.
+
+## Révision du 2026-12-08 (soir) : la voiture et la ville reviennent sur téléphone
+
+Retour de Sirven après test sur iPhone (50 à 69 fps, donc pas d'allègement de plus) : « je veux qu'il voie les mouvements de voiture, limite qu'il puisse utiliser », « tout mais bien fait ».
+
+- Toucher une offre : la page s'efface, Ren conduit jusqu'au lieu (on peut toucher l'écran pour passer), puis la pièce. Remplace la décision « pas de trajet sur téléphone ».
+- Toucher un bâtiment dans le bandeau du haut : même trajet.
+- « Explorer la ville » : la ville en plein écran avec étiquettes, glisser, pincer, boutons de zoom ; « Revenir à la page ».
+- Le logo ramène à l'accueil, en haut de la page.
+- La ville se recadre quand la hauteur de l'écran change après le chargement (Safari ouvert depuis WhatsApp affichait une ville minuscule).
+- Mention IA de Ren : un badge « IA » à côté du nom remplace la phrase (obligation d'information du règlement européen sur l'IA ; la page Confidentialité garde le détail).
+- Bouton FR / EN retiré tant que l'anglais n'existe pas.
+- Textes : ligne d'identité « Dev full stack · Ads · Automatisation IA » (mots de Sirven) ; grand titre et titres de sections proposés, à valider.
