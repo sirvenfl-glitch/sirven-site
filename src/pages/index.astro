@@ -311,7 +311,7 @@ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // mobile = mise en page compacte (sous 1000 px, comme le CSS) ; form sert aux réglages fins. Recalculés à chaque redimensionnement ou rotation.
 let mobile,form;function setForm(){const w=innerWidth;mobile=w<1000;form=w<700?'phone':w<1100?'tablet':'desktop';document.body.dataset.form=form}setForm();
-R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:1.75));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.setPixelRatio(Math.min(devicePixelRatio,form==='phone'?1.25:mobile?1.5:1.75));R.shadowMap.enabled=true;R.shadowMap.type=form==='phone'?THREE.PCFShadowMap:THREE.PCFSoftShadowMap; // ponytail: réglé au chargement, une rotation ne le change pas
 R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
 if(Q.has('debug'))window.__R=R;
 const S=new THREE.Scene();S.background=new THREE.Color(0xF4F2EE);S.fog=new THREE.Fog(0xF4F2EE,38,78);
@@ -320,7 +320,7 @@ let H0;
 const fit=()=>{H0=mobile?19:13.6;const a=innerWidth/innerHeight;cam.left=-H0*a;cam.right=H0*a;cam.top=H0;cam.bottom=-H0;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight,false)};
 fit();
 const hemi=new THREE.HemisphereLight(0xffffff,0xE4E1EA,1.1);S.add(hemi);
-const sun=new THREE.DirectionalLight(0xffffff,2.0),SUN=new THREE.Vector3(-8,17,10);sun.castShadow=true;sun.shadow.mapSize.setScalar(mobile?1024:2048);sun.shadow.bias=-.0004;
+const sun=new THREE.DirectionalLight(0xffffff,2.0),SUN=new THREE.Vector3(-8,17,10);sun.castShadow=true;sun.shadow.mapSize.setScalar(form==='phone'?512:mobile?1024:2048);sun.shadow.bias=-.0004;
 Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,far:80});S.add(sun,sun.target); // ponytail: l'ombre suit la caméra au lieu de couvrir toute la ville
 const C={a:0xFFFFFF,b:0x2B3BFF,c:0xE9A4D6,d:0xA9F0E4,side:0xE4E1EA};
 // ponytail: un matériau par couleur, partagé : aucun shader à compiler pendant une transition
@@ -566,7 +566,7 @@ addEventListener('wheel',e=>{if(e.target!==cv&&!e.ctrlKey)return;e.preventDefaul
 const zoomBy=f=>{zoomT=clampZ(zoomT*f);clampPan()};
 document.getElementById('zoom-in').onclick=()=>zoomBy(1.25);document.getElementById('zoom-out').onclick=()=>zoomBy(1/1.25);
 document.getElementById('zoom-home').onclick=()=>{zoomT=HOMEZ;pan.set(0,0,0)};
-if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},__homeZ:{get:()=>HOMEZ}});
+if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},__homeZ:{get:()=>HOMEZ},__pr:{get:()=>R.getPixelRatio()},__shadow:{get:()=>R.shadowMap.enabled?sun.shadow.mapSize.x:0}});
 
 /* ================= ENTRER / SORTIR ================= */
 let inside=null,gen=0;const later=(ms,f)=>{const g=++gen;setTimeout(()=>g===gen&&f(),still?0:ms)};
@@ -879,7 +879,9 @@ function stepBounce(now){for(let i=BOUNCE.length;i--;){const b=BOUNCE[i],p=(now-
 
 /* ================= BOUCLE ================= */
 const tmp=new THREE.Vector3(),clock=new THREE.Clock();let last=performance.now();
-function frame(now){now=now||performance.now();const dt=Math.min(.05,(now-last)/1000);last=now;const t=clock.getElapsedTime()+(SHOT?2:0);
+// ?fps dans l'adresse : compteur d'images par seconde, pour mesurer sur un vrai téléphone
+const FPS=new URLSearchParams(location.search).has('fps')?Object.assign(document.body.appendChild(document.createElement('div')),{id:'fps',style:'position:fixed;z-index:99;left:8px;top:8px;background:#111;color:#fff;font:600 12px monospace;padding:4px 7px;border-radius:6px'}):null;let fpsN=0,fpsT=0;
+function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000){FPS.textContent=Math.round(fpsN*1000/(now-fpsT))+' fps';fpsN=0;fpsT=now}}const dt=Math.min(.05,(now-last)/1000);last=now;const t=clock.getElapsedTime()+(SHOT?2:0);
  for(let i=TW.length;i--;){const w=TW[i],p=cl((now-w.t0)/w.ms);w.fn(p);if(p>=1){TW.splice(i,1);w.r()}}
  const k=1-Math.pow(.0009,dt); // amorti indépendant de la fréquence d'affichage (60 ou 120 Hz)
  if(trip)stepTrip(now,dt);else if(!inside)focusT.copy(homeOff).add(pan);
