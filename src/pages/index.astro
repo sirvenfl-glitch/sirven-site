@@ -154,6 +154,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 #log{padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
 .m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;background:#F1F0F5}
 .m.me{align-self:flex-end;background:var(--acc);color:#fff}
+.m.note{background:none;padding:0 4px;font-size:12px;color:var(--mut)}
 #choices{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px}
 #gin{display:flex;gap:6px;padding:0 16px 16px}#gin[hidden]{display:none}
 #gin input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1.5px solid #ddd;font:inherit;font-size:15px}
@@ -776,7 +777,25 @@ function input(t,type,cb,skip){say(t);ch.innerHTML='';gin.hidden=false;gtxt.type
 const choose=(t,opts,cb)=>ask(t,opts.map(o=>[o,()=>cb(o)]));
 
 function guideSay(t,quiet){if(!document.body.classList.contains('guide-open')&&quiet)return;say(t)}
-function openGuide(){document.body.classList.add('guide-open');if(!log.children.length)start();if(location.hash==='#guide')history.replaceState(null,'',inside?'#'+inside:location.pathname+location.search)}
+/* Ren en IA : phrase libre → /api/guide → réponse + action. Panne : le script ci-dessus prend le relais, une fois pour toute la visite. */
+let iaOff=false;const hist=[];
+function ia(){log.innerHTML='';ch.innerHTML='';
+ say(`Bonjour, je suis ${GUIDE}. Dites-moi en une phrase ce que vous cherchez, je vous emmène au bon endroit.`);
+ const n=document.createElement('div');n.className='m note';n.textContent=`${GUIDE} est une IA. Vos messages sont traités par Anthropic pour vous répondre.`;log.appendChild(n);
+ ["Je veux plus de clients","C'est combien un site ?","Voir vos réalisations"].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>envoyer(t);ch.appendChild(b)});
+ gin.hidden=false;gtxt.type='text';gtxt.inputMode='text';gtxt.autocomplete='off';gtxt.value='';gtxt.maxLength=400;gtxt.placeholder='Votre question';
+ gin.onsubmit=e=>{e.preventDefault();const v=gtxt.value.trim();if(v)envoyer(v)}}
+async function envoyer(t){if(iaOff)return;ch.innerHTML='';say(t,1);gtxt.value='';hist.push({role:'user',content:t});
+ const w=document.createElement('div');w.className='m';w.textContent='…';log.appendChild(w);let r=null;
+ try{const x=await fetch('/api/guide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist,lieu:inside||null})});if(x.ok)r=await x.json()}catch(e){}
+ w.remove();
+ if(!r||(!r.texte&&!r.action)){iaOff=true;return start()}
+ const texte=r.texte||'Je vous y emmène.';say(texte);hist.push({role:'assistant',content:texte});
+ const a=r.action;if(!a)return;
+ if(a.type==='lieu')setTimeout(()=>{location.hash=a.id;if(mobile)closeGuide()},700);
+ else if(a.type==='fourchette')setTimeout(()=>{closeGuide();openFourchette(a.id)},700);
+ else if(a.type==='contact')setTimeout(()=>{location.href='/contact'},900)}
+function openGuide(){document.body.classList.add('guide-open');if(!log.children.length)iaOff?start():ia();if(location.hash==='#guide')history.replaceState(null,'',inside?'#'+inside:location.pathname+location.search)}
 const card=w=>{const inner=`<img src="/musee/${w.k}.jpg" alt="Page d'accueil : ${w.name}" loading="lazy" width="1280" height="800"><div><small>${w.tag}</small><b>${w.name}</b><span>${w.angle}</span>${w.url?`<em>${w.url.replace(/^https?:\/\/(www\.)?|\/$/g,'')} ↗</em>`:''}</div>`;
   return w.url?`<a class="work" href="${w.url}" target="_blank" rel="noopener">${inner}</a>`:`<div class="work">${inner}</div>`};
 function renderMusee(n){
