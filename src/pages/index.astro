@@ -39,6 +39,12 @@ body{background:var(--bg);color:var(--fg);font-family:'Onest',sans-serif;-webkit
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .d{font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:-.05em}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+body:not(.inside){touch-action:pan-x pan-y} /* vue ville : un pincement ne zoome jamais la page */
+#zoom{position:fixed;z-index:4;right:16px;bottom:76px;display:flex;flex-direction:column;gap:6px;transition:opacity .3s}
+#zoom button{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 8px 20px rgba(20,20,60,.12);font-size:20px;font-weight:600;display:grid;place-items:center}
+#zoom svg{width:18px;height:18px}
+.inside #zoom,.trip #zoom{opacity:0;pointer-events:none}
+.night #zoom button{background:rgba(30,32,62,.95);color:#fff}
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-size:13px;font-weight:600}
 .logo{font-size:22px}.logo i{font-style:normal;color:var(--acc)}
 .lang span{opacity:.45}
@@ -134,7 +140,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:999px){
   .hint{display:none}
-  #tags a{padding:5px 8px;border-radius:999px;font-size:12px}#tags a i{display:block;font-weight:700}#tags a span,#tags a b{display:none}
+  #tags a{padding:5px 8px;border-radius:999px;font-size:12px}#tags a i{display:block;font-weight:700}
+  #zoom{right:auto;left:14px;bottom:150px;flex-direction:row}#tags a span,#tags a b{display:none}
   #tags a:after{bottom:-4px;width:8px;height:8px}
   #sheet{display:block;position:fixed;z-index:3;left:10px;right:10px;bottom:10px;background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px;padding:12px;box-shadow:0 20px 40px -20px rgba(20,20,60,.35);transition:opacity .4s,transform .4s}
   #sheet .cur{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center}
@@ -231,6 +238,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
 <div id="tags"></div>
 <div class="hint">Glissez pour explorer la ville, cliquez sur un lieu pour y entrer</div>
 <div id="sheet"></div>
+<div id="zoom" aria-label="Zoom"><button id="zoom-in" aria-label="Zoomer">+</button><button id="zoom-out" aria-label="Dézoomer">&minus;</button><button id="zoom-home" aria-label="Recentrer la ville"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
 <nav class="sr" id="kbd" aria-label="Tous les besoins"></nav>
 <section class="sr" aria-label="Services, prix et réalisations"><!-- le contenu de la ville en texte, pour Google, les assistants IA et les lecteurs d'écran -->
  <h2>Services et prix</h2>
@@ -272,15 +280,17 @@ const ICON={'site-simple':'maison','boutique':'étal','refonte':'échafaudage','
 const Q=new URLSearchParams(location.search),SHOT=Q.has('shot');
 const cv=document.getElementById('gl');
 const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
-const mobile=innerWidth<1000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// mobile = mise en page compacte (sous 1000 px, comme le CSS) ; form sert aux réglages fins. Recalculés à chaque redimensionnement ou rotation.
+let mobile,form;function setForm(){const w=innerWidth;mobile=w<1000;form=w<700?'phone':w<1100?'tablet':'desktop';document.body.dataset.form=form}setForm();
 R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:1.75));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
 if(Q.has('debug'))window.__R=R;
 const S=new THREE.Scene();S.background=new THREE.Color(0xF4F2EE);S.fog=new THREE.Fog(0xF4F2EE,38,78);
 const cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,160);
-const H0=mobile?19:13.6;
-const fit=()=>{const a=innerWidth/innerHeight;cam.left=-H0*a;cam.right=H0*a;cam.top=H0;cam.bottom=-H0;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight,false)};
-fit();addEventListener('resize',fit);
+let H0;
+const fit=()=>{H0=mobile?19:13.6;const a=innerWidth/innerHeight;cam.left=-H0*a;cam.right=H0*a;cam.top=H0;cam.bottom=-H0;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight,false)};
+fit();
 const hemi=new THREE.HemisphereLight(0xffffff,0xE4E1EA,1.1);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,2.0),SUN=new THREE.Vector3(-8,17,10);sun.castShadow=true;sun.shadow.mapSize.setScalar(mobile?1024:2048);sun.shadow.bias=-.0004;
 Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,far:80});S.add(sun,sun.target); // ponytail: l'ombre suit la caméra au lieu de couvrir toute la ville
@@ -454,10 +464,12 @@ const sinkers=[...blocks,...EXTRA,renCar],SK=sinkers.map(o=>o.scale.x);
 
 /* ================= CAMÉRA ================= */
 let tx=0,ty=0,px=0,py=0,zoom=1,zoomT=1,focus=new THREE.Vector3(),focusT=new THREE.Vector3(),scrollP=0,sp=0;
-const pan=new THREE.Vector3(),homeOff=mobile?new THREE.Vector3(1,4.2,1):new THREE.Vector3(-7.4,.6,4.6);
-const roomOff=mobile?new THREE.Vector3(0,4.6,0):new THREE.Vector3(-10.5,2.8,4.8),ROOMZ=mobile?1.16:1.2;
-const PANX=(EX-3)*(mobile?.8:1),PANZ=(EZ-3)*(mobile?.8:1),clampZ=z=>Math.min(2.6,Math.max(Math.min(.72,HOMEZ),z));let HOMEZ=1;
-focus.copy(homeOff);focusT.copy(homeOff);
+const pan=new THREE.Vector3(),homeOff=new THREE.Vector3(),roomOff=new THREE.Vector3();let ROOMZ,PANX,PANZ,HOMEZ=1;
+const clampZ=z=>Math.min(2.6,Math.max(Math.min(.72,HOMEZ),z));
+function camForm(){homeOff.set(...(mobile?[1,4.2,1]:[-7.4,.6,4.6]));roomOff.set(...(mobile?[0,4.6,0]:[-10.5,2.8,4.8]));ROOMZ=mobile?1.16:1.2;PANX=(EX-3)*(mobile?.8:1);PANZ=(EZ-3)*(mobile?.8:1);focus.copy(homeOff);focusT.copy(homeOff)}
+camForm();
+// on ne perd jamais la ville : plus on dézoome, moins on peut s'éloigner du centre
+const clampPan=()=>{const f=Math.min(1,zoomT/HOMEZ);pan.x=Math.max(-PANX*f,Math.min(PANX*f,pan.x));pan.z=Math.max(-PANZ*f,Math.min(PANZ*f,pan.z))};
 addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
 addEventListener('deviceorientation',e=>{if(e.gamma!=null){tx=e.gamma/60;ty=(e.beta-45)/90}});
 
@@ -482,10 +494,10 @@ function layout(ci){TW.length=0;const into=ci>=0,c0=into?spots[ci].position.clon
 
 /* ================= ÉTIQUETTES, CLAVIER, FEUILLE MOBILE ================= */
 const tagBox=document.getElementById('tags');
-const tags=NEEDS.map((n,i)=>{const a=document.createElement('a');a.href='#'+n.id;a.innerHTML=`<i>${String(i+1).padStart(2,'0')}</i><span>${n.n}</span><b>${n.price}</b>`;tagBox.appendChild(a);a.onpointerenter=()=>sel(i);return a});
-const signTag=document.createElement('a');signTag.href='#guide';signTag.innerHTML='<i>?</i><span>Je ne sais pas</span><b>le kiosque du guide</b>';tagBox.appendChild(signTag);
+const tags=NEEDS.map((n,i)=>{const a=document.createElement('a');a.href='#'+n.id;a.innerHTML=`<i>${n.court}</i><span>${n.n}</span><b>${n.price}</b>`;tagBox.appendChild(a);a.onpointerenter=()=>sel(i);return a});
+const signTag=document.createElement('a');signTag.href='#guide';signTag.innerHTML='<i>Guide</i><span>Je ne sais pas</span><b>le kiosque du guide</b>';tagBox.appendChild(signTag);
 signTag.onclick=e=>{e.preventDefault();openGuide()};
-const phoneTag=document.createElement('a');phoneTag.href='/contact';phoneTag.innerHTML='<i>@</i><span>Me contacter</span><b>le taxiphone</b>';tagBox.appendChild(phoneTag);
+const phoneTag=document.createElement('a');phoneTag.href='/contact';phoneTag.innerHTML='<i>Contact</i><span>Me contacter</span><b>le taxiphone</b>';tagBox.appendChild(phoneTag);
 document.getElementById('kbd').innerHTML=NEEDS.map(n=>`<a href="#${n.id}">${n.n}, ${n.price}</a>`).join('')+'<a href="#guide">Je ne sais pas : ouvrir le guide</a><a href="/contact">Me contacter : le taxiphone</a>';
 const sheet=document.getElementById('sheet');
 function drawSheet(){const n=NEEDS[cur];sheet.innerHTML=`<div class="cur"><i>${String(cur+1).padStart(2,'0')}</i><b>${n.n}</b><small>${n.price}</small><a class="btn" href="#${n.id}">Entrer</a></div>
@@ -506,14 +518,20 @@ cv.addEventListener('pointerdown',e=>{if(trip){skipTrip();return}if(inside)retur
 cv.addEventListener('pointermove',e=>{if(inside||trip)return;const q=ptr.get(e.pointerId);
  if(!q){const i=pick(e.clientX,e.clientY);cv.style.cursor=i<0?'grab':'pointer';if(i>=0&&i<NS)sel(i);return}
  const dx=e.clientX-q.x,dy=e.clientY-q.y;moved+=Math.hypot(dx,dy);
- if(ptr.size===2){q.x=e.clientX;q.y=e.clientY;const [a,b]=[...ptr.values()];zoomT=clampZ(zoom0*Math.hypot(a.x-b.x,a.y-b.y)/pinch0);return}
+ if(ptr.size===2){q.x=e.clientX;q.y=e.clientY;const [a,b]=[...ptr.values()];zoomT=clampZ(zoom0*Math.hypot(a.x-b.x,a.y-b.y)/pinch0);clampPan();return}
  if(moved<6)return;cv.style.cursor='grabbing';
  const d=ground(q.x,q.y).sub(ground(e.clientX,e.clientY));d.y=0;q.x=e.clientX;q.y=e.clientY; // caméra orthographique : le décalage écran → sol est le même partout
- pan.add(d);pan.x=Math.max(-PANX,Math.min(PANX,pan.x));pan.z=Math.max(-PANZ,Math.min(PANZ,pan.z));focus.copy(homeOff).add(pan)});
+ pan.add(d);clampPan();focus.copy(homeOff).add(pan)});
 const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);cv.style.cursor='';
  if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside){const i=pick(e.clientX,e.clientY);if(i===NS)openGuide();else if(i===NS+1)location.href='/contact';else if(i>=0)location.hash=NEEDS[i].id;else poke(e.clientX,e.clientY)}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-cv.addEventListener('wheel',e=>{if(inside||trip)return;e.preventDefault();zoomT=clampZ(zoomT*Math.exp(-e.deltaY*.0015))},{passive:false});
+// molette sur la ville, ou pincement au trackpad (ctrl + molette) n'importe où : on zoome la ville, jamais la page
+addEventListener('wheel',e=>{if(inside||trip||(e.target!==cv&&!e.ctrlKey))return;e.preventDefault();zoomT=clampZ(zoomT*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)));clampPan()},{passive:false});
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(!inside)e.preventDefault()})); // Safari iOS
+const zoomBy=f=>{zoomT=clampZ(zoomT*f);clampPan()};
+document.getElementById('zoom-in').onclick=()=>zoomBy(1.25);document.getElementById('zoom-out').onclick=()=>zoomBy(1/1.25);
+document.getElementById('zoom-home').onclick=()=>{zoomT=HOMEZ;pan.set(0,0,0)};
+if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},__homeZ:{get:()=>HOMEZ}});
 
 /* ================= ENTRER / SORTIR ================= */
 let inside=null,gen=0;const later=(ms,f)=>{const g=++gen;setTimeout(()=>g===gen&&f(),still?0:ms)};
@@ -527,7 +545,7 @@ function goIn(id,i){const first=!inside;sfx.in();inside=id;sel(i);insideEl.class
  // ponytail: le HTML de la pièce arrive quand la caméra est posée : son premier rendu ne coupe pas le mouvement
  clearTimeout(enter.t);enter.t=setTimeout(()=>{if(inside!==id)return;renderRoom(NEEDS[i]);insideEl.scrollTop=0;scrollP=0;insideEl.classList.add('show')},still?0:first?1050:350);
  layout(i);
- if(first){const p=new THREE.Vector3();spots[i].getWorldPosition(p);p.y+=1.4;focusT.copy(p);zoomT=TRIPZ}
+ if(first){const p=new THREE.Vector3();spots[i].getWorldPosition(p);p.y+=1.4;focusT.copy(p);zoomT=tripZ()}
  later(first?520:0,()=>{focusT.copy(roomOff);zoomT=ROOMZ});
  guideSay(`Vous êtes dans « ${NEEDS[i].n} ». Je peux vous expliquer une étape ou vous aider à remplir le brief.`,true)}
 function leave(){endTrip(false);if(!inside)return;inside=null;clearTimeout(enter.t);insideEl.classList.remove('show');document.body.classList.remove('inside');++gen;
@@ -694,7 +712,7 @@ function closeGuide(){document.body.classList.remove('guide-open')}
 document.getElementById('guide-btn').onclick=openGuide;document.getElementById('gclose').onclick=closeGuide;
 
 /* ================= LE TRAJET : Ren vous conduit jusqu'à la porte ================= */
-let trip=null,canTrip=false;const TRIPZ=mobile?2.5:2.2,V3=THREE.Vector3,tripEl=document.getElementById('trip');
+let trip=null,canTrip=false;const tripZ=()=>mobile?2.5:2.2,V3=THREE.Vector3,tripEl=document.getElementById('trip');
 // itinéraire dans la grille des rues : on longe sa rue, on prend la rue verticale la plus directe, on longe la rue d'arrivée. Coins arrondis.
 function itin(P,T){const w=[P.clone()];
  if(Math.abs(P.z-T.z)>.1){const X=RXs.reduce((a,x)=>{const c=v=>Math.abs(P.x-v)+Math.abs(v-T.x)+.01*Math.abs(P.x-v);return c(x)<c(a)?x:a});w.push(new V3(X,0,P.z),new V3(X,0,T.z))}
@@ -718,7 +736,7 @@ function stepTrip(now,dt){const T=trip,e=(now-T.t0)/(T.ms||1);
  else{const p=cl((now-T.t0)/900),w=cl(p/.72);renMan.position.lerpVectors(renCar.position.clone().add(new V3(0,0,-.55)),T.door,ss(w));renMan.position.y=Math.abs(Math.sin(w*Math.PI*5))*.08;
   renMan.scale.setScalar(p<.72?1:Math.max(.001,1-(p-.72)/.28));if(p>=1){sfx.door();endTrip(true);return}}
  renCar.rotation.y+=wrapA(T.ry-renCar.rotation.y)*Math.min(1,dt*9);
- (T.ph==='walk'?renMan:renCar).getWorldPosition(focusT);focusT.y+=.4;zoomT=TRIPZ}
+ (T.ph==='walk'?renMan:renCar).getWorldPosition(focusT);focusT.y+=.4;zoomT=tripZ()}
 
 /* ================= LA NUIT ================= */
 const DAYC=new THREE.Color(0xF4F2EE),NIGHTC=new THREE.Color(0x15172E),_c=new THREE.Color();let night=0,nightT=0;
@@ -775,9 +793,23 @@ function frame(now){now=now||performance.now();const dt=Math.min(.05,(now-last)/
  if(!still){spin.forEach((o,i)=>o.rotation.z=t*.8+i);if(life.visible)animLife(t);if(inside&&walls.visible)PANIM[inside]?.(t)}
  if(!fitted)fitHome();
  R.render(S,cam);
- if(!inside&&!TW.length&&!trip){[...spots,...EXTRA].forEach((o,i)=>{tmp.set(0,i<NS?anch[i]:3,0);o.localToWorld(tmp);tmp.project(cam);const el=i<NS?tags[i]:i===NS?signTag:phoneTag,sx=(tmp.x*.5+.5)*innerWidth,sy=(-tmp.y*.5+.5)*innerHeight,off=Math.abs(tmp.x)>1.02||Math.abs(tmp.y)>1.02||(!mobile&&sx<640&&sy<640)||(mobile&&sy<250); // pas d'étiquette derrière le titre
-  el.style.visibility=off?'hidden':'';if(!off)el.style.transform=`translate3d(${((tmp.x*.5+.5)*innerWidth).toFixed(1)}px,${((-tmp.y*.5+.5)*innerHeight-8).toFixed(1)}px,0) translate(-50%,-100%)`})}
+ if(!inside&&!TW.length&&!trip)placeTags();
  requestAnimationFrame(frame)}
+/* étiquettes : jamais sous le titre ni sous la feuille du bas, jamais l'une sur l'autre ; le lieu choisi passe en premier.
+   ponytail: tailles mises en cache, remises à zéro au redimensionnement */
+const ALLT=[...tags,signTag,phoneTag],ALLO=[...spots,...EXTRA];let heroR=null,sheetR=null,zoomR=null;
+const hit=(a,b)=>a.x<b.right&&b.x<a.x+a.w&&a.y<b.bottom&&b.y<a.y+a.h;
+function placeTags(){heroR||=document.querySelector('.hero').getBoundingClientRect();sheetR||=mobile?sheet.getBoundingClientRect():{x:0,y:1e9,right:0,bottom:0};zoomR||=document.getElementById('zoom').getBoundingClientRect();
+ const order=[cur,...ALLT.keys()].filter((v,k,a)=>a.indexOf(v)===k),put=[];
+ for(const i of order){const el=ALLT[i],o=ALLO[i];tmp.set(0,i<NS?anch[i]:3,0);o.localToWorld(tmp);tmp.project(cam);
+  const sx=(tmp.x*.5+.5)*innerWidth,sy=(-tmp.y*.5+.5)*innerHeight-8,w=el._w||=el.offsetWidth,h=el._h||=el.offsetHeight,b={x:sx-w/2-3,y:sy-h-3,w:w+6,h:h+6};
+  const off=Math.abs(tmp.x)>1.02||Math.abs(tmp.y)>1.02||hit(b,heroR)||hit(b,sheetR)||hit(b,zoomR)||put.some(p=>hit(b,p));
+  el.style.visibility=off?'hidden':'';if(!off){put.push({x:b.x,y:b.y,right:b.x+b.w,bottom:b.y+b.h});el.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-100%)`}}}
+let lastW=innerWidth,lastMobile=mobile;
+addEventListener('resize',()=>{setForm();fit();heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._w=el._h=0);
+ if(innerWidth===lastW&&mobile===lastMobile)return; // barre d'adresse mobile : seule la hauteur bouge
+ lastW=innerWidth;lastMobile=mobile;camForm();pan.set(0,0,0);if(mobile){fitted=false}else{HOMEZ=1;zoom=zoomT=1}
+ if(inside)focusT.copy(roomOff)});
 // mobile : on cadre la ville pour que tous les lieux et le kiosque tiennent entre le titre et la feuille du bas
 let fitted=!mobile; // ordinateur : on garde le cadrage large, le 01 se rejoint en glissant
 function fitHome(){fitted=true;cam.updateMatrixWorld();const P=[...spots,...EXTRA].map((o,i)=>{const v=new THREE.Vector3(0,i<NS?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
