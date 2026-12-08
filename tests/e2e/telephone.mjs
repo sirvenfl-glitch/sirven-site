@@ -4,9 +4,10 @@ import assert from 'node:assert/strict';
 const URL = process.env.URL || 'http://localhost:4321/';
 const b = await chromium.launch(); const errs = []; let fails = 0;
 const check = (nom, f) => f().then(() => console.log('ok  ', nom), e => { fails++; console.log('FAIL', nom, '-', e.message.split('\n')[0]) });
-async function page(dev, suffixe = '', opts = {}) { const c = await b.newContext({ ...dev, ...opts }); const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message));
+let prev; // chaque page ne sert que jusqu'à la suivante : on la ferme, la machine reste légère
+async function page(dev, suffixe = '', opts = {}) { await prev?.close(); const c = prev = await b.newContext({ ...dev, ...opts }); const p = await c.newPage(); p.on('pageerror', e => errs.push(e.message));
   if (opts.init) await p.addInitScript(opts.init);
-  await p.goto(URL + suffixe); await p.waitForFunction(() => window.__zoomT !== undefined, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(2500); return p }
+  await p.goto(URL + suffixe, { timeout: 120000 }); await p.waitForFunction(() => window.__zoomT !== undefined, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(2500); return p }
 const phone = devices['iPhone 13'], desk = { viewport: { width: 1440, height: 900 } };
 
 const f = await page(phone, '?fps');
@@ -53,16 +54,47 @@ await check('lien direct #boutique puis retour à la page', async () => {
   assert.ok(await g.locator('#page').isVisible()) });
 const n = await page(phone);
 await check('nuit lisible', async () => {
-  await n.click('#plus'); await n.click('#b-night'); await n.waitForTimeout(800);
+  await n.click('#plus'); if (!(await n.evaluate(() => document.body.classList.contains('night')))) await n.click('#b-night'); await n.waitForTimeout(800); // le soir, la nuit est déjà là
+  assert.ok(await n.evaluate(() => document.body.classList.contains('night')));
   const r = await n.evaluate(() => { const lum = s => { const [r, g, b] = s.match(/[\d.]+/g).slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b };
     const t = lum(getComputedStyle(document.querySelector('#page h1')).color), bg = lum(getComputedStyle(document.querySelector('#page .ct')).backgroundColor); return (Math.max(t, bg) + .05) / (Math.min(t, bg) + .05) });
-  assert.ok(r >= 4.5, 'contraste ' + r.toFixed(2)) });
+  assert.ok(r >= 4.5, 'contraste ' + r.toFixed(2));
+  const pr = await n.evaluate(() => { const lum = s => { const [r, g, b] = s.match(/[\d.]+/g).slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b };
+    const t = lum(getComputedStyle(document.querySelector('#page .l a small')).color), bg = lum('rgb(37,39,57)'); return (Math.max(t, bg) + .05) / (Math.min(t, bg) + .05) });
+  assert.ok(pr >= 4.5, 'prix ' + pr.toFixed(2)) });
+await check('la flèche › des cartes ne passe jamais sous le bouton de Ren', async () => {
+  const [btn, fin] = await n.evaluate(() => { const a = document.querySelector('#page .l a'); return [document.getElementById('guide-btn').getBoundingClientRect().left, a.getBoundingClientRect().right - parseFloat(getComputedStyle(a).paddingRight)] });
+  assert.ok(fin < btn, `flèche jusqu'à ${fin}, bouton dès ${btn}`) });
+await check('ville sortie de l\'écran : plus de rendu 3D', async () => {
+  await n.evaluate(() => document.getElementById('page').scrollTop = 2000); await n.waitForTimeout(300);
+  const f0 = await n.evaluate(() => window.__frames); await n.waitForTimeout(500); assert.equal(await n.evaluate(() => window.__frames), f0);
+  await n.evaluate(() => document.getElementById('page').scrollTop = 0); await n.waitForTimeout(500); assert.ok(await n.evaluate(() => window.__frames) > f0) });
 const m = await page(phone, '', { reducedMotion: 'reduce' });
 await check('mouvement réduit : une offre ouvre sa pièce', async () => { await m.click('#page a[href="#seo"]'); await m.waitForTimeout(600); assert.ok(await open(m)) });
 await check('rotation vers tablette : la ville interactive revient', async () => {
   await m.click('#back'); await m.waitForTimeout(600); await m.setViewportSize({ width: 1024, height: 768 }); await m.waitForTimeout(800);
   assert.ok(!(await m.evaluate(() => document.body.classList.contains('tel')))); assert.ok(!(await m.locator('#page').isVisible()));
   assert.ok(await m.locator('#tags a:visible').count() > 0) });
+// relecture : tourner l'appareil ne doit jamais casser le cadrage (ville ou pièce)
+const r = await page(phone); const z0 = await r.evaluate(() => window.__homeZ);
+await check('rotation dans une pièce puis retour : pièce et ville intactes', async () => {
+  await r.click('#page a[href="#boutique"]'); await r.waitForTimeout(1200);
+  await r.setViewportSize({ width: 844, height: 390 }); await r.waitForTimeout(800); assert.ok(await r.evaluate(() => window.__zoomT) > .3, 'pièce en paysage');
+  await r.setViewportSize({ width: 390, height: 664 }); await r.waitForTimeout(800); assert.ok(await r.evaluate(() => window.__zoomT) > .3, 'pièce revenue en portrait');
+  await r.click('#back'); await r.waitForTimeout(1500); const z = await r.evaluate(() => window.__homeZ);
+  assert.ok(Math.abs(z - z0) < .05, `ville ${z} au lieu de ${z0}`) });
+const t = await page({ viewport: { width: 820, height: 1180 }, hasTouch: true }); const t0z = await t.evaluate(() => window.__homeZ);
+await check('tablette : portrait, paysage, portrait garde la ville', async () => {
+  await t.setViewportSize({ width: 1180, height: 820 }); await t.waitForTimeout(800); assert.ok(await t.evaluate(() => window.__homeZ) > .3, 'paysage');
+  await t.setViewportSize({ width: 820, height: 1180 }); await t.waitForTimeout(800); const z = await t.evaluate(() => window.__homeZ);
+  assert.ok(Math.abs(z - t0z) < .05, `ville ${z} au lieu de ${t0z} `) });
+const o = await page(phone);
+await check('⋯ ouvert puis entrer dans un lieu : Nuit/Son se referment', async () => {
+  await o.click('#plus'); await o.locator('#page a[href="#seo"]').click(); await o.waitForTimeout(900);
+  assert.ok(!(await o.locator('.ctl').isVisible())) });
+await check('la page texte se laisse agrandir au pincement', async () => {
+  assert.notEqual(await o.evaluate(() => getComputedStyle(document.body).touchAction), 'pan-x pan-y');
+  assert.equal(await o.evaluate(() => { const ev = new Event('gesturestart', { cancelable: true }); document.getElementById('page').dispatchEvent(ev); return ev.defaultPrevented }), false) });
 const h = await page(desk);
 await check('ordinateur : entrée inchangée (trajet en voiture)', async () => {
   await h.evaluate(() => location.hash = 'boutique'); let trip = false; const t0 = Date.now();

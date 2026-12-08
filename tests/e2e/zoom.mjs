@@ -8,12 +8,12 @@ async function page(dev) { const c = await b.newContext(dev); const p = await c.
   await p.goto(URL); await p.waitForFunction(() => window.__zoomT !== undefined, null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(2500); return p }
 const overlap = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 
-const p = await page(devices['iPhone 13']);
+const p = await page(devices['iPad (gen 7)']); // téléphone : page de texte, pincement permis (voir telephone.mjs)
 // Chromium sans tête ne reproduit pas le zoom de page de Safari iOS : on vérifie les protections elles-mêmes.
 await check('vue ville : pincement de page bloqué (touch-action + gesturestart)', async () => {
   assert.equal(await p.evaluate(() => getComputedStyle(document.body).touchAction), 'pan-x pan-y');
   assert.equal(await p.evaluate(() => { const e = new Event('gesturestart', { cancelable: true }); document.dispatchEvent(e); return e.defaultPrevented }), true) });
-// téléphone : le carrousel remplace zoom libre et étiquettes ; ces réglages se vérifient sur tablette portrait
+// téléphone : page qui défile sans zoom libre ni étiquettes ; ces réglages se vérifient sur tablette portrait
 const t = await page(devices['iPad (gen 7)']);
 await check('trackpad (ctrl + molette) sur le titre zoome la ville, pas la page', async () => {
   const z0 = await t.evaluate(() => window.__zoomT);
@@ -46,7 +46,7 @@ await check('iPad paysage : aucune étiquette sous le titre', async () => {
   const r = await q.locator('#tags a').evaluateAll(els => els.filter(e => e.style.visibility !== 'hidden').map(e => e.getBoundingClientRect().toJSON()));
   for (const x of r) assert.ok(!overlap(x, h), JSON.stringify(x)) });
 
-const r = await page(devices['iPhone 13']);
+const r = await page(devices['iPad (gen 7)']);
 await check('dans une pièce : pincement et ctrl + molette bloqués aussi', async () => {
   await r.evaluate(() => { location.hash = 'boutique' }); await r.waitForTimeout(3500);
   assert.equal(await r.evaluate(() => document.body.classList.contains('inside')), true);

@@ -39,7 +39,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Onest',sans-serif;-webkit
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .d{font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:-.05em}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
-body{touch-action:pan-x pan-y} /* ville, trajet ou pièce : un pincement ne zoome jamais la page */
+body:not(.tel){touch-action:pan-x pan-y} /* ville, trajet ou pièce : un pincement ne zoome jamais la page ; sur téléphone c'est une page de texte, elle reste agrandissable */
 #zoom{position:fixed;z-index:4;right:16px;bottom:76px;display:flex;flex-direction:column;gap:6px;transition:opacity .3s}
 #zoom button{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 8px 20px rgba(20,20,60,.12);font-size:20px;font-weight:600;display:grid;place-items:center}
 #zoom svg{width:18px;height:18px}
@@ -121,7 +121,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 .steps{counter-reset:s;list-style:none;margin-top:18px;display:grid;gap:14px}
 .steps li{counter-increment:s;padding-left:36px;position:relative;font-size:15px;line-height:1.45}
 .steps li:before{content:counter(s);position:absolute;left:0;top:-1px;width:21px;height:21px;border-radius:50%;background:var(--acc);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
-.cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+#inside .cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
 /* simulator */
@@ -199,15 +199,15 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 #page .ct>.btn{margin-top:18px;width:100%;justify-content:center}
 #page h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:34px 0 10px}
 #page .l{display:grid;gap:8px}
-#page .l a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 16px;border-radius:16px;background:#fff;color:var(--fg);text-decoration:none;box-shadow:0 8px 20px -14px rgba(20,20,60,.4)}
+#page .l a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 40px 14px 16px;/* droite : la flèche reste à gauche du bouton de Ren */border-radius:16px;background:#fff;color:var(--fg);text-decoration:none;box-shadow:0 8px 20px -14px rgba(20,20,60,.4)}
 #page .l a b{font-size:16px}#page .l a span{grid-column:1;font-size:13.5px;color:var(--mut);line-height:1.35}
 #page .l a small{grid-column:1;font-size:13.5px;font-weight:700;color:var(--acc)}
 #page .l a:after{content:'›';grid-column:2;grid-row:1/4;font-size:24px;color:var(--acc)}
 #page .pied{margin-top:30px;font-size:13px;color:var(--mut)}#page .pied a{color:inherit}
-.night #page .l a{background:rgba(255,255,255,.07)}
+.night #page .l a{background:rgba(255,255,255,.07)}.night #page .l a small{color:#A3ACFF}
 .tel #plus{display:block;font-size:22px;line-height:1;padding:4px 10px}.tel .ctl{display:none}
 .tel.ctl-open .ctl{display:flex;position:fixed;top:58px;right:14px;flex-direction:column;align-items:stretch;gap:8px;background:var(--card);padding:10px;border-radius:14px;box-shadow:0 20px 40px -20px rgba(20,20,60,.35)}
-.tel.inside #plus{display:none}
+.tel.inside #plus,.tel.inside .ctl{display:none}
 /* pièce sur téléphone : le panneau part du bas de la pièce et remonte par-dessus en défilant, toucher le haut fait défiler aussi */
 .tel #inside{top:0;padding-top:calc(38dvh + 22px);background:linear-gradient(rgba(244,242,238,0) 38dvh,rgba(244,242,238,.97) 38dvh);border-radius:0;box-shadow:none}
 .night.tel #inside{background:linear-gradient(rgba(21,23,46,0) 38dvh,rgba(21,23,46,.97) 38dvh)}
@@ -608,11 +608,11 @@ const up=e=>{if(!ptr.has(e.pointerId))return;const q=ptr.get(e.pointerId);ptr.de
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // molette sur la ville, ou pincement au trackpad (ctrl + molette) n'importe où : on zoome la ville, jamais la page
 addEventListener('wheel',e=>{if(e.target!==cv&&!e.ctrlKey)return;e.preventDefault();if(inside||trip)return;zoomT=clampZ(zoomT*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)));clampPan()},{passive:false});
-['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault())); // Safari iOS
+['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(!tel())e.preventDefault()})); // Safari iOS ; téléphone : page de texte, le pincement reste permis
 const zoomBy=f=>{zoomT=clampZ(zoomT*f);clampPan()};
 document.getElementById('zoom-in').onclick=()=>zoomBy(1.25);document.getElementById('zoom-out').onclick=()=>zoomBy(1/1.25);
 document.getElementById('zoom-home').onclick=()=>{zoomT=HOMEZ;pan.set(0,0,0)};
-if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},__homeZ:{get:()=>HOMEZ},__pr:{get:()=>R.getPixelRatio()},__page:{get:()=>pageEl.scrollTop},__focus:{get:()=>focusT.toArray()},__shadow:{get:()=>R.shadowMap.enabled?sun.shadow.mapSize.x:0}});
+if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},__homeZ:{get:()=>HOMEZ},__pr:{get:()=>R.getPixelRatio()},__page:{get:()=>pageEl.scrollTop},__focus:{get:()=>focusT.toArray()},__shadow:{get:()=>R.shadowMap.enabled?sun.shadow.mapSize.x:0},__frames:{get:()=>R.info.render.frame}});
 
 /* ================= ENTRER / SORTIR ================= */
 let inside=null,gen=0;const later=(ms,f)=>{const g=++gen;setTimeout(()=>g===gen&&f(),still?0:ms)};
@@ -623,7 +623,7 @@ function enter(id){const i=NEEDS.findIndex(n=>n.id===id);if(i<0)return leave();i
  if(!inside&&canTrip&&!still&&form!=='phone'){ /* téléphone : pas de trajet, on entre directement */if(trip&&trip.i===i)return;endTrip(false);drive(i).then(ok=>ok&&location.hash.slice(1)===id&&goIn(id,i));return}
  goIn(id,i)}
 function goIn(id,i){const first=!inside,ph=form==='phone';sfx.in();inside=id;sel(i);insideEl.classList.remove('show');
- document.body.classList.add('inside');
+ document.body.classList.add('inside');document.body.classList.remove('ctl-open');plus.setAttribute('aria-expanded',false);
  // ponytail: le HTML de la pièce arrive quand la caméra est posée : son premier rendu ne coupe pas le mouvement
  clearTimeout(enter.t);enter.t=setTimeout(()=>{if(inside!==id)return;scrollP=0;if(wantF===id){wantF=null;openFourchette(id)}else{renderRoom(NEEDS[i]);insideEl.scrollTop=0}insideEl.classList.add('show')},still?0:ph?450:first?800:350);
  layout(i);
@@ -927,7 +927,7 @@ function stepBounce(now){for(let i=BOUNCE.length;i--;){const b=BOUNCE[i],p=(now-
 const tmp=new THREE.Vector3(),clock=new THREE.Clock();let last=performance.now();
 // ?fps dans l'adresse : compteur d'images par seconde, pour mesurer sur un vrai téléphone
 const FPS=new URLSearchParams(location.search).has('fps')?Object.assign(document.body.appendChild(document.createElement('div')),{id:'fps',style:'position:fixed;z-index:99;left:8px;top:8px;background:#111;color:#fff;font:600 12px monospace;padding:4px 7px;border-radius:6px'}):null;let fpsN=0,fpsT=0;
-function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000){FPS.textContent=Math.round(fpsN*1000/(now-fpsT))+' fps';fpsN=0;fpsT=now}}const dt=Math.min(.05,(now-last)/1000);last=now;const t=clock.getElapsedTime()+(SHOT?2:0);
+function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000){FPS.textContent=Math.round(fpsN*1000/(now-fpsT))+' fps';fpsN=0;fpsT=now}}const dt=Math.max(0,Math.min(.05,(now-last)/1000)); /* jamais négatif : une horloge qui recule ferait diverger les amortis */last=now;const t=clock.getElapsedTime()+(SHOT?2:0);
  for(let i=TW.length;i--;){const w=TW[i],p=cl((now-w.t0)/w.ms);w.fn(p);if(p>=1){TW.splice(i,1);w.r()}}
  const k=1-Math.pow(.0009,dt); // amorti indépendant de la fréquence d'affichage (60 ou 120 Hz)
  if(trip)stepTrip(now,dt);else if(!inside)focusT.copy(homeOff).add(pan)
@@ -941,8 +941,8 @@ function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000)
  if(!inside&&!TW.length&&!still)spots.forEach((o,i)=>{o.position.y+=((i===cur&&!tel()?.3:0)-o.position.y)*k*.7});
  if(!still){spin.forEach((o,i)=>o.rotation.z=t*.8+i);if(life.visible)animLife(t);if(inside&&walls.visible)PANIM[inside]?.(t)}
  if(!fitted)fitHome();
- R.render(S,cam);
- if(!inside&&!TW.length&&!trip)placeTags();
+ if(!(tel()&&!inside&&pageEl.scrollTop>=pageEl.firstElementChild.offsetHeight))R.render(S,cam); // téléphone : la ville a défilé sous la page, on économise la batterie
+ if(!inside&&!TW.length&&!trip&&!tel())placeTags();
  requestAnimationFrame(frame)}
 /* étiquettes : jamais sous le titre ni sous la feuille du bas, jamais l'une sur l'autre ; le lieu choisi passe en premier.
    ponytail: tailles mises en cache, remises à zéro au redimensionnement */
@@ -958,12 +958,13 @@ let lastW=innerWidth,lastMobile=mobile;
 addEventListener('resize',()=>{setForm();setTel();fit();heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._w=el._h=0);
  if(innerWidth===lastW&&mobile===lastMobile)return; // barre d'adresse mobile : seule la hauteur bouge
  lastW=innerWidth;lastMobile=mobile;camForm();pan.set(0,0,0);if(mobile){fitted=false}else{HOMEZ=1;zoom=zoomT=1}
- if(inside)focusT.copy(roomOff)});
+ if(inside){focusT.copy(roomOff);zoomT=ROOMZ}});
 // mobile : on cadre la ville pour que tous les lieux et le kiosque tiennent entre le titre et la feuille du bas
 let fitted=!mobile; // ordinateur : on garde le cadrage large, le 01 se rejoint en glissant
-function fitHome(){fitted=true;cam.updateMatrixWorld();const P=[...spots,...EXTRA].map((o,i)=>{const v=new THREE.Vector3(0,i<NS?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
+function fitHome(){if(inside||TW.length)return; // refait au retour en ville, lieux posés
+ fitted=true;cam.zoom=1;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(homeOff);cam.lookAt(homeOff);cam.updateMatrixWorld();const P=[...spots,...EXTRA].map((o,i)=>{const v=new THREE.Vector3(0,i<NS?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
  const xs=P.map(v=>v.x),ys=P.map(v=>v.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
- const tb=tel()?pageEl.querySelector('.band').getBoundingClientRect().bottom:0,top=tel()?1-2*64/innerHeight:mobile?1-2*(document.querySelector('.hero').getBoundingClientRect().bottom+24)/innerHeight:1-2*150/innerHeight,bot=tel()?1-2*(tb-6)/innerHeight:-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z=Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1);
+ const tb=tel()?pageEl.querySelector('.band').offsetHeight:0,top=tel()?1-2*64/innerHeight:mobile?1-2*(document.querySelector('.hero').getBoundingClientRect().bottom+24)/innerHeight:1-2*150/innerHeight,bot=tel()?1-2*(tb-6)/innerHeight:-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z=Math.max(.3,Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1));
  const hw=(cam.right-cam.left)/2/z,hh=(cam.top-cam.bottom)/2/z,r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);
  homeOff.addScaledVector(r,((x0+x1)/2*z-(L+Rr)/2)*hw).addScaledVector(u,((y0+y1)/2*z-(top+bot)/2)*hh);focus.copy(homeOff);focusT.copy(homeOff);zoom=zoomT=HOMEZ=z;cam.zoom=z;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(focus);cam.lookAt(focus)}
 frame();
