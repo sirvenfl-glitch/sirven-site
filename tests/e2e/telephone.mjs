@@ -54,10 +54,21 @@ await check('lien direct #boutique puis retour à la page', async () => {
   assert.ok(await g.locator('#page').isVisible()) });
 const n = await page(phone);
 await check('nuit lisible', async () => {
-  await n.click('#plus'); await n.click('#b-night'); await n.waitForTimeout(800);
+  await n.click('#plus'); if (!(await n.evaluate(() => document.body.classList.contains('night')))) await n.click('#b-night'); await n.waitForTimeout(800); // le soir, la nuit est déjà là
+  assert.ok(await n.evaluate(() => document.body.classList.contains('night')));
   const r = await n.evaluate(() => { const lum = s => { const [r, g, b] = s.match(/[\d.]+/g).slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b };
     const t = lum(getComputedStyle(document.querySelector('#page h1')).color), bg = lum(getComputedStyle(document.querySelector('#page .ct')).backgroundColor); return (Math.max(t, bg) + .05) / (Math.min(t, bg) + .05) });
-  assert.ok(r >= 4.5, 'contraste ' + r.toFixed(2)) });
+  assert.ok(r >= 4.5, 'contraste ' + r.toFixed(2));
+  const pr = await n.evaluate(() => { const lum = s => { const [r, g, b] = s.match(/[\d.]+/g).slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4 }); return .2126 * r + .7152 * g + .0722 * b };
+    const t = lum(getComputedStyle(document.querySelector('#page .l a small')).color), bg = lum('rgb(37,39,57)'); return (Math.max(t, bg) + .05) / (Math.min(t, bg) + .05) });
+  assert.ok(pr >= 4.5, 'prix ' + pr.toFixed(2)) });
+await check('la flèche › des cartes ne passe jamais sous le bouton de Ren', async () => {
+  const [btn, fin] = await n.evaluate(() => { const a = document.querySelector('#page .l a'); return [document.getElementById('guide-btn').getBoundingClientRect().left, a.getBoundingClientRect().right - parseFloat(getComputedStyle(a).paddingRight)] });
+  assert.ok(fin < btn, `flèche jusqu'à ${fin}, bouton dès ${btn}`) });
+await check('ville sortie de l\'écran : plus de rendu 3D', async () => {
+  await n.evaluate(() => document.getElementById('page').scrollTop = 2000); await n.waitForTimeout(300);
+  const f0 = await n.evaluate(() => window.__frames); await n.waitForTimeout(500); assert.equal(await n.evaluate(() => window.__frames), f0);
+  await n.evaluate(() => document.getElementById('page').scrollTop = 0); await n.waitForTimeout(500); assert.ok(await n.evaluate(() => window.__frames) > f0) });
 const m = await page(phone, '', { reducedMotion: 'reduce' });
 await check('mouvement réduit : une offre ouvre sa pièce', async () => { await m.click('#page a[href="#seo"]'); await m.waitForTimeout(600); assert.ok(await open(m)) });
 await check('rotation vers tablette : la ville interactive revient', async () => {

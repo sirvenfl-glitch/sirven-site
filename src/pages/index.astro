@@ -121,7 +121,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 .steps{counter-reset:s;list-style:none;margin-top:18px;display:grid;gap:14px}
 .steps li{counter-increment:s;padding-left:36px;position:relative;font-size:15px;line-height:1.45}
 .steps li:before{content:counter(s);position:absolute;left:0;top:-1px;width:21px;height:21px;border-radius:50%;background:var(--acc);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
-.cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+#inside .cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
 /* simulator */
@@ -199,12 +199,12 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 #page .ct>.btn{margin-top:18px;width:100%;justify-content:center}
 #page h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:34px 0 10px}
 #page .l{display:grid;gap:8px}
-#page .l a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 16px;border-radius:16px;background:#fff;color:var(--fg);text-decoration:none;box-shadow:0 8px 20px -14px rgba(20,20,60,.4)}
+#page .l a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 40px 14px 16px;/* droite : la flèche reste à gauche du bouton de Ren */border-radius:16px;background:#fff;color:var(--fg);text-decoration:none;box-shadow:0 8px 20px -14px rgba(20,20,60,.4)}
 #page .l a b{font-size:16px}#page .l a span{grid-column:1;font-size:13.5px;color:var(--mut);line-height:1.35}
 #page .l a small{grid-column:1;font-size:13.5px;font-weight:700;color:var(--acc)}
 #page .l a:after{content:'›';grid-column:2;grid-row:1/4;font-size:24px;color:var(--acc)}
 #page .pied{margin-top:30px;font-size:13px;color:var(--mut)}#page .pied a{color:inherit}
-.night #page .l a{background:rgba(255,255,255,.07)}
+.night #page .l a{background:rgba(255,255,255,.07)}.night #page .l a small{color:#A3ACFF}
 .tel #plus{display:block;font-size:22px;line-height:1;padding:4px 10px}.tel .ctl{display:none}
 .tel.ctl-open .ctl{display:flex;position:fixed;top:58px;right:14px;flex-direction:column;align-items:stretch;gap:8px;background:var(--card);padding:10px;border-radius:14px;box-shadow:0 20px 40px -20px rgba(20,20,60,.35)}
 .tel.inside #plus,.tel.inside .ctl{display:none}
@@ -612,7 +612,7 @@ addEventListener('wheel',e=>{if(e.target!==cv&&!e.ctrlKey)return;e.preventDefaul
 const zoomBy=f=>{zoomT=clampZ(zoomT*f);clampPan()};
 document.getElementById('zoom-in').onclick=()=>zoomBy(1.25);document.getElementById('zoom-out').onclick=()=>zoomBy(1/1.25);
 document.getElementById('zoom-home').onclick=()=>{zoomT=HOMEZ;pan.set(0,0,0)};
-if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},__homeZ:{get:()=>HOMEZ},__pr:{get:()=>R.getPixelRatio()},__page:{get:()=>pageEl.scrollTop},__focus:{get:()=>focusT.toArray()},__shadow:{get:()=>R.shadowMap.enabled?sun.shadow.mapSize.x:0}});
+if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},__homeZ:{get:()=>HOMEZ},__pr:{get:()=>R.getPixelRatio()},__page:{get:()=>pageEl.scrollTop},__focus:{get:()=>focusT.toArray()},__shadow:{get:()=>R.shadowMap.enabled?sun.shadow.mapSize.x:0},__frames:{get:()=>R.info.render.frame}});
 
 /* ================= ENTRER / SORTIR ================= */
 let inside=null,gen=0;const later=(ms,f)=>{const g=++gen;setTimeout(()=>g===gen&&f(),still?0:ms)};
@@ -941,8 +941,8 @@ function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000)
  if(!inside&&!TW.length&&!still)spots.forEach((o,i)=>{o.position.y+=((i===cur&&!tel()?.3:0)-o.position.y)*k*.7});
  if(!still){spin.forEach((o,i)=>o.rotation.z=t*.8+i);if(life.visible)animLife(t);if(inside&&walls.visible)PANIM[inside]?.(t)}
  if(!fitted)fitHome();
- R.render(S,cam);
- if(!inside&&!TW.length&&!trip)placeTags();
+ if(!(tel()&&!inside&&pageEl.scrollTop>=pageEl.firstElementChild.offsetHeight))R.render(S,cam); // téléphone : la ville a défilé sous la page, on économise la batterie
+ if(!inside&&!TW.length&&!trip&&!tel())placeTags();
  requestAnimationFrame(frame)}
 /* étiquettes : jamais sous le titre ni sous la feuille du bas, jamais l'une sur l'autre ; le lieu choisi passe en premier.
    ponytail: tailles mises en cache, remises à zéro au redimensionnement */
