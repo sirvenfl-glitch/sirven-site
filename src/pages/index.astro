@@ -149,6 +149,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
 @keyframes board{from{opacity:0;transform:translateY(56px)}}
 /* le musée */
+.wing .more{margin:20px 0 84px}@media(min-width:1000px){.wing .more{margin-bottom:0}}
 .wing{max-width:1180px;margin:34px auto 0}.wing h3{font-size:28px;margin-bottom:16px}
 .works{display:grid;gap:18px}
 .work{display:block;background:rgba(255,255,255,.94);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;border:1px solid rgba(20,20,60,.07);box-shadow:0 2px 6px rgba(20,20,60,.06);transition:transform .3s}
@@ -312,6 +313,11 @@ const WORKS=[
   {k:'nexity',name:'Nexity',tag:'2022 à 2024',angle:'Assistant chef de projet SEA/SMA puis chef de projet digital. Campagnes nationales sur l\'immobilier neuf, sur Google, Meta, LinkedIn, TikTok, Snapchat et Pinterest.'}]},
  {cat:'Logiciels internes et devis automatiques',items:[{k:'devis-auto',name:'Du brief au devis PDF',tag:'Outil interne',angle:'Le guide de ce site pose les questions, le devis se remplit, un bouton sort le PDF. Exemple sur un brief fictif.'}]},
 ].filter(w=>w.items.length);
+// exemples montrés dans chaque pièce (clés de WORKS) ; le reste est au musée
+const EXEMPLES={'site-simple':['metier-restaurant','metier-coiffeur','secours-pare-brise'],'boutique':['ozk-shop','blondelice'],
+ 'refonte':['agencelinky','emon','compose-paris'],'automatisation':['devis-auto'],'google-ads':['metier-page-ads','nexity'],
+ 'social-ads':['nexity'],'seo':['secours-pare-brise'],'entreprise':['flaynn','nakama','okeat']};
+const WK=Object.fromEntries(WORKS.flatMap(w=>w.items).map(x=>[x.k,x]));
 const WORKN=WORKS.reduce((a,w)=>a+w.items.length,0);NEEDS.find(n=>n.musee).price=`${WORKN} réalisations`;
 const NS=NEEDS.length;
 const ICON={'site-simple':'maison','boutique':'étal','refonte':'échafaudage','automatisation':'engrenage','google-ads':'panneau','social-ads':'téléphone','seo':'phare','maintenance':'caisse à outils','entreprise':'tour','musee':'musée'};
@@ -594,6 +600,8 @@ function renderRoom(n){document.getElementById('crumb-cur').textContent=n.n;
   ${box('03','Et ensuite',`<ol class="steps">${n.ensuite.map(x=>`<li>${x}</li>`).join('')}</ol><div class="cta"><button class="btn" onclick="brief('${n.id}')">Commencer mon brief →</button><button class="btn ghost" onclick="location.hash=''">Revenir dans la ville</button></div>`)}
   ${sim}
  </div>`;
+ const ex=(EXEMPLES[n.id]||[]).map(k=>WK[k]).filter(Boolean);
+ if(ex.length)document.getElementById('inside').insertAdjacentHTML('beforeend',`<section class="wing"><h3 class="d">Déjà réalisé</h3><div class="works">${ex.map(card).join('')}</div><a class="btn ghost more" href="#musee">Voir toutes les réalisations (${WORKN}) →</a></section>`);
  if(n.sim==='devis')bindDevis();else if(n.sim)bindSim(n.sim);tilt()}
 
 /* simulateur. Google : la garantie (10 appels pour 400 €, 40 € l'appel au plus).
@@ -726,8 +734,9 @@ function brief(id){openGuide();const t0=Date.now(),n=NEEDS.find(x=>x.id===id),b=
 window.brief=brief;
 function guideSay(t,quiet){if(!document.body.classList.contains('guide-open')&&quiet)return;say(t)}
 function openGuide(){document.body.classList.add('guide-open');if(!log.children.length)start();if(location.hash==='#guide')history.replaceState(null,'',inside?'#'+inside:location.pathname+location.search)}
-function renderMusee(n){const card=w=>{const inner=`<img src="/musee/${w.k}.jpg" alt="Page d'accueil : ${w.name}" loading="lazy" width="1280" height="800"><div><small>${w.tag}</small><b>${w.name}</b><span>${w.angle}</span>${w.url?`<em>${w.url.replace(/^https?:\/\/(www\.)?|\/$/g,'')} ↗</em>`:''}</div>`;
+const card=w=>{const inner=`<img src="/musee/${w.k}.jpg" alt="Page d'accueil : ${w.name}" loading="lazy" width="1280" height="800"><div><small>${w.tag}</small><b>${w.name}</b><span>${w.angle}</span>${w.url?`<em>${w.url.replace(/^https?:\/\/(www\.)?|\/$/g,'')} ↗</em>`:''}</div>`;
   return w.url?`<a class="work" href="${w.url}" target="_blank" rel="noopener">${inner}</a>`:`<div class="work">${inner}</div>`};
+function renderMusee(n){
  document.getElementById('inside').innerHTML=`<div class="room-head"><div class="k">${ICON[n.id]} · ${WORKN} réalisations</div><h2 class="d">${n.lieu}</h2><p>Des applications, une boutique, des sites sur mesure, des maquettes par métier et des outils internes. Cliquez sur une réalisation pour la voir en vrai.</p><div class="scroll">Faites défiler, la pièce tourne avec vous</div></div>
  ${WORKS.map(w=>`<section class="wing"><h3 class="d">${w.cat}</h3><div class="works">${w.items.map(card).join('')}</div></section>`).join('')}
  <div class="boards"><section class="board"><div class="t" data-n="→">Et le vôtre ?</div><h3 class="d">Un projet qui ressemble à l'un d'eux ?</h3><div class="cta"><button class="btn" onclick="document.getElementById('guide-btn').click()">En parler au guide →</button><button class="btn ghost" onclick="location.hash=''">Revenir dans la ville</button></div></section></div>`}
