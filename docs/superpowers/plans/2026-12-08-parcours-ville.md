@@ -30,7 +30,7 @@
 
 ---
 
-### Tâche 1 : fourchettes dans le contenu
+### Task 1: fourchettes dans le contenu
 
 **Files :** Modify `src/data/contenu.js` · Test `tests/fourchette.test.mjs`
 
@@ -50,7 +50,7 @@
 - [ ] Ajouter les fourchettes de la spec et la fonction.
 - [ ] Lancer `node --test tests/` : succès attendu. Commit.
 
-### Tâche 2 : zoom, gestes et responsive
+### Task 2: zoom, gestes et responsive
 
 **Files :** Modify `src/pages/index.astro` (CSS et code autour de `mobile`, `fit`, `clampZ`, `PANX`, pointer, molette, `frame`, `fitHome`) · Test `tests/e2e/zoom.mjs`
 
@@ -74,7 +74,7 @@
 - [ ] Sur téléphone, les étiquettes montrent `n.court` (nouveau champ de `NEEDS` : « Site », « Boutique », « Refonte », « Automatiser », « Google Ads », « Réseaux », « SEO », « Maintenance », « Sur-mesure », « Musée »). Si deux étiquettes se chevauchent, on masque celle de plus grand indice, jamais celle de `cur`.
 - [ ] Lancer le test : succès attendu. Captures sur iPhone SE, iPhone 13, iPad portrait et paysage, ordinateur 1 440 px. Commit.
 
-### Tâche 3 : le fil, l'arrivée et le trajet
+### Task 3: le fil, l'arrivée et le trajet
 
 **Files :** Modify `src/pages/index.astro` (`.hero`, `.crumb`, `goIn`, `leave`, `drive`, `TRIPZ`) · Test `tests/e2e/parcours.mjs`
 
@@ -92,7 +92,7 @@
 - [ ] Coder les deux boutons sous le titre, le titre réduit sur téléphone (`clamp`, environ 30 % de hauteur au plus), `TRIPZ` à 1,6 × `HOMEZ`, et le trajet limité à 2,5 s (`T.ms`).
 - [ ] Lancer le test : succès attendu. Commit.
 
-### Tâche 4 : la pièce et la fourchette
+### Task 4: la pièce et la fourchette
 
 **Files :** Modify `src/pages/index.astro` (`renderRoom`, `#inside` CSS, `brief()`, `Q_BRIEF`, `pdfHTML`) · Modify `outils/brief-google.gs` · Test `tests/e2e/fourchette.mjs`
 
@@ -119,7 +119,7 @@
 - [ ] Dans `brief-google.gs`, ajouter une colonne « Fourchette » en fin d'onglet Briefs (ajoutée si absente) et une ligne « Fourchette : … » dans l'e-mail. Les envois sans `fourchette` restent valides.
 - [ ] Lancer le test : succès attendu. Commit.
 
-### Tâche 5 : le guide IA
+### Task 5: le guide IA
 
 **Files :** Create `src/lib/guide.js`, `src/pages/api/guide.js` · Modify `astro.config.mjs` (`output:'hybrid'`), `src/pages/index.astro` (guide), `src/pages/confidentialite.astro` · Test `tests/guide.test.mjs`, `tests/e2e/guide.mjs`
 
@@ -155,7 +155,7 @@
 - [ ] Dans `/confidentialite`, ajouter le paragraphe « Le guide Ren » : messages traités par Anthropic pour répondre, non enregistrés par sirven.dev.
 - [ ] Lancer les tests : succès attendu. Commit.
 
-### Tâche 6 : vérification d'ensemble et PR
+### Task 6: vérification d'ensemble et PR
 
 - [ ] `npm run build` sans erreur, `node --test tests/` et les 4 scripts e2e passent.
 - [ ] Captures (iPhone SE, iPhone 13, iPad portrait et paysage, ordinateur), de nuit et de jour, vérifiées à l'œil.
