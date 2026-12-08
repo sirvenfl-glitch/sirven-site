@@ -74,6 +74,19 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
 /* simulator */
+.board.wide{grid-column:1/-1}
+.dv{display:grid;gap:24px;margin-top:8px}@media(min-width:1000px){.dv{grid-template-columns:280px 1fr}}
+.dv label{display:block;font-size:13px;font-weight:600;margin-top:12px}
+.dv input{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1.5px solid rgba(20,20,60,.15);border-radius:10px;font:inherit;font-size:15px;background:#fff;color:#14161c}
+.dv input:focus{outline:none;border-color:var(--acc)}.dv .cta{margin-top:18px}
+.dv .ok{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.45;color:var(--mut);margin-top:12px}.dv .ok input{width:auto;margin:2px 0 0}
+.paper{background:#fff;color:#14161c;border-radius:14px;padding:24px;box-shadow:0 10px 30px rgba(20,20,60,.1);font-size:13px;align-self:start}
+.paper .h{display:flex;justify-content:space-between;gap:12px}.paper .h b{font-family:'Bricolage Grotesque';font-size:22px;letter-spacing:-.02em}
+.paper small{color:#6b6f7b}.paper table{width:100%;border-collapse:collapse;margin-top:18px}
+.paper th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#6b6f7b;font-weight:600}
+.paper th,.paper td{padding:8px 0;border-bottom:1px solid #eee;text-align:left}.paper .r{text-align:right;white-space:nowrap;padding-left:10px}
+.paper .tot td{border:0;padding:4px 0}.paper .tot.g td{font-weight:700;font-size:15px;padding-top:8px}
+.night .dv input{background:#1e2040;color:#fff;border-color:rgba(255,255,255,.18)}
 .sim label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:14px}
 .sim input[type=range]{width:100%;margin-top:10px;accent-color:var(--acc)}
 .sim .out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
@@ -254,7 +267,7 @@ const NEEDS=[
   ensemble:['Mises à jour et sauvegardes','Petites modifications','Surveillance que le site répond','Premier mois offert après une création'],
   delai:'Chaque mois, sans engagement long',
   ensuite:['Vous me donnez l\'accès à votre site','Vérification','Forfait mensuel']},
- {id:'entreprise',n:'Sur-mesure : apps et logiciels',line:'Web apps, applications, logiciels internes',price:'audit offert',
+ {id:'entreprise',n:'Sur-mesure : apps et logiciels',line:'Web apps, applications, logiciels internes',price:'audit offert',sim:'devis',
   lieu:'Ici, on construit l\'outil qui n\'existe pas encore pour votre métier.',
   ensemble:['Web apps et applications sur mesure','Logiciels internes : suivi, planning, tableaux de bord','Systèmes de devis automatiques, du formulaire au PDF','Un audit offert de votre besoin, puis un devis précis'],
   delai:'Sur devis',
@@ -569,11 +582,11 @@ document.getElementById('back').onclick=()=>{location.hash=''};
 
 function renderRoom(n){document.getElementById('crumb-cur').textContent=n.n;
  if(n.musee)return renderMusee(n);
- const box=(k,t,body)=>`<section class="board"><div class="t" data-n="${k}">${t}</div>${body}</section>`;
+ const box=(k,t,body,c='')=>`<section class="board ${c}"><div class="t" data-n="${k}">${t}</div>${body}</section>`;
  let combien;
  if(n.tiers)combien=`<div class="tiers">${n.tiers.map((t,i)=>`<div class="tier${i===0?' top':''}"><b>${t[0]}</b><span>${t[1]}</span><em>${t[2]}</em></div>`).join('')}</div><p class="note">Délai : ${n.delai}. Tout ce qui dépasse le périmètre écrit devient une option, annoncée avant.</p>`;
  else combien=`<div class="price d">${n.price}</div>${n.garantie?`<p class="note" style="color:var(--fg);font-weight:600">${n.garantie}</p>`:''}${n.options?`<ul>${n.options.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}<p class="note">Délai : ${n.delai||'donné avec le devis'}.${n.credit?' '+n.credit:''}</p>`;
- const sim=n.sim?box('04','Simulez votre budget',simHTML(n.sim)):'';
+ const sim=n.sim==='devis'?box('04','Essayez un devis automatique',devisHTML(),'wide'):n.sim?box('04','Simulez votre budget',simHTML(n.sim)):'';
  document.getElementById('inside').innerHTML=`<div class="room-head"><div class="k">${ICON[n.id]} · ${n.n}</div><h2 class="d">${n.lieu}</h2><p>${n.line}. Lisez les tableaux, puis dites-moi où vous en êtes : je reviens vers vous avec une réponse précise.</p><div class="scroll">Faites défiler, la pièce tourne avec vous</div></div>
  <div class="boards${n.sim?' four':''}">
   ${box('01','Ce qu\'on fait ensemble',`<h3 class="d">${n.n}</h3><ul>${n.ensemble.map(x=>`<li>${x}</li>`).join('')}</ul>`)}
@@ -581,7 +594,7 @@ function renderRoom(n){document.getElementById('crumb-cur').textContent=n.n;
   ${box('03','Et ensuite',`<ol class="steps">${n.ensuite.map(x=>`<li>${x}</li>`).join('')}</ol><div class="cta"><button class="btn" onclick="brief('${n.id}')">Commencer mon brief →</button><button class="btn ghost" onclick="location.hash=''">Revenir dans la ville</button></div>`)}
   ${sim}
  </div>`;
- if(n.sim)bindSim(n.sim);tilt()}
+ if(n.sim==='devis')bindDevis();else if(n.sim)bindSim(n.sim);tilt()}
 
 /* simulateur. Google : la garantie (10 appels pour 400 €, 40 € l'appel au plus).
    Réseaux sociaux : fourchette marché 2026 pour les services locaux, 4 à 20 € par contact (blogs d'agences, pas une promesse). */
@@ -591,6 +604,43 @@ function simHTML(k){const g=k==='google',b0=g?400:300;return `<div class="sim"><
  <p class="note">${g?'Repère : la garantie de lancement, 10 appels pour 400 € investis. Au-delà, estimation proportionnelle, confirmée pendant l\'audit.':'Fourchette observée sur le marché pour les services locaux, pas une garantie : votre secteur et votre ville la déplacent. On la précise pendant l\'audit, avant de dépenser un euro.'}</p></div>`}
 function bindSim(k){const r=document.getElementById('bud'),up=()=>{const b=+r.value;document.getElementById('bv').textContent=b.toLocaleString('fr-FR')+' €';
  document.getElementById('r1').textContent=k==='google'?(b===400?'10':'≈ '+Math.floor(b/40)):Math.floor(b/SOC[1])+' à '+Math.floor(b/SOC[0])};r.oninput=up;up()}
+/* devis automatique : métier + entreprise + numéro, le devis se remplit en direct.
+   Lignes et prix d'exemple, fictifs. Même table dans outils/brief-google.gs (e-mail) : garder les deux pareilles. */
+const METIERS={
+ 'Plombier':[['Déplacement et diagnostic',1,60],['Remplacement d\'un chauffe-eau 200 L',1,890],['Main-d\'œuvre (heures)',3,55]],
+ 'Électricien':[['Diagnostic du tableau',1,80],['Mise aux normes du tableau électrique',1,1150],['Ajout de prises',4,65]],
+ 'Peintre':[['Protection et préparation',1,180],['Murs et plafond, 2 couches (m²)',38,24],['Fournitures',1,140]],
+ 'Menuisier':[['Prise de mesures sur place',1,50],['Placard sur mesure, 2 portes',1,1380],['Pose',1,220]],
+ 'Paysagiste':[['Taille des haies (mètres)',45,6],['Tonte et évacuation',1,120],['Plantation d\'un massif',1,340]],
+ 'Photographe':[['Séance photo, 2 h',1,290],['Retouche (photos)',25,8],['Galerie en ligne',1,40]],
+ 'Coach sportif':[['Bilan de départ',1,60],['Séances individuelles',10,55],['Programme personnalisé',1,90]],
+ 'Traiteur':[['Pièces salées',120,2.2],['Pièces sucrées',80,1.9],['Service (heures)',4,32]]};
+const lignes=m=>METIERS[Object.keys(METIERS).find(k=>k.toLowerCase()===m.trim().toLowerCase())]||[['Prestation'+(m.trim()?' : '+m.trim():''),1,400],['Déplacement',1,40],['Fournitures',1,80]];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=v=>v.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+let dvT0=0;
+function devisHTML(){return `<h3 class="d">Votre métier, votre numéro : le devis se fait tout seul.</h3><div class="dv"><div>
+ <label>Votre métier<input id="dv-m" list="dv-l" maxlength="40" placeholder="Plombier" autocomplete="off"></label><datalist id="dv-l">${Object.keys(METIERS).map(k=>`<option value="${k}">`).join('')}</datalist>
+ <label>Votre entreprise<input id="dv-e" maxlength="40" placeholder="Martin Plomberie" autocomplete="organization"></label>
+ <label>Numéro du devis<input id="dv-n" maxlength="20" placeholder="2026-014" autocomplete="off"></label>
+ <div class="cta"><button class="btn" id="dv-pdf">Télécharger le PDF</button><button class="btn ghost" id="dv-mail">Le recevoir par e-mail</button></div>
+ <form id="dv-f" hidden><label>Votre e-mail<input id="dv-x" type="email" maxlength="80" autocomplete="email" required></label>
+  <label class="ok"><input type="checkbox" required> Votre e-mail sert uniquement à vous envoyer ce devis. Il est noté dans mon tableau de suivi (Google Sheets), jamais revendu ni partagé.</label>
+  <div class="cta"><button class="btn">Envoyer</button></div></form><p class="note" id="dv-s"></p>
+ </div><div class="paper" id="dv-p"></div></div><p class="note">Lignes et prix d'exemple, fictifs. Le vôtre reprend vos prestations, vos tarifs et vos mentions, et part tout seul quand un client remplit votre formulaire.</p>`}
+function devisDoc(){const v=id=>document.getElementById(id).value.trim(),m=v('dv-m'),e=v('dv-e')||'Votre entreprise',num=v('dv-n')||'2026-014',L=lignes(m),ht=L.reduce((a,l)=>a+l[1]*l[2],0);
+ return {m,e,num,html:`<div class="h"><div><b>${esc(e)}</b><br><small>${esc(m||'Votre métier')}</small></div><div style="text-align:right"><b>Devis</b><br><small>n° ${esc(num)}<br>${new Date().toLocaleDateString('fr-FR')}</small></div></div>
+ <table><tr><th>Prestation</th><th class="r">Qté</th><th class="r">Prix</th><th class="r">Total</th></tr>${L.map(l=>`<tr><td>${esc(l[0])}</td><td class="r">${l[1]}</td><td class="r">${eur(l[2])}</td><td class="r">${eur(l[1]*l[2])}</td></tr>`).join('')}
+ <tr class="tot"><td colspan="3">Total HT</td><td class="r">${eur(ht)}</td></tr><tr class="tot"><td colspan="3">TVA 20 %</td><td class="r">${eur(ht*.2)}</td></tr><tr class="tot g"><td colspan="3">Total TTC</td><td class="r">${eur(ht*1.2)}</td></tr></table>
+ <p style="margin-top:16px"><small>Devis d'exemple généré sur sirven.dev. Prix fictifs.</small></p>`}}
+function bindDevis(){dvT0=Date.now();const p=document.getElementById('dv-p'),up=()=>{p.innerHTML=devisDoc().html};['dv-m','dv-e','dv-n'].forEach(id=>document.getElementById(id).oninput=up);up();
+ const st=document.getElementById('dv-s'),f=document.getElementById('dv-f');
+ document.getElementById('dv-pdf').onclick=()=>{const d=devisDoc(),w=open('','_blank');if(!w)return st.textContent='Autorisez les fenêtres pour ce site, puis réessayez.';
+  w.document.write(`<!doctype html><meta charset="utf-8"><title>Devis ${esc(d.num)}</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:720px;margin:40px auto;color:#14161c}.h{display:flex;justify-content:space-between}b{font-size:22px}small{color:#6b6f7b}table{width:100%;border-collapse:collapse;margin-top:24px}th,td{padding:9px 0;border-bottom:1px solid #ddd;text-align:left}th{font-size:11px;text-transform:uppercase;color:#6b6f7b}.r{text-align:right;padding-left:12px}.tot td{border:0}.g td{font-weight:700;font-size:16px}</style>${d.html}<script>onload=()=>print()<\/script>`);w.document.close()};
+ document.getElementById('dv-mail').onclick=()=>{f.hidden=false;document.getElementById('dv-x').focus()};
+ f.onsubmit=async ev=>{ev.preventDefault();const d=devisDoc(),email=document.getElementById('dv-x').value.trim();st.textContent='Envoi…';let ok=false;
+  if(BRIEF_URL)try{const r=await fetch(BRIEF_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'simulation',metier:d.m,entreprise:d.e,num:d.num,email,ms:Date.now()-dvT0})});ok=(await r.json()).ok===true}catch(e){}
+  st.textContent=ok?`Envoyé à ${email}. Regardez aussi vos indésirables.`:'L\'envoi n\'a pas marché. Téléchargez le PDF, il contient le même devis.';if(ok)f.hidden=true}}
 function tilt(){if(still||mobile)return;document.querySelectorAll('.board').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*6}deg) translateZ(8px)`};c.onpointerleave=()=>{c.style.transform=''}})}
 
 /* ================= GUIDE (scénarisé, jamais de prix hors grille) ================= */

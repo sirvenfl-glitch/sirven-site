@@ -19,3 +19,12 @@ Chaque modification du script demande **Déployer > Gérer les déploiements > M
 Ouvrez `outils/devis.html` dans votre navigateur, cliquez **Charger les briefs reçus** (adresse `/exec` et clé `CLE` demandées la première fois), choisissez le brief, **Générer le PDF**.
 
 `outils/` n'est pas publié avec le site.
+
+## Devis simulé (pièce « Sur-mesure »)
+
+Le même script envoie aussi le devis d'exemple au visiteur qui le demande par e-mail, et range sa demande dans l'onglet « Simulations » de la feuille (créé tout seul).
+
+- Après avoir collé la nouvelle version du script : Déployer > Gérer les déploiements > modifier > Nouvelle version. L'adresse ne change pas.
+- Garde-fous : 1 envoi par adresse et par heure, 30 envois par tranche de 10 minutes pour tout le site, aucun lien accepté dans les champs libres.
+- Quota Google : 100 e-mails par jour avec un compte Gmail gratuit, briefs compris.
+- La table des métiers et des prix d'exemple existe en deux exemplaires (`src/pages/index.astro` et `outils/brief-google.gs`) : modifier les deux.
