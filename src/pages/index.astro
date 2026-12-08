@@ -633,7 +633,7 @@ function devisHTML(){return `<h3 class="d">Votre métier, votre numéro : le dev
  <label>Numéro du devis<input id="dv-n" maxlength="20" placeholder="2026-014" autocomplete="off"></label>
  <div class="cta"><button class="btn" id="dv-pdf">Télécharger le PDF</button><button class="btn ghost" id="dv-mail">Le recevoir par e-mail</button></div>
  <form id="dv-f" hidden><label>Votre e-mail<input id="dv-x" type="email" maxlength="80" autocomplete="email" required></label>
-  <label class="ok"><input type="checkbox" required> Votre e-mail sert uniquement à vous envoyer ce devis. Il est noté dans mon tableau de suivi (Google Sheets), jamais revendu ni partagé.</label>
+  <label class="ok"><input type="checkbox" required> Votre e-mail sert uniquement à vous envoyer ce devis. Il est noté dans mon tableau de suivi (Google Sheets), jamais revendu ni partagé. <a href="/confidentialite" target="_blank">En savoir plus</a></label>
   <div class="cta"><button class="btn">Envoyer</button></div></form><p class="note" id="dv-s"></p>
  </div><div class="paper" id="dv-p"></div></div><p class="note">Lignes et prix d'exemple, fictifs. Le vôtre reprend vos prestations, vos tarifs et vos mentions, et part tout seul quand un client remplit votre formulaire.</p>`}
 function devisDoc(){const v=id=>document.getElementById(id).value.trim(),m=v('dv-m'),e=v('dv-e')||'Votre entreprise',num=v('dv-n')||'2026-014',L=lignes(m),ht=L.reduce((a,l)=>a+l[1]*l[2],0);
@@ -722,7 +722,7 @@ function brief(id){openGuide();const t0=Date.now(),n=NEEDS.find(x=>x.id===id),b=
   input('Votre e-mail, pour recevoir le devis ?','email',v=>{b.contact.email=v;
    input('Un téléphone, si vous préférez être appelé ?','tel',v=>{b.contact.tel=v;
     ask('Vos réponses me sont envoyées par e-mail et rangées dans mon tableau de suivi (Google Sheets). Elles servent uniquement à préparer votre devis et à vous recontacter. Elles ne sont ni revendues ni partagées. Vous pouvez demander leur suppression à tout moment.',[
-     ['J\'accepte, envoyer mon brief',()=>done()],['Non merci',()=>{say('Pas de souci, rien n\'est enregistré. Vous pouvez aussi m\'écrire directement.');ch.innerHTML=''}]])},'Passer')})});
+     ['J\'accepte, envoyer mon brief',()=>done()],['Lire la page confidentialité',()=>open('/confidentialite','_blank')],['Non merci',()=>{say('Pas de souci, rien n\'est enregistré. Vous pouvez aussi m\'écrire directement.');ch.innerHTML=''}]])},'Passer')})});
  const done=async()=>{b.ref='B'+Date.now().toString(36).toUpperCase();try{const all=JSON.parse(localStorage.getItem('sirven-briefs')||'[]');all.push(b);localStorage.setItem('sirven-briefs',JSON.stringify(all))}catch(e){}
   ch.innerHTML='';say('Envoi de votre brief…');let ok=false;
   // text/plain : pas de requête préalable CORS, le script Google l'accepte directement
