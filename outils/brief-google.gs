@@ -105,7 +105,7 @@ function contact(b) {
   const cache = CacheService.getScriptCache(), n = +(cache.get('n') || 0);
   if (n >= 30) return out({ok: false});
   cache.put('n', String(n + 1), 600);
-  const projet = [txt(b.projectType, 40), txt(b.budget, 40), txt(b.deadline, 40)].join(' · ');
+  const projet = [txt(b.projectType, 60), txt(b.budget, 60), txt(b.deadline, 60)].join(' · ');
   feuilleContacts().appendRow([new Date(), nom, email, projet, desc].map(sur));
   try { MailApp.sendEmail({to: Session.getEffectiveUser().getEmail(), replyTo: email, subject: 'Nouveau message · ' + nom,
     body: nom + '\n' + email + '\n\n' + projet + '\n\n' + desc}); } catch (x) {}
