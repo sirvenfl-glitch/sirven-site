@@ -16,13 +16,14 @@ function doPost(e) {
     cache.put('n', String(n + 1), 600);
     const rep = Object.values(b.answers || {}).map(a => a.q + ' : ' + a.v).join('\n');
     feuille().appendRow([new Date(), b.ref, b.needName, c.nom, c.email, c.tel || '', rep, JSON.stringify(b)].map(sur));
-    MailApp.sendEmail({
+    // quota d'e-mails épuisé : le brief reste dans la feuille, le visiteur ne voit pas d'erreur
+    try { MailApp.sendEmail({
       to: Session.getEffectiveUser().getEmail(),
       replyTo: c.email,
       subject: 'Nouveau brief ' + b.ref + ' · ' + b.needName + ' · ' + c.nom,
       body: c.nom + '\n' + c.email + (c.tel ? '\n' + c.tel : '') + '\n\n' + b.needName + ' (' + (b.price || '') + ')\n\n' + rep +
         '\n\nOuvrez outils/devis.html puis « Charger les briefs reçus » pour préparer le devis.'
-    });
+    }); } catch (x) {}
     return out({ok: true});
   } catch (err) {
     return out({ok: false});
@@ -65,9 +66,12 @@ function simulation(b) {
   const m = txt(b.metier, 40), ent = txt(b.entreprise, 40) || 'Votre entreprise', num = txt(b.num, 20) || '2026-014', email = txt(b.email, 80);
   // le texte libre part chez un inconnu : pas de lien ni d'adresse dedans, sinon le formulaire servirait à envoyer du spam
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !(b.ms > 3000) || [m, ent, num].some(v => /https?:|www\.|@|\.[a-z]{2,4}\b/i.test(v))) return out({ok: false});
-  const cache = CacheService.getScriptCache(), n = +(cache.get('n') || 0), cle = 'sim:' + email.toLowerCase();
+  // MailApp : ~100 e-mails par jour sur un Gmail gratuit. On en garde 25 pour les vrais briefs.
+  if (MailApp.getRemainingDailyQuota() < 25) return out({ok: false});
+  // compteur séparé de celui des briefs : un spam sur la simulation ne bloque pas les briefs
+  const cache = CacheService.getScriptCache(), n = +(cache.get('ns') || 0), cle = 'sim:' + email.toLowerCase();
   if (n >= 30 || cache.get(cle)) return out({ok: false}); // 30 envois / 10 min en tout, 1 par adresse et par heure
-  cache.put('n', String(n + 1), 600); cache.put(cle, '1', 3600);
+  cache.put('ns', String(n + 1), 600); cache.put(cle, '1', 3600);
   const k = Object.keys(METIERS).find(x => x.toLowerCase() === m.toLowerCase());
   const L = k ? METIERS[k] : [['Prestation' + (m ? ' : ' + m : ''), 1, 400], ['Déplacement', 1, 40], ['Fournitures', 1, 80]];
   const eur = v => v.toFixed(2).replace('.', ',') + ' €', e = v => String(v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
