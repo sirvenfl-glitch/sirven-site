@@ -16,13 +16,13 @@ function doPost(e) {
     if (n >= 30) return out({ok: false});
     cache.put('n', String(n + 1), 600);
     const rep = Object.values(b.answers || {}).map(a => a.q + ' : ' + a.v).join('\n');
-    feuille().appendRow([new Date(), b.ref, b.needName, c.nom, c.email, c.tel || '', rep, JSON.stringify(b)].map(sur));
+    feuille().appendRow([new Date(), b.ref, b.needName, c.nom, c.email, c.tel || '', rep, JSON.stringify(b), b.fourchette || ''].map(sur));
     // quota d'e-mails épuisé : le brief reste dans la feuille, le visiteur ne voit pas d'erreur
     try { MailApp.sendEmail({
       to: Session.getEffectiveUser().getEmail(),
       replyTo: c.email,
       subject: 'Nouveau brief ' + b.ref + ' · ' + b.needName + ' · ' + c.nom,
-      body: c.nom + '\n' + c.email + (c.tel ? '\n' + c.tel : '') + '\n\n' + b.needName + ' (' + (b.price || '') + ')\n\n' + rep +
+      body: c.nom + '\n' + c.email + (c.tel ? '\n' + c.tel : '') + '\n\n' + b.needName + ' (' + (b.price || '') + ')' + (b.fourchette ? '\nFourchette affichée : ' + b.fourchette : '') + '\n\n' + rep +
         '\n\nOuvrez outils/devis.html puis « Charger les briefs reçus » pour préparer le devis.'
     }); } catch (x) {}
     return out({ok: true});
@@ -42,7 +42,9 @@ function doGet(e) {
 function feuille() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let s = ss.getSheetByName('Briefs');
-  if (!s) { s = ss.insertSheet('Briefs'); s.appendRow(['Date', 'Réf.', 'Besoin', 'Nom', 'E-mail', 'Téléphone', 'Réponses', 'Données']); }
+  if (!s) { s = ss.insertSheet('Briefs'); s.appendRow(['Date', 'Réf.', 'Besoin', 'Nom', 'E-mail', 'Téléphone', 'Réponses', 'Données', 'Fourchette']); }
+  // feuille créée avant la colonne Fourchette : on ajoute l'en-tête
+  if (s.getRange(1, 9).getValue() === '') s.getRange(1, 9).setValue('Fourchette');
   return s;
 }
 // une valeur qui commence par = + - @ serait lue comme une formule par la feuille

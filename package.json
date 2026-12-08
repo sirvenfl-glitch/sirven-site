@@ -4,10 +4,11 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node outils/node22.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@astrojs/vercel": "^7.0.0",
     "astro": "^4.0.0",
     "three": "^0.160.0"
