@@ -1,11 +1,63 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
+// Page contact, au style de la ville (mêmes couleurs et polices que index.astro)
 ---
-
-<Base title="Contact — Sirven">
-  <Nav currentPage="contact" />
-
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · sirven.dev</title>
+<meta name="description" content="Parlons de votre projet : cinq questions courtes, réponse sous 24 h.">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style is:global>
+:root{--bg:#F4F2EE;--fg:#111;--acc:#2B3BFF;--mut:#6B6862;--line:rgba(20,20,60,.13)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:16px/1.6 Onest,system-ui,sans-serif;color:var(--fg);background:var(--bg);min-height:100vh}
+a{color:inherit}
+.top{max-width:1180px;margin:0 auto;padding:24px 24px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500}
+.logo{font:800 24px 'Bricolage Grotesque';text-decoration:none;letter-spacing:-.03em}.logo span{color:var(--acc)}
+.page-wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px;display:grid;gap:36px}
+.left-panel{position:relative;padding-left:22px}
+.progress-track{position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px;background:rgba(17,17,17,.08)}
+.progress-fill{width:100%;height:20%;border-radius:3px;background:var(--acc);transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.left-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.left-title{font:800 clamp(44px,7vw,78px)/.98 'Bricolage Grotesque';letter-spacing:-.045em;margin:14px 0 18px}
+.left-title em{font-style:normal;color:var(--acc)}
+.left-sub{font-size:18px;color:var(--mut);max-width:440px}
+.left-footer{margin-top:30px;display:grid;gap:10px;font-size:15px}
+.left-footer-item:before{content:'';display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--acc);margin-right:10px;vertical-align:middle}
+.right-panel{background:rgba(255,255,255,.93);border:1px solid rgba(20,20,60,.07);border-radius:22px;padding:28px 22px;box-shadow:0 2px 6px rgba(20,20,60,.06),0 24px 60px rgba(20,20,60,.06);align-self:start}
+.step,.success-step{display:none}.step.active,.success-step.active{display:block;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.step-num{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--acc)}
+.step-title{font:800 30px/1.05 'Bricolage Grotesque';letter-spacing:-.03em;margin-top:8px}
+.fields{display:grid;gap:18px;margin-top:24px}
+.field-label{display:flex;gap:8px;font-size:13px;font-weight:600}
+.field-input,.field-textarea{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;color:var(--fg);background:#fff;transition:border-color .2s}
+.field-textarea{min-height:150px;resize:vertical}
+.field-input:focus,.field-textarea:focus{outline:none;border-color:var(--acc)}
+.field-error{display:none;margin-top:8px;font-size:13px;font-weight:500;color:#C8402B}.field-error.visible{display:block}
+.options-grid{display:grid;gap:10px;margin-top:24px}
+.option-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:500;transition:border-color .2s,background .2s,transform .2s}
+.option-item:hover{border-color:var(--acc);transform:translateY(-1px)}
+.option-item.selected{border-color:var(--acc);background:rgba(43,59,255,.06)}
+.option-check{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(20,20,60,.25);transition:.2s}
+.option-item.selected .option-check{border-color:var(--acc);background:var(--acc);box-shadow:inset 0 0 0 3px #fff}
+.step-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.btn-next{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 14.5px Onest,sans-serif;cursor:pointer;transition:transform .2s,opacity .2s}
+.btn-next:hover{transform:translateY(-1px)}.btn-next:disabled{opacity:.55;cursor:wait}
+.btn-back{display:inline-flex;align-items:center;gap:8px;padding:10px 0;border:0;background:none;color:var(--mut);font:600 14px Onest,sans-serif;cursor:pointer}
+.btn-back:hover{color:var(--fg)}
+.form-note{font-size:13px;line-height:1.6;color:var(--mut)}.form-note a{text-decoration:underline}
+.success-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(43,59,255,.08)}
+.success-title{font:800 44px/1 'Bricolage Grotesque';letter-spacing:-.04em;margin-top:20px}.success-title em{font-style:normal;color:var(--acc)}
+.success-sub{margin-top:12px;font-size:17px;color:var(--mut)}
+.success-step .btn-next{margin-top:26px;text-decoration:none}
+@media(min-width:600px){.options-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.top{padding:28px 44px 0}.page-wrap{grid-template-columns:.95fr 1.05fr;gap:64px;padding:70px 44px 100px}.left-panel{position:sticky;top:60px;align-self:start}.right-panel{padding:40px 38px}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="/">sirven<span>.</span>dev</a><a href="/">Revenir dans la ville</a></div>
   <div class="page-wrap">
     <div class="left-panel">
       <div class="progress-track">
@@ -17,13 +69,13 @@ import Nav from '../components/Nav.astro';
           Parlons de votre <em>projet.</em>
         </h1>
         <p class="left-sub" data-fr="Cinq questions courtes, et je vous réponds sous 24 h." data-en="Five short questions, and I'll reply within 24 hours.">
-          Cinq questions courtes, et je vous réponds sous 24 h.
+          Cinq questions courtes, et je vous réponds sous 24&nbsp;h.
         </p>
       </div>
       <div class="left-footer">
-        <div class="left-footer-item" data-fr="Réponse sous 24h" data-en="Response within 24h">Réponse sous 24h</div>
-        <div class="left-footer-item" data-fr="Sites web sur-mesure" data-en="Custom websites">Sites web sur-mesure</div>
-        <div class="left-footer-item" data-fr="Automatisation IA" data-en="AI Automation">Automatisation IA</div>
+        <div class="left-footer-item" data-fr="Réponse sous 24 h" data-en="Response within 24h">Réponse sous 24&nbsp;h</div>
+        <div class="left-footer-item">Sites, boutiques et publicité</div>
+        <div class="left-footer-item">Applications et automatisations</div>
       </div>
     </div>
 
@@ -33,7 +85,7 @@ import Nav from '../components/Nav.astro';
       <div class="step active" id="step-1">
         <div class="step-header">
           <p class="step-num">01 / 05</p>
-          <h2 class="step-title" data-fr="Qui êtes-vous ?" data-en="Who are you?">Qui êtes-vous ?</h2>
+          <h2 class="step-title" data-fr="Qui êtes-vous ?" data-en="Who are you?">Qui êtes-vous&nbsp;?</h2>
         </div>
         <div class="fields">
           <div class="field-group">
@@ -60,7 +112,7 @@ import Nav from '../components/Nav.astro';
       <div class="step" id="step-2">
         <div class="step-header">
           <p class="step-num">02 / 05</p>
-          <h2 class="step-title" data-fr="Quel est votre besoin ?" data-en="What do you need?">Quel est votre besoin ?</h2>
+          <h2 class="step-title" data-fr="Quel est votre besoin ?" data-en="What do you need?">Quel est votre besoin&nbsp;?</h2>
         </div>
         <div class="options-grid">
           <div class="option-item" onclick="selectOption('projectType', 'site', this)">
@@ -89,11 +141,11 @@ import Nav from '../components/Nav.astro';
         </div>
       </div>
 
-      <!-- STEP 3 — Budget conditionnel -->
+      <!-- STEP 3 : budget selon le besoin -->
       <div class="step" id="step-3">
         <div class="step-header">
           <p class="step-num">03 / 05</p>
-          <h2 class="step-title" data-fr="Quel est votre budget ?" data-en="What's your budget?">Quel est votre budget ?</h2>
+          <h2 class="step-title" data-fr="Quel est votre budget ?" data-en="What's your budget?">Quel est votre budget&nbsp;?</h2>
         </div>
         <div class="options-grid" id="budget-options"></div>
         <span class="field-error" id="err-budget">Sélectionnez une option.</span>
@@ -113,7 +165,7 @@ import Nav from '../components/Nav.astro';
       <div class="step" id="step-4">
         <div class="step-header">
           <p class="step-num">04 / 05</p>
-          <h2 class="step-title" data-fr="Quand souhaitez-vous démarrer ?" data-en="When do you want to start?">Quand souhaitez-vous démarrer ?</h2>
+          <h2 class="step-title" data-fr="Quand souhaitez-vous démarrer ?" data-en="When do you want to start?">Quand souhaitez-vous démarrer&nbsp;?</h2>
         </div>
         <div class="options-grid">
           <div class="option-item" onclick="selectOption('deadline', 'asap', this)">
@@ -158,7 +210,7 @@ import Nav from '../components/Nav.astro';
             <textarea class="field-textarea" id="field-desc" placeholder="Votre activité, ce que vous voulez accomplir, ce que vous avez déjà ou pas encore…"></textarea>
             <span class="field-error" id="err-desc">Décrivez votre projet.</span>
           </div>
-          <p class="form-note">Des fichiers à me montrer (logo, inspirations) ? Joignez-les en répondant à mon e-mail.<br>Vos réponses me sont envoyées par e-mail et rangées dans mon tableau de suivi (Google Sheets), pour vous répondre uniquement. <a href="/confidentialite" target="_blank">Confidentialité</a></p>
+          <p class="form-note">Des fichiers à me montrer (logo, inspirations)&nbsp;? Joignez-les en répondant à mon e-mail.<br>Vos réponses me sont envoyées par e-mail et rangées dans mon tableau de suivi (Google Sheets), pour vous répondre uniquement. <a href="/confidentialite" target="_blank">Confidentialité</a></p>
           <span class="field-error" id="err-send">L'envoi n'a pas marché. Réessayez dans un instant, ou écrivez-moi à contact@sirven.dev.</span>
         </div>
         <div class="step-nav">
@@ -177,232 +229,16 @@ import Nav from '../components/Nav.astro';
       <div class="success-step" id="success-step">
         <div class="success-icon">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-            <path d="M4 10l5 5 7-8" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 10l5 5 7-8" stroke="var(--acc)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <h2 class="success-title" data-fr="C'est <em>reçu.</em>" data-en="<em>Received.</em>">C'est <em>reçu.</em></h2>
-        <p class="success-sub" data-fr="Je vous réponds sous 24 h par e-mail." data-en="I'll reply by email within 24 hours.">Je vous réponds sous 24 h par e-mail.</p>
+        <p class="success-sub">Je vous réponds sous 24&nbsp;h par e-mail.</p>
+        <a class="btn-next" href="/">Revenir dans la ville</a>
       </div>
 
     </div>
   </div>
-</Base>
-
-<style>
-  .page-wrap {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    position: relative;
-    z-index: 2;
-  }
-
-  /* LEFT */
-  .left-panel {
-    padding: 120px 56px 72px 40px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    border-right: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    overflow: hidden;
-  }
-  .progress-track {
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 2px;
-    background: var(--border);
-  }
-  .progress-fill {
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%;
-    height: 0%;
-    background: var(--accent);
-    transition: height 0.5s ease;
-  }
-  .left-label { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 28px; }
-  .left-title { font-family: var(--font-display); font-size: clamp(26px, 2.8vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; margin-bottom: 18px; }
-  .left-title :global(em) { font-style: normal; color: var(--accent); }
-  .left-sub { font-size: 14px; font-weight: 300; color: var(--fg-muted); line-height: 1.75; max-width: 320px; }
-  .left-footer { display: flex; flex-direction: column; gap: 10px; }
-  .left-footer-item {
-    font-family: var(--font-display);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--fg-muted);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .left-footer-item::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); opacity: 0.5; flex-shrink: 0; }
-
-  /* RIGHT */
-  .right-panel {
-    padding: 120px 40px 72px 56px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 100vh;
-  }
-
-  /* STEPS */
-  .step { display: none; flex-direction: column; gap: 32px; }
-  .step.active { display: flex; animation: stepIn 0.4s ease forwards; }
-  @keyframes stepIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
-
-  .step-header { display: flex; flex-direction: column; gap: 8px; }
-  .step-num { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--fg-muted); }
-  .step-title { font-family: var(--font-display); font-size: clamp(20px, 2.2vw, 30px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-
-  /* FIELDS */
-  .fields { display: flex; flex-direction: column; gap: 28px; }
-  .field-group { display: flex; flex-direction: column; gap: 8px; }
-  .field-label { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); }
-  .field-input {
-    background: transparent;
-    border: none;
-    border-bottom: 1px solid var(--border);
-    color: var(--fg);
-    font-family: var(--font-body);
-    font-size: 18px;
-    font-weight: 300;
-    padding: 12px 0;
-    outline: none;
-    width: 100%;
-    transition: border-color 0.3s;
-    caret-color: var(--accent);
-    -webkit-appearance: none;
-  }
-  .field-input::placeholder { color: var(--fg-muted); opacity: 0.45; }
-  .field-input:focus { border-bottom-color: var(--accent); }
-  .field-textarea {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--fg);
-    font-family: var(--font-body);
-    font-size: 15px;
-    font-weight: 300;
-    padding: 18px 20px;
-    outline: none;
-    width: 100%;
-    min-height: 130px;
-    resize: none;
-    transition: border-color 0.3s;
-    caret-color: var(--accent);
-    line-height: 1.7;
-    -webkit-appearance: none;
-  }
-  .field-textarea::placeholder { color: var(--fg-muted); opacity: 0.45; }
-  .field-textarea:focus { border-color: var(--accent); }
-  .field-error { font-size: 12px; color: #E87A6B; font-family: var(--font-display); font-weight: 500; letter-spacing: 0.04em; display: none; }
-  .field-error.visible { display: block; }
-
-  /* OPTIONS — style premium */
-  .options-grid { display: flex; flex-direction: column; gap: 0; }
-  .option-item {
-    border: 1px solid var(--border);
-    border-bottom: none;
-    padding: 18px 22px;
-    cursor: pointer;
-    transition: border-color 0.2s, background 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .option-item:last-child { border-bottom: 1px solid var(--border); }
-  .option-item:hover { background: rgba(200, 184, 154, 0.06); border-color: var(--border-hover); }
-  .option-item.selected { background: var(--accent-glow); border-color: var(--border-active) !important; }
-  .option-item.selected + .option-item { border-top-color: var(--border-active); }
-  .option-label {
-    font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    color: var(--fg);
-    pointer-events: none;
-  }
-  .option-item.selected .option-label { color: var(--accent); }
-  .option-check {
-    width: 20px; height: 20px;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    pointer-events: none;
-    position: relative;
-  }
-  .option-item.selected .option-check {
-    border-color: var(--accent);
-    background: var(--accent);
-  }
-  .option-item.selected .option-check::after {
-    content: '';
-    position: absolute;
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--bg);
-  }
-
-  /* UPLOAD */
-  .form-note { font-size: 13px; line-height: 1.6; color: var(--fg-muted); margin-top: 4px; }
-  .form-note a { color: inherit; text-decoration: underline; }
-  .optional-badge { font-family: var(--font-display); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); border: 1px solid var(--border); padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
-
-  /* NAV BUTTONS */
-  .step-nav { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; }
-  .btn-back { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); background: none; border: none; cursor: pointer; transition: color 0.2s; display: flex; align-items: center; gap: 8px; padding: 0; }
-  .btn-back:hover { color: var(--fg); }
-  .btn-next {
-    font-family: var(--font-display);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: var(--bg);
-    background: var(--accent);
-    border: none;
-    padding: 15px 32px;
-    border-radius: 100px;
-    cursor: pointer;
-    transition: opacity 0.2s, transform 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .btn-next:hover { opacity: 0.88; transform: scale(1.02); }
-
-  /* SUCCESS */
-  .success-step { display: none; flex-direction: column; gap: 24px; }
-  .success-step.active { display: flex; animation: stepIn 0.5s ease forwards; }
-  .success-icon { width: 48px; height: 48px; border: 1px solid var(--border-active); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
-  .success-title { font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
-  .success-title :global(em) { font-style: normal; color: var(--accent); }
-  .success-sub { font-size: 15px; font-weight: 300; color: var(--fg-muted); line-height: 1.75; max-width: 340px; }
-  .success-cal-btn { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--bg); background: var(--accent); padding: 16px 28px; border-radius: 100px; text-decoration: none; transition: opacity 0.2s, transform 0.2s; align-self: flex-start; }
-  .success-cal-btn:hover { opacity: 0.88; transform: scale(1.02); }
-
-  /* RESPONSIVE */
-  @media (max-width: 900px) {
-    .page-wrap { grid-template-columns: 1fr; }
-    .left-panel { position: static; height: auto; padding: 100px 20px 36px; border-right: none; border-bottom: 1px solid var(--border); }
-    .left-footer { display: none; }
-    .progress-track { display: none; }
-    .right-panel { padding: 40px 20px 80px; min-height: auto; justify-content: flex-start; }
-    .option-item { padding: 16px 18px; }
-    .option-label { font-size: 13px; }
-  }
-</style>
-
 <script>
   const state = {
     currentStep: 1,
@@ -416,20 +252,20 @@ import Nav from '../components/Nav.astro';
   const budgetOptions: Record<string, {value: string; label: string}[]> = {
     site: [
       { value: 'under500', label: 'Moins de 500€' },
-      { value: '500 - 1500', label: '500€ — 1 500€' },
-      { value: '1500 -3000', label: '1 500€ — 3 000€' },
+      { value: '500 - 1500', label: '500€ à 1 500€' },
+      { value: '1500 -3000', label: '1 500€ à 3 000€' },
       { value: '3000+', label: '3 000€ et plus' },
       { value: 'unknown', label: 'Je ne sais pas encore' }
     ],
     automation: [
       { value: 'under500', label: 'Moins de 500€' },
-      { value: '500 - 1500', label: '500€ — 1 500€' },
+      { value: '500 - 1500', label: '500€ à 1 500€' },
       { value: '1500+', label: '1 500€ et plus' },
       { value: 'unknown', label: 'Je ne sais pas encore' }
     ],
     both: [
-      { value: '500 - 1500', label: '500€ — 1 500€' },
-      { value: '1500-3000', label: '1 500€ — 3 000€' },
+      { value: '500 - 1500', label: '500€ à 1 500€' },
+      { value: '1500-3000', label: '1 500€ à 3 000€' },
       { value: '3000+', label: '3 000€ et plus' },
       { value: 'unknown', label: 'Je ne sais pas encore' }
     ]
@@ -527,3 +363,5 @@ import Nav from '../components/Nav.astro';
   }
   (window as any).submitForm = submitForm;
 </script>
+</body>
+</html>
