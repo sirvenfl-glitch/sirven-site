@@ -60,6 +60,31 @@ await check('rotation vers tablette', async () => {
   await m.setViewportSize({ width: 1024, height: 768 }); await m.waitForTimeout(800);
   assert.ok(!(await m.evaluate(() => document.body.classList.contains('carrousel')))); assert.ok(await m.locator('#tags a:visible').count() > 0) });
 
-/* TÂCHES SUIVANTES */
+
+const e = await page(phone, '', { init: () => { window.__asked = false; window.DeviceOrientationEvent = window.DeviceOrientationEvent || function () {}; DeviceOrientationEvent.requestPermission = async () => { window.__asked = true; return 'granted' } } });
+await check("inclinaison : accès demandé au premier toucher", async () => { await e.click('#sheet .next'); assert.equal(await e.evaluate(() => window.__asked), true) });
+await check('Entrer : pièce ouverte sans trajet, en moins de 1,5 s', async () => {
+  await e.click('#sheet .next'); assert.equal(await card(e), 2);
+  // mesuré dans la page : interroger depuis le test est trop lent sous charge
+  const r = await e.evaluate(() => new Promise(res => { const t0 = performance.now(); let trip = false; document.querySelector('#sheet .go').click();
+    const iv = setInterval(() => { trip ||= document.body.classList.contains('trip'); const ok = document.getElementById('inside').classList.contains('show');
+      if (ok || performance.now() - t0 > 1500) { clearInterval(iv); res({ ok, trip, ms: Math.round(performance.now() - t0) }) } }, 20) }));
+  assert.ok(!r.trip, 'trajet en voiture'); assert.ok(r.ok, 'pièce pas affichée en 1,5 s ' + JSON.stringify(r)) });
+await check('La ville ramène à la même carte', async () => {
+  await e.click('#back'); await e.waitForTimeout(1200); assert.equal(await card(e), 2); assert.ok(await e.evaluate(() => document.body.classList.contains('carrousel'))) });
+await check('toucher le lieu en grand fait comme Entrer', async () => {
+  const id = await e.evaluate(() => document.querySelector('#sheet .go').getAttribute('href'));
+  const zone = await e.evaluate(() => { const t = document.querySelector('.hero h1').getBoundingClientRect().bottom, b = document.getElementById('sheet').getBoundingClientRect().top; return { x: innerWidth / 2, y: (t + b) / 2 } });
+  await e.mouse.click(zone.x, zone.y); await e.waitForTimeout(300); assert.equal(await e.evaluate(() => location.hash), id) });
+const g = await page(phone, '#boutique');
+await check('lien direct #boutique puis retour sur la carte Boutique', async () => {
+  await g.waitForTimeout(1500); assert.ok(await g.evaluate(() => document.getElementById('inside').classList.contains('show')));
+  await g.click('#back'); await g.waitForTimeout(1200); assert.equal(await card(g), 2) });
+const h = await page(desk);
+await check('ordinateur : entrée inchangée (trajet en voiture)', async () => {
+  await h.evaluate(() => location.hash = 'boutique'); let trip = false; const t0 = Date.now();
+  while (Date.now() - t0 < 2500 && !trip) { trip = await h.evaluate(() => document.body.classList.contains('trip')); await h.waitForTimeout(50) }
+  assert.ok(trip) });
+
 await check('aucune erreur JS', async () => assert.deepEqual(errs, []));
 await b.close(); console.log(fails ? `${fails} échec(s)` : 'tout passe'); process.exit(fails ? 1 : 0);

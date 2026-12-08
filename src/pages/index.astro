@@ -513,6 +513,8 @@ camForm();
 // on ne perd jamais la ville : plus on dézoome, moins on peut s'éloigner du centre
 const clampPan=()=>{const f=Math.min(1,zoomT/HOMEZ);pan.x=Math.max(-PANX*f,Math.min(PANX*f,pan.x));pan.z=Math.max(-PANZ*f,Math.min(PANZ*f,pan.z))};
 addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+// iPhone : l'inclinaison du téléphone demande une autorisation, au premier toucher ; refusée, rien ne change
+addEventListener('pointerdown',()=>{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().catch(()=>{})},{once:true});
 addEventListener('deviceorientation',e=>{if(e.gamma!=null){tx=e.gamma/60;ty=(e.beta-45)/90}});
 
 /* ================= TRANSITIONS (une seule horloge, celle de la boucle) ================= */
@@ -525,7 +527,7 @@ function layout(ci){TW.length=0;const into=ci>=0,c0=into?spots[ci].position.clon
  const to=spots.map((o,k)=>({p:into&&k===ci?new THREE.Vector3():HOME[k].clone(),s:into?(k===ci?1.8:.001):1.3}));
  const far=o=>into?Math.min(1,o.position.distanceTo(c0)/28):0;const fS=spots.map(far),fK=sinkers.map(far);
  walls.visible=streets.visible=true;spots.forEach(o=>o.visible=true);sinkers.forEach(o=>o.visible=true);life.visible=false;
- return tween(into?1500:1200,p=>{
+ return tween(form==='phone'?900:into?1500:1200,p=>{
   spots.forEach((o,k)=>{const d=into?(k===ci?.05:.04+fS[k]*.3):.25,e=ez(cl((p-d)/.62));
    o.position.lerpVectors(from[k].p,to[k].p,e);if(!into||k!==ci)o.position.y+=Math.sin(e*Math.PI)*(into?-.8:.6);
    const sc=from[k].s+(to[k].s-from[k].s)*e;o.scale.setScalar(sc);o.visible=sc>.01});
@@ -548,8 +550,9 @@ const carr=()=>form==='phone'&&!document.body.classList.contains('inside');
 let vu=false;try{vu=localStorage.getItem('sirven-glisse')==='1'}catch(e){}
 function setCarr(){document.body.classList.toggle('carrousel',carr());drawSheet();if(carr())aim()}
 // la caméra vise le lieu de la carte, au milieu de la place libre entre le titre et la carte
-function aim(){if(!carr())return;const o=carte?spots[carte-1]:EXTRA[0],P=new THREE.Vector3();o.getWorldPosition(P);P.y=1;
- const sz=new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()),s=Math.max(sz.x,sz.z,1.5),W=cam.right-cam.left,H=cam.top-cam.bottom;
+const AIM=[]; // position et taille de chaque lieu chez lui, relevées avant toute transition
+function aim(){if(!carr())return;if(!AIM.length)[EXTRA[0],...spots].forEach(o=>{const P=new THREE.Vector3();o.getWorldPosition(P);P.y=1;const sz=new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());AIM.push({P,s:Math.max(sz.x,sz.z,1.5)})});
+ const {P,s}=AIM[carte],W=cam.right-cam.left,H=cam.top-cam.bottom;
  zoomT=Math.max(HOMEZ,Math.min(3.2,W*.6/(s*1.4)));
  const top=document.querySelector('.hero h1').getBoundingClientRect().bottom+10,bot=sheet.getBoundingClientRect().top-10,yc=1-(top+bot)/innerHeight;
  cam.updateMatrixWorld();const u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);aimF.copy(P).addScaledVector(u,-yc*H/2/zoomT)}
@@ -600,7 +603,8 @@ cv.addEventListener('pointermove',e=>{if(inside||trip)return;const q=ptr.get(e.p
  const d=ground(q.x,q.y).sub(ground(e.clientX,e.clientY));d.y=0;q.x=e.clientX;q.y=e.clientY; // caméra orthographique : le décalage écran → sol est le même partout
  pan.add(d);clampPan();focus.copy(homeOff).add(pan)});
 const up=e=>{if(!ptr.has(e.pointerId))return;const q=ptr.get(e.pointerId);ptr.delete(e.pointerId);cv.style.cursor='';
- if(carr()&&e.type==='pointerup'){const dx=e.clientX-q.x0,dy=e.clientY-q.y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){goCard(carte+(dx<0?1:-1));return}}
+ if(carr()&&e.type==='pointerup'){const dx=e.clientX-q.x0,dy=e.clientY-q.y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){goCard(carte+(dx<0?1:-1));return}
+  if(moved<6&&!ptr.size){carte?location.hash=NEEDS[carte-1].id:openGuide();return}} // toucher le lieu en grand = Entrer
  if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside){const i=pick(e.clientX,e.clientY);if(i===NS)openGuide();else if(i===NS+1)location.href='/contact';else if(i>=0)location.hash=NEEDS[i].id;else poke(e.clientX,e.clientY)}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // molette sur la ville, ou pincement au trackpad (ctrl + molette) n'importe où : on zoome la ville, jamais la page
@@ -617,18 +621,18 @@ const insideEl=document.getElementById('inside');
 insideEl.addEventListener('scroll',()=>{const m=insideEl.scrollHeight-insideEl.clientHeight;scrollP=m>0?insideEl.scrollTop/m:0},{passive:true});
 let wantF=null;
 function enter(id){const i=NEEDS.findIndex(n=>n.id===id);if(i<0)return leave();if(inside===id)return;
- if(!inside&&canTrip&&!still){if(trip&&trip.i===i)return;endTrip(false);drive(i).then(ok=>ok&&location.hash.slice(1)===id&&goIn(id,i));return}
+ if(!inside&&canTrip&&!still&&form!=='phone'){ /* téléphone : la caméra est déjà sur le lieu, pas de trajet */if(trip&&trip.i===i)return;endTrip(false);drive(i).then(ok=>ok&&location.hash.slice(1)===id&&goIn(id,i));return}
  goIn(id,i)}
-function goIn(id,i){const first=!inside;sfx.in();inside=id;sel(i);insideEl.classList.remove('show');
+function goIn(id,i){const first=!inside,ph=form==='phone';if(ph)carte=i+1;sfx.in();inside=id;sel(i);insideEl.classList.remove('show');
  document.body.classList.add('inside');setCarr();
  // ponytail: le HTML de la pièce arrive quand la caméra est posée : son premier rendu ne coupe pas le mouvement
- clearTimeout(enter.t);enter.t=setTimeout(()=>{if(inside!==id)return;scrollP=0;if(wantF===id){wantF=null;openFourchette(id)}else{renderRoom(NEEDS[i]);insideEl.scrollTop=0}insideEl.classList.add('show')},still?0:first?800:350);
+ clearTimeout(enter.t);enter.t=setTimeout(()=>{if(inside!==id)return;scrollP=0;if(wantF===id){wantF=null;openFourchette(id)}else{renderRoom(NEEDS[i]);insideEl.scrollTop=0}insideEl.classList.add('show')},still?0:ph?450:first?800:350);
  layout(i);
- if(first){const p=new THREE.Vector3();spots[i].getWorldPosition(p);p.y+=1.4;focusT.copy(p);zoomT=tripZ()}
- later(first?520:0,()=>{focusT.copy(roomOff);zoomT=ROOMZ});
+ if(first&&!ph){const p=new THREE.Vector3();spots[i].getWorldPosition(p);p.y+=1.4;focusT.copy(p);zoomT=tripZ()}
+ later(first&&!ph?520:0,()=>{focusT.copy(roomOff);zoomT=ROOMZ}); // téléphone : un seul mouvement, du lieu à la pièce
  guideSay(`Vous êtes dans « ${NEEDS[i].n} ». Je peux vous expliquer une étape ou vous aider à remplir le brief.`,true)}
 function leave(){wantF=null;endTrip(false);if(!inside)return;inside=null;clearTimeout(enter.t);insideEl.classList.remove('show');document.body.classList.remove('inside');setCarr();++gen;
- layout(-1);zoomT=HOMEZ;setStep('ville');sfx.out()}
+ layout(-1);if(!carr())zoomT=HOMEZ;setStep('ville');sfx.out()}
 const route=()=>{const h=location.hash.slice(1);if(h==='guide'){openGuide();return}h?enter(h):leave()};
 addEventListener('hashchange',route);
 document.getElementById('back').onclick=()=>{location.hash=''};
