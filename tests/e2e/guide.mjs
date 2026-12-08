@@ -12,7 +12,7 @@ async function page(reponse) { const c = await b.newContext(devices['iPhone 13']
 const p = await page({ contentType: 'application/json', body: JSON.stringify({ texte: 'Je vous emmène à la boutique.', action: { type: 'lieu', id: 'boutique' } }) });
 await check('aucun appel avant l\'ouverture du guide', async () => assert.equal(p.appels.length, 0));
 await check('ouverture : phrase IA, champ libre, 3 suggestions', async () => {
-  await p.click('#cta-aide'); await p.waitForTimeout(300);
+  await p.click('#guide-btn'); await p.waitForTimeout(300);
   assert.match(await p.locator('#log').innerText(), /Ren est une IA/);
   assert.ok(await p.locator('#gtxt').isVisible());
   for (const s of ['Je veux plus de clients', "C'est combien un site ?", 'Voir vos réalisations']) assert.ok(await p.getByRole('button', { name: s }).isVisible(), s) });
@@ -24,21 +24,21 @@ await check('une phrase libre : réponse affichée et lieu ouvert', async () => 
 
 const q = await page({ status: 503, contentType: 'application/json', body: '{"erreur":"indisponible"}' });
 await check('IA indisponible : le guide repasse sur le script', async () => {
-  await q.click('#cta-aide'); await q.waitForTimeout(300);
+  await q.click('#guide-btn'); await q.waitForTimeout(300);
   await q.getByRole('button', { name: "C'est combien un site ?" }).click(); await q.waitForTimeout(800);
   assert.ok(await q.getByRole('button', { name: 'Oui', exact: true }).isVisible()); assert.ok(await q.getByRole('button', { name: 'Non', exact: true }).isVisible());
   assert.doesNotMatch(await q.locator('#log').innerText(), /503|erreur|error/i) });
 
 const f = await page({ contentType: 'application/json', body: JSON.stringify({ texte: 'Voici la fourchette.', action: { type: 'fourchette', id: 'refonte' } }) });
 await check('fourchette demandée depuis la ville : le formulaire reste affiché', async () => {
-  await f.click('#cta-aide'); await f.waitForTimeout(300);
+  await f.click('#guide-btn'); await f.waitForTimeout(300);
   await f.fill('#gtxt', 'Combien pour refaire mon site ?'); await f.press('#gtxt', 'Enter');
   await f.waitForTimeout(7000); assert.ok(await f.locator('#f-form').count() === 1, 'formulaire absent');
   assert.match(await f.locator('#crumb-cur').innerText(), /Refonte|Refaire/) });
 
 const d = await page({ contentType: 'application/json', body: JSON.stringify({ texte: 'Bonne question.' }) });
 await check('double envoi rapide : un seul appel', async () => {
-  await d.click('#cta-aide'); await d.waitForTimeout(300);
+  await d.click('#guide-btn'); await d.waitForTimeout(300);
   await d.fill('#gtxt', 'un'); await d.evaluate(() => { const f = document.getElementById('gin'); f.requestSubmit(); document.getElementById('gtxt').value = 'deux'; f.requestSubmit() });
   await d.waitForTimeout(800); assert.equal(d.appels.length, 1) });
 await check('12 questions au plus, puis renvoi vers le contact', async () => {
