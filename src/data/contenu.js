@@ -1,53 +1,53 @@
 // Contenu du site : une seule source, lue par la ville (script) et par le HTML servi à Google (index.astro).
 export const NEEDS=[
- {id:'site-simple',n:'Un site simple',line:'Une page claire pour être trouvé et contacté',price:'dès 490 €',
+ {id:'site-simple',court:'Site',fourchette:{min:490,max:1290,unite:'€',par:{formule:{'Entrée, 490 €':[490,490],'Standard, 790 €':[790,790],'Premium, 1 290 €':[1290,1290]}}},n:'Un site simple',line:'Une page claire pour être trouvé et contacté',price:'dès 490 €',
   lieu:'Ici, on construit la page qui vous fait trouver et contacter.',
   ensemble:['Une page claire, pensée pour le téléphone','Un formulaire de contact qui arrive dans votre boîte','La mise en ligne, en français','Vous relisez, je corrige, on publie'],
   tiers:[['Premium','1 290 €','8 pages, français et anglais, textes rédigés'],['Standard','790 €','5 pages, SEO de base, fiche Google'],['Entrée','490 €','1 page, mobile, formulaire, mise en ligne']],
   delai:'5 jours pour l\'entrée',
   ensuite:['Vous remplissez le brief (5 questions)','On échange 20 minutes','Je vous montre une première version','Mise en ligne']},
- {id:'boutique',n:'Une boutique en ligne',line:'Vendre vos produits en ligne',price:'dès 890 €',
+ {id:'boutique',court:'Boutique',fourchette:{min:890,max:3000,unite:'€',par:{produits:{'Moins de 20':[890,1500],'20 à 100':[1500,2200],'Plus de 100':[2200,3000]}}},n:'Une boutique en ligne',line:'Vendre vos produits en ligne',price:'dès 890 €',
   lieu:'Ici, on installe votre comptoir en ligne : produits, paiement, livraison.',
   ensemble:['Le catalogue de départ, prêt à vendre','Le paiement en ligne','Les modes de livraison','Le nombre de produits et le thème, fixés ensemble avant de commencer'],
   options:['Fiches produits par lot','Email de panier abandonné','Version anglaise'],delai:'Selon le périmètre, donné avec le devis',
   ensuite:['Brief : vos produits, votre paiement, votre livraison','Je vous propose un rendez-vous','Périmètre écrit et devis','Construction et mise en ligne']},
- {id:'refonte',n:'Refaire mon site',line:'Un site qui ne vous ressemble plus',price:'dès 590 €',
+ {id:'refonte',court:'Refonte',fourchette:{min:590,max:2500,unite:'€'},n:'Refaire mon site',line:'Un site qui ne vous ressemble plus',price:'dès 590 €',
   lieu:'Ici, on regarde votre site actuel avant de toucher à quoi que ce soit.',
   ensemble:['Un diagnostic de votre site actuel','Ce qu\'on garde, ce qu\'on change, ce qu\'on supprime','Le niveau de refonte adapté, pas plus'],
   options:['Référencement (SEO)','Version anglaise','Maintenance après la refonte'],delai:'Après le diagnostic',
   ensuite:['Vous m\'envoyez l\'adresse de votre site','Diagnostic','Je vous propose un niveau de refonte et son prix','On refait']},
- {id:'automatisation',n:'Automatiser des tâches',line:'Réponses, rendez-vous, relances',price:'dès 690 €',
+ {id:'automatisation',court:'Automatiser',fourchette:{min:690,max:1500,unite:'€'},n:'Automatiser des tâches',line:'Réponses, rendez-vous, relances',price:'dès 690 €',
   lieu:'Ici, on enlève une tâche répétitive de votre journée.',
   ensemble:['1 automatisation, jusqu\'à 3 outils reliés','Exemples : répondre aux avis, prendre les rendez-vous, relancer les prospects, envoyer un devis automatique','Une documentation simple pour vous','Un suivi après la mise en route'],
   options:['Pack de 3 automatisations','Forfait mensuel'],delai:'Selon les outils, donné au rendez-vous',
   ensuite:['Vous décrivez la tâche qui vous coûte du temps','Rendez-vous','Mise en place et tests','Vous la regardez tourner']},
- {id:'google-ads',n:'Google Ads',line:'Des appels de clients qui vous cherchent',price:'audit 190 €',sim:'google',
+ {id:'google-ads',court:'Google Ads',fourchette:{audit:190,mois:300},n:'Google Ads',line:'Des appels de clients qui vous cherchent',price:'audit 190 €',sim:'google',
   lieu:'Ici, on fait sonner votre téléphone avec des clients qui cherchent déjà ce que vous faites.',
   ensemble:['Un audit de votre compte ou de votre marché : 190 €','Création et réglage des campagnes','Suivi des appels obtenus'],
   garantie:'Premier mois de gestion offert : je gère votre compte un mois pour obtenir 10 appels, avec au moins 400 € de budget publicitaire payé à Google.',
   credit:'Un appel compte s\'il dure plus de 30 secondes et passe par le numéro suivi dans Google Ads. Google offre aussi un crédit aux nouveaux annonceurs, par exemple 400 € offerts pour 400 € dépensés : le montant exact s\'affiche à la création de votre compte.',
   ensuite:['Audit','On fixe ensemble le budget et la zone','Lancement des campagnes','Bilan des appels à la fin du mois']},
- {id:'social-ads',n:'Publicité réseaux sociaux',line:'Instagram et Facebook',price:'dès 300 €/mois',sim:'social',
+ {id:'social-ads',court:'Réseaux',fourchette:{min:300,max:800,unite:'€/mois'},n:'Publicité réseaux sociaux',line:'Instagram et Facebook',price:'dès 300 €/mois',sim:'social',
   lieu:'Ici, on vous montre à ceux qui ne vous cherchent pas encore.',
   ensemble:['Le choix du réseau selon votre clientèle','Création des publicités','Réglage des audiences','Suivi des contacts obtenus'],
   options:['Budget publicitaire en plus, payé directement à Meta'],delai:'Lancement après l\'audit',
   ensuite:['Brief','Audit et objectif chiffré','Lancement','Bilan mensuel']},
- {id:'seo',n:'Référencement (SEO)',line:'Remonter dans Google sans payer chaque clic',price:'dès 450 €/mois',
+ {id:'seo',court:'SEO',fourchette:{min:450,max:900,unite:'€/mois'},n:'Référencement (SEO)',line:'Remonter dans Google sans payer chaque clic',price:'dès 450 €/mois',
   lieu:'Ici, on vous rend visible quand on vous cherche, sans payer chaque clic.',
   ensemble:['Un état des lieux de votre visibilité','Les pages et les mots qui comptent pour vous','Votre fiche Google'],
   delai:'Le référencement se construit sur plusieurs mois',
   ensuite:['Brief','État des lieux','Plan d\'action et devis','Suivi']},
- {id:'maintenance',n:'Maintenance',line:'Votre site entretenu chaque mois',price:'dès 60 €/mois',
+ {id:'maintenance',court:'Maintenance',fourchette:{min:60,max:150,unite:'€/mois'},n:'Maintenance',line:'Votre site entretenu chaque mois',price:'dès 60 €/mois',
   lieu:'Ici, on garde votre site en forme, sans que vous ayez à y penser.',
   ensemble:['Mises à jour et sauvegardes','Petites modifications','Surveillance que le site répond','Premier mois offert après une création'],
   delai:'Chaque mois, sans engagement long',
   ensuite:['Vous me donnez l\'accès à votre site','Vérification','Forfait mensuel']},
- {id:'entreprise',n:'Sur-mesure : apps et logiciels',line:'Web apps, applications, logiciels internes',price:'audit offert',sim:'devis',
+ {id:'entreprise',court:'Sur-mesure',n:'Sur-mesure : apps et logiciels',line:'Web apps, applications, logiciels internes',price:'audit offert',sim:'devis',
   lieu:'Ici, on construit l\'outil qui n\'existe pas encore pour votre métier.',
   ensemble:['Web apps et applications sur mesure','Logiciels internes : suivi, planning, tableaux de bord','Systèmes de devis automatiques, du formulaire au PDF','Un audit offert de votre besoin, puis un devis précis'],
   delai:'Sur devis',
   ensuite:['Brief','Audit offert','Devis','Lancement']},
- {id:'musee',n:'Le musée',line:'Ce que j\'ai déjà construit',musee:true,lieu:'Ici, ce que j\'ai déjà construit.'},
+ {id:'musee',court:'Musée',n:'Le musée',line:'Ce que j\'ai déjà construit',musee:true,lieu:'Ici, ce que j\'ai déjà construit.'},
 ];
 // Le musée : ajoutez une réalisation ici (capture 1280×800 dans public/musee/<k>.jpg). Une salle vide n'est pas affichée.
 export const WORKS=[
@@ -87,3 +87,11 @@ export const WORKS=[
   {k:'nexity',name:'Nexity',tag:'2022 à 2024',angle:'Assistant chef de projet SEA/SMA puis chef de projet digital. Campagnes nationales sur l\'immobilier neuf, sur Google, Meta, LinkedIn, TikTok, Snapchat et Pinterest.'}]},
  {cat:'Logiciels internes et devis automatiques',items:[{k:'devis-auto',name:'Du brief au devis PDF',tag:'Outil interne',angle:'Le guide de ce site pose les questions, le devis se remplit, un bouton sort le PDF. Exemple sur un brief fictif.'}]},
 ].filter(w=>w.items.length);
+
+// La fourchette affichée au visiteur. Seules les réponses listées dans « par » la resserrent ; null = pas de fourchette (audit ou musée).
+const eur=n=>n.toLocaleString('fr-FR')+'\u00a0€';
+export function fourchette(id,answers={}){const n=NEEDS.find(x=>x.id===id),f=n&&n.fourchette;if(!f)return null;
+ if(f.audit)return{min:f.audit,max:f.mois,unite:'€/mois',exact:false,texte:`audit ${eur(f.audit)}, puis ${eur(f.mois)} par mois`};
+ let [min,max]=[f.min,f.max];for(const q in f.par||{}){const r=f.par[q][answers[q]];if(r)[min,max]=r}
+ const exact=min===max,mois=f.unite==='€/mois'?' par mois':'';
+ return{min,max,unite:f.unite,exact,texte:(exact?eur(min):`${eur(min)} à ${eur(max)}`)+mois}}

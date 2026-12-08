@@ -46,9 +46,9 @@
   - `fourchette('google-ads',{})` a pour texte « audit 190 €, puis 300 €/mois » ;
   - `fourchette('entreprise',{})` vaut `null` ;
   - les textes utilisent l'espace insécable fine ou normale (U+00A0 ou U+202F) devant « € ».
-- [ ] Lancer `node --test tests/` : échec attendu.
+- [ ] Lancer `node --test tests/*.test.mjs` : échec attendu.
 - [ ] Ajouter les fourchettes de la spec et la fonction.
-- [ ] Lancer `node --test tests/` : succès attendu. Commit.
+- [ ] Lancer `node --test tests/*.test.mjs` : succès attendu. Commit.
 
 ### Task 2: zoom, gestes et responsive
 
@@ -139,7 +139,7 @@
   - `parseReply` sur `tool_use aller_au_lieu{id:'boutique'}` donne `{type:'lieu',id:'boutique'}` ;
   - sur `id:'piscine'`, `action` vaut `null` ;
   - sur un outil inconnu, `action` vaut `null`.
-- [ ] Lancer `node --test tests/` : échec attendu. Coder `src/lib/guide.js`. Relancer : succès attendu.
+- [ ] Lancer `node --test tests/*.test.mjs` : échec attendu. Coder `src/lib/guide.js`. Relancer : succès attendu.
 - [ ] Coder la route :
   - `fetch('https://api.anthropic.com/v1/messages')` avec le modèle `claude-haiku-5-5`, `max_tokens: 300`, `system`, `tools`, et un délai maximum de 15 s ;
   - `export const prerender = false` ;
@@ -157,7 +157,7 @@
 
 ### Task 6: vérification d'ensemble et PR
 
-- [ ] `npm run build` sans erreur, `node --test tests/` et les 4 scripts e2e passent.
+- [ ] `npm run build` sans erreur, `node --test tests/*.test.mjs` et les 4 scripts e2e passent.
 - [ ] Captures (iPhone SE, iPhone 13, iPad portrait et paysage, ordinateur), de nuit et de jour, vérifiées à l'œil.
 - [ ] Test réel du guide avec la clé, s'il y en a une en local (`.env`). Sinon, on le fait sur la préversion une fois la clé mise dans Vercel par Sirven.
 - [ ] Pousser `parcours`, ouvrir la PR vers `main` avec la liste de ce que Sirven doit faire : clé Anthropic et plafond, redéploiement du script par Claude web avant la fusion, test sur téléphone.
