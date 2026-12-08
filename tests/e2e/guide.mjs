@@ -33,7 +33,8 @@ const f = await page({ contentType: 'application/json', body: JSON.stringify({ t
 await check('fourchette demandée depuis la ville : le formulaire reste affiché', async () => {
   await f.click('#cta-aide'); await f.waitForTimeout(300);
   await f.fill('#gtxt', 'Combien pour refaire mon site ?'); await f.press('#gtxt', 'Enter');
-  await f.waitForTimeout(7000); assert.ok(await f.locator('#f-form').count() === 1, 'formulaire absent') });
+  await f.waitForTimeout(7000); assert.ok(await f.locator('#f-form').count() === 1, 'formulaire absent');
+  assert.match(await f.locator('#crumb-cur').innerText(), /Refonte|Refaire/) });
 
 const d = await page({ contentType: 'application/json', body: JSON.stringify({ texte: 'Bonne question.' }) });
 await check('double envoi rapide : un seul appel', async () => {

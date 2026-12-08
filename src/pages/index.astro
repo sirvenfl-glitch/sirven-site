@@ -594,7 +594,8 @@ document.getElementById('back').onclick=()=>{location.hash=''};
 function setStep(step,label){document.body.dataset.step=step;document.getElementById('crumb-f').textContent=label||(step==='fin'?'Envoyé':'Ma fourchette')}
 setStep('ville');
 document.getElementById('crumb-cur').onclick=()=>{if(inside&&document.body.dataset.step!=='lieu'){renderRoom(NEEDS.find(n=>n.id===inside));insideEl.scrollTop=0}};
-function renderRoom(n){setStep('lieu');document.getElementById('crumb-cur').textContent=form==='phone'?n.court:n.n;
+const crumbCur=n=>{document.getElementById('crumb-cur').textContent=form==='phone'?n.court:n.n};
+function renderRoom(n){setStep('lieu');crumbCur(n);
  if(n.musee)return renderMusee(n);
  const box=(t,body,c='')=>`<section class="board ${c}"><div class="t">${t}</div>${body}</section>`,f=fourchette(n.id,{});
  const combien=`<div class="price d">${f?f.texte:'Audit offert'}</div>${f&&!f.exact&&n.fourchette?.min?'<p class="note">Selon votre projet. La fourchette exacte s\'affiche après deux questions.</p>':''}`
@@ -617,7 +618,7 @@ function renderRoom(n){setStep('lieu');document.getElementById('crumb-cur').text
 const CONSENT='Vos réponses me sont envoyées par e-mail et rangées dans mon tableau de suivi (Google Sheets). Elles servent uniquement à préparer votre devis et à vous recontacter. Elles ne sont ni revendues ni partagées. Vous pouvez demander leur suppression à tout moment.';
 // ponytail: demandée depuis la ville, la fourchette s'ouvre à l'arrivée dans la pièce, à la place du panneau
 function openFourchette(id){const n=NEEDS.find(x=>x.id===id);if(!n)return;if(!Q_BRIEF[id]){location.hash=id;return}if(inside!==id){wantF=id;location.hash=id;return}
- const t0=Date.now(),ans={},qs=[...Q_BRIEF[id],['activite','Votre activité, en une phrase ?','text']],sansPrix=!fourchette(id,{});
+ crumbCur(n);const t0=Date.now(),ans={},qs=[...Q_BRIEF[id],['activite','Votre activité, en une phrase ?','text']],sansPrix=!fourchette(id,{});
  setStep('fourchette',sansPrix?'Audit offert':form==='phone'?'Fourchette':'Ma fourchette');
  insideEl.innerHTML=`<div class="room-head"><div class="k">${ICON[id]} · ${n.n}</div><h2 class="d">${sansPrix?'Votre audit offert':'Votre fourchette, tout de suite'}</h2><p>${sansPrix?'Deux questions, puis je vous recontacte sous 24 h pour l\'audit.':'Répondez, le prix s\'ajuste. Le devis précis arrive ensuite sous 24 h.'}</p></div>
  ${qs.map(([k,t,o])=>`<div class="fq" data-k="${k}"><b>${t}</b>${Array.isArray(o)?`<div class="opts">${o.map(v=>`<button type="button">${esc(v)}</button>`).join('')}</div>`:`<input type="text" ${o==='url'?'inputmode="url" placeholder="https://"':''} aria-label="${esc(t)}">`}</div>`).join('')}
