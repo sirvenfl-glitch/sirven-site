@@ -629,14 +629,45 @@ function devisHTML(){return `<h3 class="d">Votre métier, votre numéro : le dev
   <div class="cta"><button class="btn">Envoyer</button></div></form><p class="note" id="dv-s"></p>
  </div><div class="paper" id="dv-p"></div></div><p class="note">Lignes et prix d'exemple, fictifs. Le vôtre reprend vos prestations, vos tarifs et vos mentions, et part tout seul quand un client remplit votre formulaire.</p>`}
 function devisDoc(){const v=id=>document.getElementById(id).value.trim(),m=v('dv-m'),e=v('dv-e')||'Votre entreprise',num=v('dv-n')||'2026-014',L=lignes(m),ht=L.reduce((a,l)=>a+l[1]*l[2],0);
- return {m,e,num,html:`<div class="h"><div><b>${esc(e)}</b><br><small>${esc(m||'Votre métier')}</small></div><div style="text-align:right"><b>Devis</b><br><small>n° ${esc(num)}<br>${new Date().toLocaleDateString('fr-FR')}</small></div></div>
+ return {m,e,num,L,ht,html:`<div class="h"><div><b>${esc(e)}</b><br><small>${esc(m||'Votre métier')}</small></div><div style="text-align:right"><b>Devis</b><br><small>n° ${esc(num)}<br>${new Date().toLocaleDateString('fr-FR')}</small></div></div>
  <table><tr><th>Prestation</th><th class="r">Qté</th><th class="r">Prix</th><th class="r">Total</th></tr>${L.map(l=>`<tr><td>${esc(l[0])}</td><td class="r">${l[1]}</td><td class="r">${eur(l[2])}</td><td class="r">${eur(l[1]*l[2])}</td></tr>`).join('')}
  <tr class="tot"><td colspan="3">Total HT</td><td class="r">${eur(ht)}</td></tr><tr class="tot"><td colspan="3">TVA 20 %</td><td class="r">${eur(ht*.2)}</td></tr><tr class="tot g"><td colspan="3">Total TTC</td><td class="r">${eur(ht*1.2)}</td></tr></table>
  <p style="margin-top:16px"><small>Devis d'exemple généré sur sirven.dev. Prix fictifs.</small></p>`}}
+// le PDF : une page A4 mise en page, imprimée par le navigateur (Enregistrer en PDF)
+function pdfHTML(d){const ini=(d.e.match(/[A-Za-zÀ-ÿ0-9]+/g)||['V']).slice(0,2).map(x=>x[0]).join('').toUpperCase(),now=new Date(),val=new Date(now.getTime()+30*864e5),fr=x=>x.toLocaleDateString('fr-FR');
+ return `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Devis ${esc(d.num)} · ${esc(d.e)}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:10.5pt/1.5 Onest,system-ui,sans-serif;color:#15172a;background:#e9e8f0}
+.pg{width:210mm;min-height:297mm;margin:0 auto;background:#fff;display:flex;flex-direction:column}
+.top{background:#2b3bff;color:#fff;padding:16mm 16mm 12mm;display:flex;justify-content:space-between;align-items:flex-end;position:relative;overflow:hidden}
+.top:after{content:'';position:absolute;right:-30mm;top:-40mm;width:90mm;height:90mm;border-radius:50%;background:rgba(255,255,255,.08)}
+.mono{width:15mm;height:15mm;border-radius:4mm;background:#fff;color:#2b3bff;font:800 17pt 'Bricolage Grotesque';display:grid;place-items:center;margin-bottom:5mm}
+.top h1{font:800 22pt/1.05 'Bricolage Grotesque';letter-spacing:-.02em}.top .met{opacity:.8;margin-top:1mm}
+.top .dv{text-align:right;position:relative;z-index:1}.top .dv b{display:block;font:800 30pt/1 'Bricolage Grotesque';letter-spacing:.02em}.top .dv span{opacity:.85}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm;padding:9mm 16mm 0}
+.meta div{border-top:2px solid #15172a;padding-top:2.5mm}.meta small{display:block;font-size:7.5pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7a7e92;margin-bottom:1mm}
+table{width:calc(100% - 32mm);margin:10mm 16mm 0;border-collapse:collapse}
+th{font-size:7.5pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#7a7e92;text-align:left;padding:0 0 3mm;border-bottom:1px solid #15172a}
+td{padding:4mm 0;border-bottom:1px solid #e6e6ee;vertical-align:top}td.n{color:#7a7e92;width:9mm}.r{text-align:right;white-space:nowrap;padding-left:6mm}
+.sum{margin:7mm 16mm 0 auto;width:78mm}.sum div{display:flex;justify-content:space-between;padding:1.6mm 0}
+.sum .ttc{margin-top:2mm;background:#2b3bff;color:#fff;border-radius:3mm;padding:4mm 5mm;font-weight:600}.sum .ttc b{font:800 16pt 'Bricolage Grotesque'}
+.foot{margin-top:auto;padding:0 16mm 12mm;display:grid;grid-template-columns:1.4fr 1fr;gap:10mm;align-items:end}
+.cond{font-size:8.5pt;color:#555a70}.cond b{color:#15172a}.sign{border:1.5px dashed #b9bccc;border-radius:3mm;height:28mm;padding:3mm 4mm;font-size:8.5pt;color:#7a7e92}
+.ex{text-align:center;font-size:7.5pt;color:#9a9db0;padding:0 0 6mm}
+@media screen{.pg{margin:20px auto;box-shadow:0 10px 40px rgba(0,0,0,.15)}}</style>
+<div class="pg"><div class="top"><div><div class="mono">${esc(ini)}</div><h1>${esc(d.e)}</h1><div class="met">${esc(d.m||'Votre métier')}</div></div><div class="dv"><b>DEVIS</b><span>n° ${esc(d.num)}</span></div></div>
+<div class="meta"><div><small>Date</small>${fr(now)}</div><div><small>Valable jusqu'au</small>${fr(val)}</div><div><small>Client</small>Client exemple</div></div>
+<table><tr><th></th><th>Prestation</th><th class="r">Qté</th><th class="r">Prix unitaire</th><th class="r">Total HT</th></tr>
+${d.L.map((l,i)=>`<tr><td class="n">${String(i+1).padStart(2,'0')}</td><td>${esc(l[0])}</td><td class="r">${l[1]}</td><td class="r">${eur(l[2])}</td><td class="r">${eur(l[1]*l[2])}</td></tr>`).join('')}</table>
+<div class="sum"><div><span>Total HT</span><span>${eur(d.ht)}</span></div><div><span>TVA 20 %</span><span>${eur(d.ht*.2)}</span></div><div class="ttc"><span>Total TTC</span><b>${eur(d.ht*1.2)}</b></div></div>
+<div class="foot"><div class="cond"><b>Conditions</b><br>Acompte de 30 % à la signature, solde à la fin des travaux. Devis valable 30 jours.</div><div class="sign">Bon pour accord<br>Date et signature du client</div></div>
+<div class="ex">Devis d'exemple généré sur sirven.dev · prix fictifs</div></div>
+<script>document.fonts.ready.then(()=>setTimeout(print,150))<\/script></html>`}
 function bindDevis(){dvT0=Date.now();const p=document.getElementById('dv-p'),up=()=>{p.innerHTML=devisDoc().html};['dv-m','dv-e','dv-n'].forEach(id=>document.getElementById(id).oninput=up);up();
  const st=document.getElementById('dv-s'),f=document.getElementById('dv-f');
  document.getElementById('dv-pdf').onclick=()=>{const d=devisDoc(),w=open('','_blank');if(!w)return st.textContent='Autorisez les fenêtres pour ce site, puis réessayez.';
-  w.document.write(`<!doctype html><meta charset="utf-8"><title>Devis ${esc(d.num)}</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:720px;margin:40px auto;color:#14161c}.h{display:flex;justify-content:space-between}b{font-size:22px}small{color:#6b6f7b}table{width:100%;border-collapse:collapse;margin-top:24px}th,td{padding:9px 0;border-bottom:1px solid #ddd;text-align:left}th{font-size:11px;text-transform:uppercase;color:#6b6f7b}.r{text-align:right;padding-left:12px}.tot td{border:0}.g td{font-weight:700;font-size:16px}</style>${d.html}<script>onload=()=>print()<\/script>`);w.document.close()};
+  w.document.write(pdfHTML(d));w.document.close()};
  document.getElementById('dv-mail').onclick=()=>{f.hidden=false;document.getElementById('dv-x').focus()};
  f.onsubmit=async ev=>{ev.preventDefault();const d=devisDoc(),email=document.getElementById('dv-x').value.trim();st.textContent='Envoi…';let ok=false;
   if(BRIEF_URL)try{const r=await fetch(BRIEF_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'simulation',metier:d.m,entreprise:d.e,num:d.num,email,ms:Date.now()-dvT0})});ok=(await r.json()).ok===true}catch(e){}
