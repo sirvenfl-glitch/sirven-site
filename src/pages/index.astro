@@ -1,5 +1,15 @@
 ---
-// Page d'accueil : la ville. Le contenu (besoins, prix, brief) vit dans le script, une seule source.
+// Page d'accueil : la ville. Le contenu (besoins, prix, réalisations) vit dans src/data/contenu.js.
+import {NEEDS,WORKS} from '../data/contenu.js';
+const SITE='https://www.sirven.dev';
+const services=NEEDS.filter(n=>!n.musee);
+const works=WORKS.flatMap(w=>w.items.map(i=>({...i,cat:w.cat})));
+const euros=p=>{const m=/(\d[\d\s]*)\s*€/.exec(p);return m?+m[1].replace(/\s/g,''):null};
+const jsonld={'@context':'https://schema.org','@type':'ProfessionalService',name:'Sirven',url:SITE+'/',image:SITE+'/og.png',logo:SITE+'/favicon.svg',
+ description:'Sites internet, boutiques en ligne, Google Ads, publicité réseaux sociaux, référencement, maintenance, automatisations et logiciels sur mesure.',
+ parentOrganization:{'@type':'Organization',name:'Flaynn',legalName:'Flaynn SAS'},
+ hasOfferCatalog:{'@type':'OfferCatalog',name:'Services',itemListElement:services.map(n=>({'@type':'Offer',itemOffered:{'@type':'Service',name:n.n,description:n.line},
+  ...(euros(n.price)?{priceSpecification:{'@type':'PriceSpecification',minPrice:euros(n.price),priceCurrency:'EUR'}}:{})}))}};
 ---
 <!DOCTYPE html>
 <html lang="fr">
@@ -8,6 +18,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sirven · sites, boutiques, publicité et automatisations</title>
 <meta name="description" content="Dites-moi ce dont vous avez besoin. Je vous dis quoi faire, combien, et en combien de temps. Sites, boutiques en ligne, Google Ads, publicité réseaux sociaux et automatisations.">
+<link rel="canonical" href={SITE+'/'}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sirven.dev">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content={SITE+'/'}>
+<meta property="og:title" content="Sirven · sites, boutiques, publicité et automatisations">
+<meta property="og:description" content="Dites-moi ce dont vous avez besoin. Je vous dis quoi faire, combien, et en combien de temps.">
+<meta property="og:image" content={SITE+'/og.png'}>
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style is:global>
 :root{--bg:#F4F2EE;--fg:#111;--acc:#2B3BFF;--pink:#E9A4D6;--card:rgba(255,255,255,.82);--mut:#6B6862}
@@ -210,6 +232,19 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
 <div class="hint">Glissez pour explorer la ville, cliquez sur un lieu pour y entrer</div>
 <div id="sheet"></div>
 <nav class="sr" id="kbd" aria-label="Tous les besoins"></nav>
+<section class="sr" aria-label="Services, prix et réalisations"><!-- le contenu de la ville en texte, pour Google, les assistants IA et les lecteurs d'écran -->
+ <h2>Services et prix</h2>
+ {services.map(n=><article id={'texte-'+n.id}>
+  <h3>{n.n} : {n.price}</h3><p>{n.line}. {n.lieu}</p>
+  {n.ensemble&&<ul>{n.ensemble.map(e=><li>{e}</li>)}</ul>}
+  {n.tiers&&<ul>{n.tiers.map(([t,pr,d])=><li>{t} : {pr}, {d}</li>)}</ul>}
+  {n.garantie&&<p>{n.garantie}</p>}
+  {n.delai&&<p>Délai : {n.delai}.</p>}
+ </article>)}
+ <h2>Réalisations</h2>
+ <ul>{works.map(w=><li>{w.url?<a href={w.url}>{w.name}</a>:w.name} ({w.cat}, {w.tag}) : {w.angle}</li>)}</ul>
+ <p><a href="/contact">Me contacter</a> · <a href="/confidentialite">Confidentialité</a></p>
+</section>
 <main id="inside" aria-live="polite"></main>
 <button id="guide-btn" aria-label="Ouvrir le guide"><i></i><span>Une question ? Demandez au guide</span></button>
 <aside id="guide" aria-label="Guide">
@@ -223,94 +258,7 @@ import * as THREE from 'three';
 
 /* ================= CONTENU (FR) : une seule source, EN à ajouter ici ================= */
 const GUIDE='Ren'; // autres pistes : Feen, Joe, Lou
-const NEEDS=[
- {id:'site-simple',n:'Un site simple',line:'Une page claire pour être trouvé et contacté',price:'dès 490 €',
-  lieu:'Ici, on construit la page qui vous fait trouver et contacter.',
-  ensemble:['Une page claire, pensée pour le téléphone','Un formulaire de contact qui arrive dans votre boîte','La mise en ligne, en français','Vous relisez, je corrige, on publie'],
-  tiers:[['Premium','1 290 €','8 pages, français et anglais, textes rédigés'],['Standard','790 €','5 pages, SEO de base, fiche Google'],['Entrée','490 €','1 page, mobile, formulaire, mise en ligne']],
-  delai:'5 jours pour l\'entrée',
-  ensuite:['Vous remplissez le brief (5 questions)','On échange 20 minutes','Je vous montre une première version','Mise en ligne']},
- {id:'boutique',n:'Une boutique en ligne',line:'Vendre vos produits en ligne',price:'dès 890 €',
-  lieu:'Ici, on installe votre comptoir en ligne : produits, paiement, livraison.',
-  ensemble:['Le catalogue de départ, prêt à vendre','Le paiement en ligne','Les modes de livraison','Le nombre de produits et le thème, fixés ensemble avant de commencer'],
-  options:['Fiches produits par lot','Email de panier abandonné','Version anglaise'],delai:'Selon le périmètre, donné avec le devis',
-  ensuite:['Brief : vos produits, votre paiement, votre livraison','Je vous propose un rendez-vous','Périmètre écrit et devis','Construction et mise en ligne']},
- {id:'refonte',n:'Refaire mon site',line:'Un site qui ne vous ressemble plus',price:'dès 590 €',
-  lieu:'Ici, on regarde votre site actuel avant de toucher à quoi que ce soit.',
-  ensemble:['Un diagnostic de votre site actuel','Ce qu\'on garde, ce qu\'on change, ce qu\'on supprime','Le niveau de refonte adapté, pas plus'],
-  options:['Référencement (SEO)','Version anglaise','Maintenance après la refonte'],delai:'Après le diagnostic',
-  ensuite:['Vous m\'envoyez l\'adresse de votre site','Diagnostic','Je vous propose un niveau de refonte et son prix','On refait']},
- {id:'automatisation',n:'Automatiser des tâches',line:'Réponses, rendez-vous, relances',price:'dès 690 €',
-  lieu:'Ici, on enlève une tâche répétitive de votre journée.',
-  ensemble:['1 automatisation, jusqu\'à 3 outils reliés','Exemples : répondre aux avis, prendre les rendez-vous, relancer les prospects, envoyer un devis automatique','Une documentation simple pour vous','Un suivi après la mise en route'],
-  options:['Pack de 3 automatisations','Forfait mensuel'],delai:'Selon les outils, donné au rendez-vous',
-  ensuite:['Vous décrivez la tâche qui vous coûte du temps','Rendez-vous','Mise en place et tests','Vous la regardez tourner']},
- {id:'google-ads',n:'Google Ads',line:'Des appels de clients qui vous cherchent',price:'audit 190 €',sim:'google',
-  lieu:'Ici, on fait sonner votre téléphone avec des clients qui cherchent déjà ce que vous faites.',
-  ensemble:['Un audit de votre compte ou de votre marché : 190 €','Création et réglage des campagnes','Suivi des appels obtenus'],
-  garantie:'Premier mois de gestion offert : je gère votre compte un mois pour obtenir 10 appels, avec au moins 400 € de budget publicitaire payé à Google.',
-  credit:'Un appel compte s\'il dure plus de 30 secondes et passe par le numéro suivi dans Google Ads. Google offre aussi un crédit aux nouveaux annonceurs, par exemple 400 € offerts pour 400 € dépensés : le montant exact s\'affiche à la création de votre compte.',
-  ensuite:['Audit','On fixe ensemble le budget et la zone','Lancement des campagnes','Bilan des appels à la fin du mois']},
- {id:'social-ads',n:'Publicité réseaux sociaux',line:'Instagram et Facebook',price:'dès 300 €/mois',sim:'social',
-  lieu:'Ici, on vous montre à ceux qui ne vous cherchent pas encore.',
-  ensemble:['Le choix du réseau selon votre clientèle','Création des publicités','Réglage des audiences','Suivi des contacts obtenus'],
-  options:['Budget publicitaire en plus, payé directement à Meta'],delai:'Lancement après l\'audit',
-  ensuite:['Brief','Audit et objectif chiffré','Lancement','Bilan mensuel']},
- {id:'seo',n:'Référencement (SEO)',line:'Remonter dans Google sans payer chaque clic',price:'dès 450 €/mois',
-  lieu:'Ici, on vous rend visible quand on vous cherche, sans payer chaque clic.',
-  ensemble:['Un état des lieux de votre visibilité','Les pages et les mots qui comptent pour vous','Votre fiche Google'],
-  delai:'Le référencement se construit sur plusieurs mois',
-  ensuite:['Brief','État des lieux','Plan d\'action et devis','Suivi']},
- {id:'maintenance',n:'Maintenance',line:'Votre site entretenu chaque mois',price:'dès 60 €/mois',
-  lieu:'Ici, on garde votre site en forme, sans que vous ayez à y penser.',
-  ensemble:['Mises à jour et sauvegardes','Petites modifications','Surveillance que le site répond','Premier mois offert après une création'],
-  delai:'Chaque mois, sans engagement long',
-  ensuite:['Vous me donnez l\'accès à votre site','Vérification','Forfait mensuel']},
- {id:'entreprise',n:'Sur-mesure : apps et logiciels',line:'Web apps, applications, logiciels internes',price:'audit offert',sim:'devis',
-  lieu:'Ici, on construit l\'outil qui n\'existe pas encore pour votre métier.',
-  ensemble:['Web apps et applications sur mesure','Logiciels internes : suivi, planning, tableaux de bord','Systèmes de devis automatiques, du formulaire au PDF','Un audit offert de votre besoin, puis un devis précis'],
-  delai:'Sur devis',
-  ensuite:['Brief','Audit offert','Devis','Lancement']},
- {id:'musee',n:'Le musée',line:'Ce que j\'ai déjà construit',musee:true,lieu:'Ici, ce que j\'ai déjà construit.'},
-];
-// Le musée : ajoutez une réalisation ici (capture 1280×800 dans public/musee/<k>.jpg). Une salle vide n'est pas affichée.
-const WORKS=[
- {cat:'Applications web et mobiles',items:[
-  {k:'flaynn',name:'Flaynn',url:'https://flaynn.io/',tag:'SaaS',angle:'Plateforme de scoring de startups pre-seed, avec un verdict investisseur expliqué'},
-  {k:'nakama',name:'Nakama',url:'https://www.nakama-app.fr/',tag:'Plateforme',angle:'Matching comportemental entre sportifs et coachs, réservation et suivi'},
-  {k:'okeat',name:'Okeat',url:'https://okeat.app/',tag:'Application mobile',angle:'On scanne un produit, l\'appli dit s\'il est compatible avec ses allergies'},
-  {k:'secureats',name:'SecurEats',url:'https://secure-site-weld.vercel.app/',tag:'Site + application',angle:'Fast-food 2-en-1 : site vitrine et application installable'}]},
- {cat:'Boutiques en ligne',items:[
-  {k:'ozk-shop',name:'OZK Shop',url:'https://ozk-shop.pages.dev/',tag:'Boutique',angle:'Boutique CBD à Paris 15e : catalogue complet, retrait en boutique en 2 h'},
-  {k:'blondelice',name:'Blondélice',url:'https://blondelice.com/',tag:'Boutique',angle:'Extensions de cheveux à Paris : nuances, longueurs, commande et livraison'}]},
- {cat:'Sites sur mesure',items:[
-  {k:'agencelinky',name:'Agence Linky',url:'https://agencelinky.fr/',tag:'Agence B2B',angle:'Site d\'acquisition B2B, une mascotte et un parcours jusqu\'à l\'audit'},
-  {k:'emon',name:'EMON',url:'https://www.emonworldwide.com/',tag:'Maison de cuir',angle:'Site vitrine ultra-luxe, direction artistique éditoriale'},
-  {k:'4dayvelopment',name:'4Dayvelopment',url:'https://4dayvelopment.fr/',tag:'Agence digitale',angle:'Positionnement vitesse + qualité traduit en design'},
-  {k:'compose-paris',name:'Compose Paris',url:'https://composeparis.fr/',tag:'Restaurant',angle:'Ambiance premium pour attirer les bons clients'},
-  {k:'clara-martinez',name:'Clara Martinez',url:'https://clara-martinez-project.vercel.app/',tag:'Business coach',angle:'Site vitrine premium, direction artistique sombre et fond animé'},
-  {k:'scory',name:'Scory',url:'https://scory.dev/',tag:'Portfolio',angle:'Portfolio immersif en 3D d\'un développeur créatif'},
-  {k:'emoi-agency',name:'Emoi Agency',url:'https://emoi-agency.fr/',tag:'Agence digitale',angle:'Identité forte pour une agence en lancement'},
-  {k:'inspi-officiel',name:'Inspi Officiel',url:'https://inspiofficiel.fr/',tag:'École de cinéma',angle:'Présence digitale qui reflète l\'univers créatif'},
-  {k:'secours-pare-brise',name:'Secours Pare-Brise',url:'https://www.secoursparebrise.fr/',tag:'Services auto',angle:'Site vitrine avec devis en ligne, pensé pour le référencement local'}]},
- {cat:'Maquettes par métier',items:[
-  {k:'metier-restaurant',name:'La Craie',url:'https://4dayvelopment.fr/exemples/restaurant',tag:'Restaurant',angle:'Bistrot parisien : l\'ardoise du jour mise en avant, réservation en un clic'},
-  {k:'metier-coiffeur',name:'Trois Fauteuils',url:'https://4dayvelopment.fr/exemples/coiffeur',tag:'Coiffeur et barbier',angle:'Chaque coiffeur avec ses dispos du jour, réservation directe'},
-  {k:'metier-institut',name:'Lunule',url:'https://4dayvelopment.fr/exemples/institut',tag:'Onglerie',angle:'On essaie sa couleur de vernis à l\'écran avant de réserver'},
-  {k:'metier-studio-pilates',name:'Chariot',url:'https://4dayvelopment.fr/exemples/studio-pilates',tag:'Studio de Pilates',angle:'Planning des cours et places restantes en direct'},
-  {k:'metier-renovation',name:'Kerleau Rénovation',url:'https://4dayvelopment.fr/exemples/renovation',tag:'Rénovation',angle:'Avant / après des chantiers, à comparer au curseur'},
-  {k:'metier-pompe-a-chaleur',name:'Berthier Énergies',url:'https://4dayvelopment.fr/exemples/pompe-a-chaleur',tag:'Pompe à chaleur',angle:'Estimation du projet en 4 questions'},
-  {k:'metier-solaire',name:'Cabanel Solaire',url:'https://4dayvelopment.fr/exemples/solaire',tag:'Panneaux solaires',angle:'On pose ses panneaux sur le toit, la production se calcule en direct'},
-  {k:'metier-borne-irve',name:'Deûle Électricité',url:'https://4dayvelopment.fr/exemples/borne-irve',tag:'Bornes de recharge',angle:'Simulateur : quelle borne pour sa voiture et son trajet'},
-  {k:'metier-gite',name:'Maison Tixier',url:'https://4dayvelopment.fr/exemples/gite',tag:'Chambres d\'hôtes',angle:'Galerie, prix à la nuit et demande de dates'},
-  {k:'metier-lieu-de-reception',name:'Mas de l\'Aiguier',url:'https://4dayvelopment.fr/exemples/lieu-de-reception',tag:'Lieu de mariage',angle:'Ambiance éditoriale, vérification de la date en ligne'},
-  {k:'metier-creation',name:'Clé de 15',url:'https://4dayvelopment.fr/exemples/creation',tag:'Atelier vélo',angle:'Horaires en direct, dépôt de vélo et tarifs clairs'},
-  {k:'metier-page-ads',name:'Montagnon Chauffage',url:'https://4dayvelopment.fr/exemples/page-ads',tag:'Page Google Ads',angle:'Page de dépannage pensée pour transformer un clic en appel'},
-  {k:'maquette-club',name:'Orbe',url:'https://maquettes.4dayvelopment.fr/orbe/',tag:'Club de sport',angle:'Maquette proposée à un club de combat parisien : planning, coachs, cours d\'essai. Nom changé.'}]},
- {cat:'Publicité',items:[
-  {k:'nexity',name:'Nexity',tag:'2022 à 2024',angle:'Assistant chef de projet SEA/SMA puis chef de projet digital. Campagnes nationales sur l\'immobilier neuf, sur Google, Meta, LinkedIn, TikTok, Snapchat et Pinterest.'}]},
- {cat:'Logiciels internes et devis automatiques',items:[{k:'devis-auto',name:'Du brief au devis PDF',tag:'Outil interne',angle:'Le guide de ce site pose les questions, le devis se remplit, un bouton sort le PDF. Exemple sur un brief fictif.'}]},
-].filter(w=>w.items.length);
+import {NEEDS,WORKS} from '../data/contenu.js';
 // exemples montrés dans chaque pièce (clés de WORKS) ; le reste est au musée
 const EXEMPLES={'site-simple':['metier-restaurant','metier-coiffeur','secours-pare-brise'],'boutique':['ozk-shop','blondelice'],
  'refonte':['agencelinky','emon','compose-paris'],'automatisation':['devis-auto'],'google-ads':['metier-page-ads','nexity'],
