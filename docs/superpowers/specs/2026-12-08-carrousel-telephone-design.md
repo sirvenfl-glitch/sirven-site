@@ -100,3 +100,19 @@ Cause commune : sur téléphone, on montre toute la ville à la fois (lieux et �
 
 - Les valeurs exactes de cadrage caméra par lieu, la durée exacte des animations, le seuil de glissement.
 - Comment réduire l'animation de vie (arrêt ou fréquence réduite), tant que le compteur `?fps` montre un gain.
+
+## Révision du 2026-12-08 : le carrousel est remplacé par une page qui défile (choix B de Sirven)
+
+Test réel de Sirven sur téléphone : « on comprend pas que c'est un site », tout est serré (carte, haut, caméra), pas logique à l'arrivée, en glissant, en entrant et sortant, ni dans l'ordre des lieux ; dans une pièce « le haut est bloqué ».
+
+Approches présentées :
+- A. Réparer le carrousel (ligne d'identité, réglages repliés, carte plus fine, caméra reculée). Écarté : le problème venait de la façon de naviguer, pas de la finition.
+- B. Retenu. Sur téléphone, une vraie page de site qu'on fait défiler.
+
+Ce qui est construit (téléphone, largeur < 700 px, hors pièce) :
+- La ville 3D vivante en bandeau en haut (40 % de l'écran), cadrée entière ; on ne s'y promène plus sur téléphone.
+- En dessous, dans l'ordre : « Sirven · développeur web indépendant », le titre, la phrase « Sites, boutiques, publicité et automatisations », le bouton « Me faire guider », « Ce que je fais » (les 9 offres avec phrase et prix), « Mes réalisations » (le musée), « Me contacter », Confidentialité.
+- Toucher une offre entre dans sa pièce en 3D, sans trajet en voiture ; « La ville » ramène au même endroit de la page.
+- Nuit, Son et FR/EN sont repliés derrière un bouton « ⋯ ».
+- Dans une pièce, le panneau part sous la pièce et remonte par-dessus en défilant ; plus rien d'invisible ne capte le doigt en haut de l'écran.
+- Tablette et ordinateur : inchangés.

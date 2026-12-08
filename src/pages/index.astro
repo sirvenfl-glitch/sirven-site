@@ -72,6 +72,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 @media(max-width:699px){.hero p{display:none}.cta button{padding:10px 14px;font-size:13.5px}}
 @media(max-width:399px){header{padding:14px}.ctl button{padding:5px 8px!important}.lang{font-size:11px}.hero{top:50px}.hero h1{font-size:22.5px}.cta{margin-top:10px}.cta button{padding:9px 12px;font-size:13px}}
 .inside .hero,.inside #tags,.inside #sheet,.inside .hint{opacity:0;pointer-events:none;transform:translateY(-10px)}
+.inside .hero *{pointer-events:none!important} /* .cta et #liste remettaient pointer-events:auto : le haut d'une pièce était bloqué */
 #tags a{position:fixed;left:0;top:0;z-index:2;will-change:transform;background:rgba(255,255,255,.94);color:var(--fg);padding:9px 13px;border-radius:12px;font-weight:600;font-size:13.5px;line-height:1.15;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px rgba(20,20,60,.12);transition:opacity .3s}
 #tags a b{display:block;font-weight:700;color:var(--acc);margin-top:2px;font-size:12px}
 #tags a i{display:none;font-style:normal}
@@ -183,20 +184,33 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
   .inside #guide-btn{top:10px;bottom:auto;right:10px;padding:6px}
   .inside header{padding-right:58px;gap:12px}.crumb{white-space:nowrap;min-width:0;overflow:hidden}
 }
-/* téléphone : carrousel, un lieu à la fois */
-.carrousel #tags,.carrousel #zoom,.carrousel .cta,.carrousel #liste{display:none!important}
-.carrousel .hero h1 em{display:none}
-.carrousel .veil{height:190px}.carrousel #guide-btn{bottom:auto;top:108px} /* au-dessus du lieu, jamais sur la carte */
-.carrousel #sheet{touch-action:pan-y;padding:14px 14px 12px}
-#sheet .c{display:grid;gap:3px}#sheet .pos{font-size:12px;font-weight:700;color:var(--acc)}
-#sheet .c b{font-size:18px;line-height:1.15}#sheet .c small{font-size:13px;color:var(--acc);font-weight:600}
-#sheet .c p{font-size:13.5px;color:var(--mut);line-height:1.35}#sheet .top{display:flex;justify-content:space-between;align-items:center}#sheet .nav .go{flex:1;margin:0 10px;text-align:center;justify-content:center}
-#sheet .nav{display:flex;align-items:center;margin-top:12px}
-#sheet .nav button:not(.go){flex:none;width:44px;height:44px;border-radius:50%;background:rgba(17,17,17,.06);font-size:22px;line-height:1;color:var(--fg)}
-#sheet .dots{display:flex;gap:5px}#sheet .dots i{width:6px;height:6px;border-radius:50%;background:rgba(17,17,17,.2)}#sheet .dots i.on{background:var(--acc)}
-#sheet .glisse{margin-top:8px;font-size:12.5px;font-weight:600;color:var(--acc);text-align:center;animation:glisse 1.6s ease-in-out infinite}
-@keyframes glisse{50%{transform:translateX(-8px)}}
-.night #sheet .nav button{background:rgba(255,255,255,.1)}.night #sheet .dots i{background:rgba(255,255,255,.25)}.night #sheet .dots i.on{background:var(--acc)}
+/* téléphone : une page qu'on fait défiler, la ville en bandeau au-dessus */
+#page,#plus{display:none}
+.tel .hero,.tel #tags,.tel #zoom,.tel #sheet,.tel .hint{display:none!important}
+.tel .veil{height:110px}.tel:not(.inside) #guide-btn{bottom:16px}
+.tel header{background:linear-gradient(var(--bg) 72%,rgba(244,242,238,0))}.night.tel header{background:linear-gradient(#15172e 72%,rgba(21,23,46,0))}
+.tel #page{display:block;position:fixed;inset:0;z-index:3;overflow-y:auto;overscroll-behavior:contain;transition:opacity .4s}
+.tel.inside #page{opacity:0;pointer-events:none}
+#page .band{height:40vh;height:40dvh}
+#page .ct{background:var(--bg);border-radius:24px 24px 0 0;padding:26px 20px 90px;box-shadow:0 -20px 40px -24px rgba(20,20,60,.3);min-height:60dvh}
+#page .qui{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+#page h1{font-size:31px;line-height:1;margin-top:10px}
+#page .ct>p{margin-top:12px;font-size:15.5px;line-height:1.45;color:var(--mut)}
+#page .ct>.btn{margin-top:18px;width:100%;justify-content:center}
+#page h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:34px 0 10px}
+#page .l{display:grid;gap:8px}
+#page .l a{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:14px 16px;border-radius:16px;background:#fff;color:var(--fg);text-decoration:none;box-shadow:0 8px 20px -14px rgba(20,20,60,.4)}
+#page .l a b{font-size:16px}#page .l a span{grid-column:1;font-size:13.5px;color:var(--mut);line-height:1.35}
+#page .l a small{grid-column:1;font-size:13.5px;font-weight:700;color:var(--acc)}
+#page .l a:after{content:'›';grid-column:2;grid-row:1/4;font-size:24px;color:var(--acc)}
+#page .pied{margin-top:30px;font-size:13px;color:var(--mut)}#page .pied a{color:inherit}
+.night #page .l a{background:rgba(255,255,255,.07)}
+.tel #plus{display:block;font-size:22px;line-height:1;padding:4px 10px}.tel .ctl{display:none}
+.tel.ctl-open .ctl{display:flex;position:fixed;top:58px;right:14px;flex-direction:column;align-items:stretch;gap:8px;background:var(--card);padding:10px;border-radius:14px;box-shadow:0 20px 40px -20px rgba(20,20,60,.35)}
+.tel.inside #plus{display:none}
+/* pièce sur téléphone : le panneau part du bas de la pièce et remonte par-dessus en défilant, toucher le haut fait défiler aussi */
+.tel #inside{top:0;padding-top:calc(38dvh + 22px);background:linear-gradient(rgba(244,242,238,0) 38dvh,rgba(244,242,238,.97) 38dvh);border-radius:0;box-shadow:none}
+.night.tel #inside{background:linear-gradient(rgba(21,23,46,0) 38dvh,rgba(21,23,46,.97) 38dvh)}
 @media(min-width:1000px){
   header{padding:26px 44px;font-size:14px}.logo{font-size:26px}
   .hero{left:44px;top:110px;right:auto;width:560px}
@@ -267,7 +281,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
 <header>
  <div class="logo d">sirven<i>.</i>dev</div>
  <nav class="crumb" aria-label="Fil d'Ariane"><button id="back">La ville</button><span>›</span><button id="crumb-cur"></button><span class="cf">›</span><span id="crumb-f"></span></nav>
- <div class="ctl"><button id="b-night" aria-pressed="false">Nuit</button><button id="b-sound" aria-pressed="false">Son</button><div class="lang">FR <span>/ EN</span></div></div>
+ <button id="plus" aria-label="Réglages" aria-expanded="false">⋯</button><div class="ctl"><button id="b-night" aria-pressed="false">Nuit</button><button id="b-sound" aria-pressed="false">Son</button><div class="lang">FR <span>/ EN</span></div></div>
 </header>
 <div id="trip" aria-live="polite"><b></b><small>Touchez l'écran pour passer</small></div>
 <div class="veil"></div>
@@ -280,6 +294,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
 <div id="tags"></div>
 <div class="hint">Glissez pour explorer la ville, cliquez sur un lieu pour y entrer</div>
 <div id="sheet"></div>
+<div id="page"></div>
 <div id="zoom" aria-label="Zoom"><button id="zoom-in" aria-label="Zoomer">+</button><button id="zoom-out" aria-label="Dézoomer">&minus;</button><button id="zoom-home" aria-label="Recentrer la ville"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
 <nav class="sr" id="kbd" aria-label="Tous les besoins"></nav>
 <section class="sr" aria-label="Services, prix et réalisations"><!-- le contenu de la ville en texte, pour Google, les assistants IA et les lecteurs d'écran -->
@@ -544,31 +559,21 @@ signTag.onclick=e=>{e.preventDefault();openGuide()};
 const phoneTag=document.createElement('a');phoneTag.href='/contact';phoneTag.innerHTML='<i>Contact</i><span>Me contacter</span><b>le taxiphone</b>';tagBox.appendChild(phoneTag);
 document.getElementById('kbd').innerHTML=NEEDS.map(n=>`<a href="#${n.id}">${n.n}, ${n.price}</a>`).join('')+'<a href="#guide">Je ne sais pas : ouvrir le guide</a><a href="/contact">Me contacter : le taxiphone</a>';
 const sheet=document.getElementById('sheet');
-// téléphone : la feuille devient un carrousel. Carte 0 = Ren (kiosque), cartes 1 à NEEDS.length = les lieux.
-let carte=0;const LAST=NEEDS.length,aimF=new THREE.Vector3();
-const carr=()=>form==='phone'&&!document.body.classList.contains('inside');
-let vu=false;try{vu=localStorage.getItem('sirven-glisse')==='1'}catch(e){}
-function setCarr(){document.body.classList.toggle('carrousel',carr());drawSheet();if(carr())aim()}
-// la caméra vise le lieu de la carte, au milieu de la place libre entre le titre et la carte
-const AIM=[]; // position et taille de chaque lieu chez lui, relevées avant toute transition
-function aim(){if(!carr())return;if(!AIM.length)[EXTRA[0],...spots].forEach(o=>{const P=new THREE.Vector3();o.getWorldPosition(P);P.y=1;const sz=new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3());AIM.push({P,s:Math.max(sz.x,sz.z,1.5)})});
- const {P,s}=AIM[carte],W=cam.right-cam.left,H=cam.top-cam.bottom;
- zoomT=Math.max(HOMEZ,Math.min(3.2,W*.6/(s*1.4)));
- const top=document.querySelector('.hero h1').getBoundingClientRect().bottom+10,bot=sheet.getBoundingClientRect().top-10,yc=1-(top+bot)/innerHeight;
- cam.updateMatrixWorld();const u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);aimF.copy(P).addScaledVector(u,-yc*H/2/zoomT)}
-function goCard(k){k=Math.max(0,Math.min(LAST,k));if(k===carte)return;carte=k;
- if(!vu){vu=true;try{localStorage.setItem('sirven-glisse','1')}catch(e){}}
- if(k)sel(k-1);else{if(typeof sfx!=='undefined')sfx.tick();drawSheet()}aim()}
-function drawSheet(){if(carr()){const n=NEEDS[carte-1];
- const dots=`<div class="dots">${Array.from({length:LAST+1},(_,i)=>`<i${i===carte?' class="on"':''}></i>`).join('')}</div>`;
- sheet.innerHTML=(n?`<div class="c"><div class="top"><span class="pos">${carte} / ${LAST}</span>${dots}</div><b>${n.n}</b><small>${n.price}</small><p>${n.line}</p></div>`
-  :`<div class="c"><div class="top"><span class="pos">Pour commencer</span>${dots}</div><b>Je ne sais pas quoi choisir</b><p>Ren vous pose deux ou trois questions, ou glissez pour voir les lieux.</p></div>`)+
- `<div class="nav"><button class="prev" aria-label="Lieu précédent">‹</button>${n?`<a class="btn go" href="#${n.id}">Entrer</a>`:'<button class="btn go">Me faire guider</button>'}<button class="next" aria-label="Lieu suivant">›</button></div>`+
- (vu?'':'<div class="glisse">Glissez pour voir les autres lieux</div>')+
- `<button class="all">${sheet.classList.contains('open')?'Masquer':'Voir tous les lieux'}</button><div class="grid">${NEEDS.map(m=>`<a href="#${m.id}">${m.n}<small>${m.price}</small></a>`).join('')}<a href="/contact">Me contacter<small>le taxiphone</small></a></div>`;
- sheet.querySelector('.prev').onclick=()=>goCard(carte-1);sheet.querySelector('.next').onclick=()=>goCard(carte+1);
- if(!n)sheet.querySelector('.go').onclick=()=>openGuide();
- sheet.querySelector('.all').onclick=()=>{sheet.classList.toggle('open');drawSheet();aim()};return}
+// téléphone : une page de site qu'on fait défiler ; la ville reste en bandeau, toucher une offre entre dans sa pièce
+const tel=()=>form==='phone';
+const pageEl=document.getElementById('page');
+pageEl.innerHTML=`<div class="band"></div><div class="ct"><div class="qui">Sirven · développeur web indépendant</div>
+<h1 class="d">Dites-moi ce dont vous avez besoin.</h1><p>Sites, boutiques, publicité et automatisations. Je vous dis quoi faire, combien, et en combien de temps.</p>
+<button class="btn" id="p-guide">Me faire guider</button>
+<h2>Ce que je fais</h2><div class="l">${NEEDS.filter(n=>!n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
+<h2>Mes réalisations</h2><div class="l">${NEEDS.filter(n=>n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
+<h2>Me contacter</h2><div class="l"><a href="/contact"><b>Parlons de votre projet</b><span>Cinq questions courtes, réponse sous 24 h</span></a></div>
+<p class="pied"><a href="/confidentialite">Confidentialité</a></p></div>`;
+document.getElementById('p-guide').onclick=()=>openGuide();
+function setTel(){document.body.classList.toggle('tel',tel());if(!tel())document.body.classList.remove('ctl-open')}
+setTel(); // avant le premier cadrage : il mesure le bandeau
+const plus=document.getElementById('plus');plus.onclick=()=>plus.setAttribute('aria-expanded',document.body.classList.toggle('ctl-open'));
+function drawSheet(){
  const n=NEEDS[cur];sheet.innerHTML=`<div class="cur"><i>${String(cur+1).padStart(2,'0')}</i><b>${n.n}</b><small>${n.price}</small><a class="btn" href="#${n.id}">Entrer</a></div>
  <button class="all">${sheet.classList.contains('open')?'Masquer':'Voir tous les lieux et « je ne sais pas »'}</button>
  <div class="grid">${NEEDS.map(m=>`<a href="#${m.id}">${m.n}<small>${m.price}</small></a>`).join('')}<a href="#guide">Je ne sais pas<small>le guide vous oriente</small></a><a href="/contact">Me contacter<small>le taxiphone</small></a></div>`;
@@ -581,9 +586,6 @@ document.getElementById('cta-sais').onclick=()=>{if(mobile){sheet.classList.add(
 document.getElementById('cta-aide').onclick=()=>{liste.hidden=true;openGuide()};
 addEventListener('keydown',e=>{if(e.key==='Escape')liste.hidden=true});
 addEventListener('hashchange',()=>{liste.hidden=true;sheet.classList.remove('open')});
-let sw=null; // glisser la carte
-sheet.addEventListener('pointerdown',e=>{sw=carr()&&!e.target.closest('.grid')?{x:e.clientX,y:e.clientY}:null});
-addEventListener('pointerup',e=>{if(!sw)return;const dx=e.clientX-sw.x,dy=e.clientY-sw.y;sw=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))goCard(carte+(dx<0?1:-1))});
 let cur=0;function sel(i){if(i!==cur&&typeof sfx!=='undefined')sfx.tick();cur=i;tags.forEach((t,k)=>t.classList.toggle('on',k===i));drawSheet()}
 sel(0);
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
@@ -592,10 +594,9 @@ function pick(x,y){toRay(x,y);const h=ray.intersectObjects([...spots,...EXTRA],t
 const ground=(x,y)=>{toRay(x,y);return ray.ray.intersectPlane(plane,new THREE.Vector3())||new THREE.Vector3()};
 /* navigation : glisser pour se déplacer, molette ou pincer pour zoomer. Un geste de plus de 6 px n'est pas un clic. */
 const ptr=new Map();let moved=0,pinch0=0,zoom0=1;
-cv.addEventListener('pointerdown',e=>{if(trip){skipTrip();return}if(inside)return;cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY});if(ptr.size===1)moved=0;
+cv.addEventListener('pointerdown',e=>{if(trip){skipTrip();return}if(inside)return;cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptr.size===1)moved=0;
  if(ptr.size===2){const [a,b]=[...ptr.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)||1;zoom0=zoomT;moved=99}});
 cv.addEventListener('pointermove',e=>{if(inside||trip)return;const q=ptr.get(e.pointerId);
- if(carr()){if(q)moved=Math.max(moved,Math.hypot(e.clientX-q.x0,e.clientY-q.y0));return} // téléphone : ni déplacement libre ni pincement
  if(!q){const i=pick(e.clientX,e.clientY);cv.style.cursor=i<0?'grab':'pointer';if(i>=0&&i<NS)sel(i);return}
  const dx=e.clientX-q.x,dy=e.clientY-q.y;moved+=Math.hypot(dx,dy);
  if(ptr.size===2){q.x=e.clientX;q.y=e.clientY;const [a,b]=[...ptr.values()];zoomT=clampZ(zoom0*Math.hypot(a.x-b.x,a.y-b.y)/pinch0);clampPan();return}
@@ -603,8 +604,6 @@ cv.addEventListener('pointermove',e=>{if(inside||trip)return;const q=ptr.get(e.p
  const d=ground(q.x,q.y).sub(ground(e.clientX,e.clientY));d.y=0;q.x=e.clientX;q.y=e.clientY; // caméra orthographique : le décalage écran → sol est le même partout
  pan.add(d);clampPan();focus.copy(homeOff).add(pan)});
 const up=e=>{if(!ptr.has(e.pointerId))return;const q=ptr.get(e.pointerId);ptr.delete(e.pointerId);cv.style.cursor='';
- if(carr()&&e.type==='pointerup'){const dx=e.clientX-q.x0,dy=e.clientY-q.y0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){goCard(carte+(dx<0?1:-1));return}
-  if(moved<6&&!ptr.size){carte?location.hash=NEEDS[carte-1].id:openGuide();return}} // toucher le lieu en grand = Entrer
  if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside){const i=pick(e.clientX,e.clientY);if(i===NS)openGuide();else if(i===NS+1)location.href='/contact';else if(i>=0)location.hash=NEEDS[i].id;else poke(e.clientX,e.clientY)}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // molette sur la ville, ou pincement au trackpad (ctrl + molette) n'importe où : on zoome la ville, jamais la page
@@ -613,7 +612,7 @@ addEventListener('wheel',e=>{if(e.target!==cv&&!e.ctrlKey)return;e.preventDefaul
 const zoomBy=f=>{zoomT=clampZ(zoomT*f);clampPan()};
 document.getElementById('zoom-in').onclick=()=>zoomBy(1.25);document.getElementById('zoom-out').onclick=()=>zoomBy(1/1.25);
 document.getElementById('zoom-home').onclick=()=>{zoomT=HOMEZ;pan.set(0,0,0)};
-if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},__homeZ:{get:()=>HOMEZ},__pr:{get:()=>R.getPixelRatio()},__card:{get:()=>carte},__focus:{get:()=>focusT.toArray()},__shadow:{get:()=>R.shadowMap.enabled?sun.shadow.mapSize.x:0}});
+if(import.meta.env.DEV)Object.defineProperties(window,{__zoomT:{get:()=>zoomT},__homeZ:{get:()=>HOMEZ},__pr:{get:()=>R.getPixelRatio()},__page:{get:()=>pageEl.scrollTop},__focus:{get:()=>focusT.toArray()},__shadow:{get:()=>R.shadowMap.enabled?sun.shadow.mapSize.x:0}});
 
 /* ================= ENTRER / SORTIR ================= */
 let inside=null,gen=0;const later=(ms,f)=>{const g=++gen;setTimeout(()=>g===gen&&f(),still?0:ms)};
@@ -621,18 +620,18 @@ const insideEl=document.getElementById('inside');
 insideEl.addEventListener('scroll',()=>{const m=insideEl.scrollHeight-insideEl.clientHeight;scrollP=m>0?insideEl.scrollTop/m:0},{passive:true});
 let wantF=null;
 function enter(id){const i=NEEDS.findIndex(n=>n.id===id);if(i<0)return leave();if(inside===id)return;
- if(!inside&&canTrip&&!still&&form!=='phone'){ /* téléphone : la caméra est déjà sur le lieu, pas de trajet */if(trip&&trip.i===i)return;endTrip(false);drive(i).then(ok=>ok&&location.hash.slice(1)===id&&goIn(id,i));return}
+ if(!inside&&canTrip&&!still&&form!=='phone'){ /* téléphone : pas de trajet, on entre directement */if(trip&&trip.i===i)return;endTrip(false);drive(i).then(ok=>ok&&location.hash.slice(1)===id&&goIn(id,i));return}
  goIn(id,i)}
-function goIn(id,i){const first=!inside,ph=form==='phone';if(ph)carte=i+1;sfx.in();inside=id;sel(i);insideEl.classList.remove('show');
- document.body.classList.add('inside');setCarr();
+function goIn(id,i){const first=!inside,ph=form==='phone';sfx.in();inside=id;sel(i);insideEl.classList.remove('show');
+ document.body.classList.add('inside');
  // ponytail: le HTML de la pièce arrive quand la caméra est posée : son premier rendu ne coupe pas le mouvement
  clearTimeout(enter.t);enter.t=setTimeout(()=>{if(inside!==id)return;scrollP=0;if(wantF===id){wantF=null;openFourchette(id)}else{renderRoom(NEEDS[i]);insideEl.scrollTop=0}insideEl.classList.add('show')},still?0:ph?450:first?800:350);
  layout(i);
  if(first&&!ph){const p=new THREE.Vector3();spots[i].getWorldPosition(p);p.y+=1.4;focusT.copy(p);zoomT=tripZ()}
  later(first&&!ph?520:0,()=>{focusT.copy(roomOff);zoomT=ROOMZ}); // téléphone : un seul mouvement, du lieu à la pièce
  guideSay(`Vous êtes dans « ${NEEDS[i].n} ». Je peux vous expliquer une étape ou vous aider à remplir le brief.`,true)}
-function leave(){wantF=null;endTrip(false);if(!inside)return;inside=null;clearTimeout(enter.t);insideEl.classList.remove('show');document.body.classList.remove('inside');setCarr();++gen;
- layout(-1);if(!carr())zoomT=HOMEZ;setStep('ville');sfx.out()}
+function leave(){wantF=null;endTrip(false);if(!inside)return;inside=null;clearTimeout(enter.t);insideEl.classList.remove('show');document.body.classList.remove('inside');++gen;
+ layout(-1);zoomT=HOMEZ;setStep('ville');sfx.out()}
 const route=()=>{const h=location.hash.slice(1);if(h==='guide'){openGuide();return}h?enter(h):leave()};
 addEventListener('hashchange',route);
 document.getElementById('back').onclick=()=>{location.hash=''};
@@ -931,7 +930,7 @@ const FPS=new URLSearchParams(location.search).has('fps')?Object.assign(document
 function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000){FPS.textContent=Math.round(fpsN*1000/(now-fpsT))+' fps';fpsN=0;fpsT=now}}const dt=Math.min(.05,(now-last)/1000);last=now;const t=clock.getElapsedTime()+(SHOT?2:0);
  for(let i=TW.length;i--;){const w=TW[i],p=cl((now-w.t0)/w.ms);w.fn(p);if(p>=1){TW.splice(i,1);w.r()}}
  const k=1-Math.pow(.0009,dt); // amorti indépendant de la fréquence d'affichage (60 ou 120 Hz)
- if(trip)stepTrip(now,dt);else if(!inside){if(carr())focusT.copy(aimF);else focusT.copy(homeOff).add(pan)}
+ if(trip)stepTrip(now,dt);else if(!inside)focusT.copy(homeOff).add(pan)
  if(Math.abs(nightT-night)>.002){night+=(nightT-night)*Math.min(1,dt*2.2);applyNight(night)}
  if(BOUNCE.length)stepBounce(now);
  px+=(tx-px)*k*.6;py+=(ty-py)*k*.6;focus.lerp(focusT,k*.55);zoom+=(zoomT-zoom)*k*.55;sp+=(scrollP-sp)*k;
@@ -939,7 +938,7 @@ function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000)
  cam.position.set(Math.sin(ang)*30,19-py*4-(inside?sp*3:0),Math.cos(ang)*30).add(focus);tmp.copy(focus);if(inside)tmp.y-=sp*1.5;cam.lookAt(tmp);
  cam.zoom=zoom;cam.updateProjectionMatrix();
  sun.position.copy(focus).add(SUN);sun.target.position.copy(focus);sun.target.updateMatrixWorld();
- if(!inside&&!TW.length&&!still)spots.forEach((o,i)=>{o.position.y+=((i===cur&&!(carte===0&&carr())?.3:0)-o.position.y)*k*.7});
+ if(!inside&&!TW.length&&!still)spots.forEach((o,i)=>{o.position.y+=((i===cur&&!tel()?.3:0)-o.position.y)*k*.7});
  if(!still){spin.forEach((o,i)=>o.rotation.z=t*.8+i);if(life.visible)animLife(t);if(inside&&walls.visible)PANIM[inside]?.(t)}
  if(!fitted)fitHome();
  R.render(S,cam);
@@ -956,7 +955,7 @@ function placeTags(){heroR||=document.querySelector('.hero').getBoundingClientRe
   const off=b.x<0||b.x+b.w>innerWidth||b.y<0||Math.abs(tmp.y)>1.02||hit(b,heroR)||hit(b,sheetR)||hit(b,zoomR)||put.some(p=>hit(b,p));
   el.style.visibility=off?'hidden':'';if(!off){put.push({x:b.x,y:b.y,right:b.x+b.w,bottom:b.y+b.h});el.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-100%)`}}}
 let lastW=innerWidth,lastMobile=mobile;
-addEventListener('resize',()=>{setForm();setCarr();fit();heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._w=el._h=0);
+addEventListener('resize',()=>{setForm();setTel();fit();heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._w=el._h=0);
  if(innerWidth===lastW&&mobile===lastMobile)return; // barre d'adresse mobile : seule la hauteur bouge
  lastW=innerWidth;lastMobile=mobile;camForm();pan.set(0,0,0);if(mobile){fitted=false}else{HOMEZ=1;zoom=zoomT=1}
  if(inside)focusT.copy(roomOff)});
@@ -964,15 +963,15 @@ addEventListener('resize',()=>{setForm();setCarr();fit();heroR=sheetR=zoomR=null
 let fitted=!mobile; // ordinateur : on garde le cadrage large, le 01 se rejoint en glissant
 function fitHome(){fitted=true;cam.updateMatrixWorld();const P=[...spots,...EXTRA].map((o,i)=>{const v=new THREE.Vector3(0,i<NS?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
  const xs=P.map(v=>v.x),ys=P.map(v=>v.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
- const top=mobile?1-2*(document.querySelector('.hero').getBoundingClientRect().bottom+24)/innerHeight:1-2*150/innerHeight,bot=-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z=Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1);
+ const tb=tel()?pageEl.querySelector('.band').getBoundingClientRect().bottom:0,top=tel()?1-2*64/innerHeight:mobile?1-2*(document.querySelector('.hero').getBoundingClientRect().bottom+24)/innerHeight:1-2*150/innerHeight,bot=tel()?1-2*(tb-6)/innerHeight:-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z=Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1);
  const hw=(cam.right-cam.left)/2/z,hh=(cam.top-cam.bottom)/2/z,r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);
- homeOff.addScaledVector(r,((x0+x1)/2*z-(L+Rr)/2)*hw).addScaledVector(u,((y0+y1)/2*z-(top+bot)/2)*hh);focus.copy(homeOff);focusT.copy(homeOff);zoom=zoomT=HOMEZ=z;cam.zoom=z;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(focus);cam.lookAt(focus);if(carr())aim()}
+ homeOff.addScaledVector(r,((x0+x1)/2*z-(L+Rr)/2)*hw).addScaledVector(u,((y0+y1)/2*z-(top+bot)/2)*hh);focus.copy(homeOff);focusT.copy(homeOff);zoom=zoomT=HOMEZ=z;cam.zoom=z;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(focus);cam.lookAt(focus)}
 frame();
 // les captures du musée arrivent après le chargement, et sont envoyées à la carte graphique tout de suite : l'entrée n'a rien à charger
 setTimeout(()=>{const L=new THREE.TextureLoader();MUSEE_MATS.forEach(([m,k])=>L.load(`/musee/${k}.jpg`,tx=>{tx.colorSpace=THREE.SRGBColorSpace;R.initTexture(tx);m.map=tx}))},1500);
 // les pièces utilisent des graisses et caractères absents de l'île : on les charge d'avance (latin + latin étendu), sinon la police arrive pendant l'entrée et tout le texte est recalculé
 document.fonts.ready.then(()=>setTimeout(()=>document.fonts.forEach(f=>f.status==='unloaded'&&f.load()),300));
-setCarr();if(location.hash)route();canTrip=true;
+if(location.hash)route();canTrip=true;
 </script>
 </body>
 </html>

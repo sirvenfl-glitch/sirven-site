@@ -15,7 +15,7 @@ async function page(dev, hash) { const c = await b.newContext(dev); const p = aw
 for (const [nom, dev] of [['iPhone 13', devices['iPhone 13']], ['ordinateur', { viewport: { width: 1440, height: 900 } }]]) {
   const p = await page(dev, 'boutique'); const vp = p.viewportSize();
   await check(`${nom} : la pièce 3D reste visible`, async () => {
-    const r = await p.locator('#inside').boundingBox();
+    const r = await p.locator(nom === 'ordinateur' ? '#inside' : '#inside > :first-child').boundingBox(); // téléphone : le panneau défile par-dessus la pièce, son contenu commence sous elle
     if (nom === 'ordinateur') assert.ok(r.width <= vp.width * .52, `largeur ${r.width}`);
     else assert.ok(r.y >= vp.height * .3, `panneau commence à ${r.y}`) });
   await check(`${nom} : ordre des parties`, async () => {
