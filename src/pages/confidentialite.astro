@@ -1,5 +1,6 @@
 ---
 // Politique de confidentialité. Les champs [À COMPLÉTER] attendent les informations de Sirven : ne pas publier avant.
+// contact@sirven.dev doit exister (redirection) avant la mise en ligne.
 const MAJ = '8 décembre 2026';
 ---
 <!doctype html>
@@ -8,7 +9,7 @@ const MAJ = '8 décembre 2026';
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Confidentialité · sirven.dev</title>
 <meta name="description" content="Ce que sirven.dev fait de vos données : ce qui est collecté, pourquoi, combien de temps, et comment le faire supprimer.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:16.5px/1.65 Onest,system-ui,sans-serif;color:#15172a;background:#f4f2ee;padding:28px 22px 90px}
@@ -39,18 +40,20 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #eceae4;vertical
 
  <div class="short">
   <p>Pas de cookie, pas de mesure d'audience, pas de publicité sur ce site.</p>
-  <p>Vous ne laissez des données que si vous envoyez un brief ou demandez un devis par e-mail.</p>
+  <p>Vous ne laissez des données que si vous envoyez un brief, un message de contact ou demandez un devis par e-mail.</p>
   <p>Elles servent à vous répondre, jamais à être revendues ou partagées.</p>
   <p>Un e-mail suffit pour les consulter ou les faire supprimer.</p>
  </div>
 
  <h2>Qui est responsable</h2>
- <p><span class="todo">[À COMPLÉTER : nom, statut et SIRET]</span>, <span class="todo">[À COMPLÉTER : adresse]</span>.</p>
- <p>Pour toute question sur vos données : <span class="todo">[À COMPLÉTER : adresse e-mail]</span>.</p>
+ <p>sirven.dev est un site de la société Flaynn, SAS <span class="todo">[À COMPLÉTER : SIRET]</span>, <span class="todo">[À COMPLÉTER : adresse du siège]</span>, représentée par son président, Ouamba Sirven Flaynn.</p>
+ <p>Pour toute question sur vos données : <a href="mailto:contact@sirven.dev">contact@sirven.dev</a>.</p>
 
  <h2>Ce qui est collecté, et pourquoi</h2>
  <h3>Le brief, avec le guide</h3>
  <p>Votre nom, votre e-mail, votre téléphone si vous le donnez, vos réponses aux questions et votre activité. Ils servent à préparer votre devis et à vous recontacter à ce sujet. Vous les envoyez en le demandant : c'est la base de ce traitement (des échanges avant un éventuel contrat, article 6.1.b du RGPD).</p>
+ <h3>Le formulaire de contact</h3>
+ <p>Votre nom, votre e-mail, votre type de projet, votre budget, votre délai et votre message. Ils servent à vous répondre, sur la même base que le brief.</p>
  <h3>Le devis simulé, envoyé par e-mail</h3>
  <p>Votre e-mail, et ce que vous avez tapé dans le simulateur : métier, nom d'entreprise, numéro de devis. Ils servent uniquement à vous envoyer ce devis, et à éviter qu'on se serve du formulaire pour envoyer des e-mails en masse. Vous n'êtes pas recontacté ensuite, sauf si vous répondez à l'e-mail.</p>
  <h3>Le devis simulé, en PDF</h3>
@@ -59,15 +62,14 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #eceae4;vertical
  <h2>Combien de temps</h2>
  <table>
   <tr><th>Données</th><th>Durée</th></tr>
-  <tr><td>Brief</td><td>3 ans après notre dernier échange, puis suppression. Si un contrat est signé, les documents de facturation sont gardés le temps exigé par la loi.</td></tr>
+  <tr><td>Brief et message de contact</td><td>3 ans après notre dernier échange, puis suppression. Si un contrat est signé, les documents de facturation sont gardés le temps exigé par la loi.</td></tr>
   <tr><td>Devis simulé par e-mail</td><td>12 mois, puis suppression.</td></tr>
  </table>
 
  <h2>Où vont vos données</h2>
  <ul>
-  <li><b>Google</b> (Google Sheets et Gmail) : les briefs et les demandes de devis sont rangés dans une feuille Google et envoyés par e-mail. Google peut traiter ces données hors de l'Union européenne, dans le cadre du Data Privacy Framework entre l'Union européenne et les États-Unis.</li>
+  <li><b>Google</b> (Google Sheets et Gmail) : les briefs, les messages de contact et les demandes de devis sont rangés dans une feuille Google et envoyés par e-mail. Google peut traiter ces données hors de l'Union européenne, dans le cadre du Data Privacy Framework entre l'Union européenne et les États-Unis.</li>
   <li><b>Vercel</b>, qui héberge le site : comme tout hébergeur, il garde des journaux techniques (adresse IP, page demandée) pour faire fonctionner et protéger le site.</li>
-  <li><b>Google Fonts</b> : les polices du site viennent des serveurs de Google, qui voient donc votre adresse IP quand la page se charge.</li>
  </ul>
  <p>Personne d'autre n'y a accès.</p>
 
@@ -75,7 +77,7 @@ th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #eceae4;vertical
  <p>Le site retient trois choses dans votre navigateur (stockage local, pas un cookie) : votre choix jour ou nuit, votre choix son activé ou coupé, et une copie de secours de votre brief, au cas où l'envoi échouerait. Rien de tout ça ne quitte votre appareil. Pour l'effacer, videz les données de ce site dans les réglages de votre navigateur.</p>
 
  <h2>Vos droits</h2>
- <p>Vous pouvez demander à consulter vos données, les corriger, les supprimer, en limiter l'usage, vous opposer à leur traitement, ou les récupérer dans un format lisible. Écrivez à <span class="todo">[À COMPLÉTER : adresse e-mail]</span> : je réponds dans un délai d'un mois au plus.</p>
+ <p>Vous pouvez demander à consulter vos données, les corriger, les supprimer, en limiter l'usage, vous opposer à leur traitement, ou les récupérer dans un format lisible. Écrivez à <a href="mailto:contact@sirven.dev">contact@sirven.dev</a> : je réponds dans un délai d'un mois au plus.</p>
  <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL, sur <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">cnil.fr</a>.</p>
 
  <p class="maj">Dernière mise à jour : {MAJ}.</p>

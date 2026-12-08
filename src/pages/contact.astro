@@ -16,8 +16,8 @@ import Nav from '../components/Nav.astro';
         <h1 class="left-title" data-fr="Parlons de votre <em>projet.</em>" data-en="Let's talk about your <em>project.</em>">
           Parlons de votre <em>projet.</em>
         </h1>
-        <p class="left-sub" data-fr="Remplissez le formulaire et réservez directement un créneau dans mon agenda." data-en="Fill in the form and book a slot directly in my calendar.">
-          Remplissez le formulaire et réservez directement un créneau dans mon agenda.
+        <p class="left-sub" data-fr="Cinq questions courtes, et je vous réponds sous 24 h." data-en="Five short questions, and I'll reply within 24 hours.">
+          Cinq questions courtes, et je vous réponds sous 24 h.
         </p>
       </div>
       <div class="left-footer">
@@ -158,21 +158,8 @@ import Nav from '../components/Nav.astro';
             <textarea class="field-textarea" id="field-desc" placeholder="Votre activité, ce que vous voulez accomplir, ce que vous avez déjà ou pas encore…"></textarea>
             <span class="field-error" id="err-desc">Décrivez votre projet.</span>
           </div>
-          <div class="field-group">
-            <label class="field-label">
-              <span data-fr="Fichiers" data-en="Files">Fichiers</span>
-              <span class="optional-badge" data-fr="Optionnel" data-en="Optional">Optionnel</span>
-            </label>
-            <div class="upload-area" id="upload-area">
-              <svg class="upload-icon" viewBox="0 0 32 32" fill="none">
-                <path d="M16 4v16M9 11l7-7 7 7M6 24h20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <p class="upload-title" data-fr="Logo, brief, inspirations" data-en="Logo, brief, inspirations">Logo, brief, inspirations</p>
-              <p class="upload-sub">PNG, JPG, PDF — max 10 Mo</p>
-              <input type="file" class="upload-input" id="file-input" multiple accept=".png,.jpg,.jpeg,.pdf" />
-            </div>
-            <div class="upload-files" id="upload-files-list"></div>
-          </div>
+          <p class="form-note">Des fichiers à me montrer (logo, inspirations) ? Joignez-les en répondant à mon e-mail.<br>Vos réponses me sont envoyées par e-mail et rangées dans mon tableau de suivi (Google Sheets), pour vous répondre uniquement. <a href="/confidentialite" target="_blank">Confidentialité</a></p>
+          <span class="field-error" id="err-send">L'envoi n'a pas marché. Réessayez dans un instant, ou écrivez-moi à contact@sirven.dev.</span>
         </div>
         <div class="step-nav">
           <button class="btn-back" onclick="prevStep(5)">
@@ -194,13 +181,7 @@ import Nav from '../components/Nav.astro';
           </svg>
         </div>
         <h2 class="success-title" data-fr="C'est <em>reçu.</em>" data-en="<em>Received.</em>">C'est <em>reçu.</em></h2>
-        <p class="success-sub" data-fr="Réservez un créneau directement dans mon agenda. On se parle bientôt." data-en="Book a slot in my calendar. Talk soon.">
-          Réservez un créneau dans mon agenda. On se parle bientôt.
-        </p>
-        <a href="https://calendar.google.com" target="_blank" rel="noopener" class="success-cal-btn">
-          <span data-fr="Réserver un créneau" data-en="Book a slot">Réserver un créneau</span>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
+        <p class="success-sub" data-fr="Je vous réponds sous 24 h par e-mail." data-en="I'll reply by email within 24 hours.">Je vous réponds sous 24 h par e-mail.</p>
       </div>
 
     </div>
@@ -374,22 +355,8 @@ import Nav from '../components/Nav.astro';
   }
 
   /* UPLOAD */
-  .upload-area {
-    border: 1px dashed rgba(200, 184, 154, 0.2);
-    padding: 32px 20px;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color 0.3s, background 0.3s;
-    position: relative;
-  }
-  .upload-area:hover, .upload-area.dragging { border-color: rgba(200, 184, 154, 0.4); background: var(--accent-glow); }
-  .upload-icon { width: 28px; height: 28px; margin: 0 auto 10px; color: var(--fg-muted); }
-  .upload-title { font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; margin-bottom: 4px; color: var(--fg-muted); }
-  .upload-sub { font-size: 11px; font-weight: 300; color: var(--fg-muted); opacity: 0.6; }
-  .upload-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
-  .upload-files { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; }
-  .upload-file-tag { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); border: 1px solid var(--border-active); padding: 4px 12px; display: flex; align-items: center; gap: 6px; }
-  .upload-file-tag button { background: none; border: none; color: var(--fg-muted); cursor: pointer; font-size: 16px; line-height: 1; padding: 0; }
+  .form-note { font-size: 13px; line-height: 1.6; color: var(--fg-muted); margin-top: 4px; }
+  .form-note a { color: inherit; text-decoration: underline; }
   .optional-badge { font-family: var(--font-display); font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); border: 1px solid var(--border); padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
 
   /* NAV BUTTONS */
@@ -440,9 +407,11 @@ import Nav from '../components/Nav.astro';
   const state = {
     currentStep: 1,
     totalSteps: 5,
-    name: '', email: '', projectType: '', budget: '', deadline: '', description: '',
-    files: [] as File[]
+    name: '', email: '', projectType: '', budget: '', deadline: '', description: ''
   };
+  // même script Google que les briefs (outils/brief-google.gs), réglé dans .env
+  const BRIEF_URL = import.meta.env.PUBLIC_BRIEF_URL || '';
+  const t0 = Date.now();
 
   const budgetOptions: Record<string, {value: string; label: string}[]> = {
     site: [
@@ -536,43 +505,25 @@ import Nav from '../components/Nav.astro';
   function prevStep(from: number) { showStep(from - 1); }
   (window as any).prevStep = prevStep;
 
-  function submitForm() {
+  async function submitForm() {
     const desc = (document.getElementById('field-desc') as HTMLTextAreaElement).value.trim();
     if (!desc) { document.getElementById('err-desc')?.classList.add('visible'); return; }
     state.description = desc;
+    const err = document.getElementById('err-send')!, btn = document.querySelector('#step-5 .btn-next') as HTMLButtonElement;
+    err.classList.remove('visible'); btn.disabled = true;
+    let ok = false;
+    // text/plain : pas de requête préalable CORS, le script Google l'accepte directement
+    if (BRIEF_URL) try {
+      const { currentStep, totalSteps, ...data } = state;
+      const r = await fetch(BRIEF_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'contact', ...data, ms: Date.now() - t0 }) });
+      ok = (await r.json()).ok === true;
+    } catch (e) {}
+    btn.disabled = false;
+    if (!ok) { err.classList.add('visible'); return; }
     document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
     document.getElementById('success-step')?.classList.add('active');
     const fill = document.getElementById('progress-fill');
     if (fill) fill.style.height = '100%';
-    // TODO: fetch('YOUR_N8N_WEBHOOK', { method: 'POST', body: JSON.stringify(state) });
   }
   (window as any).submitForm = submitForm;
-
-  // FILE UPLOAD
-  const fileInput = document.getElementById('file-input') as HTMLInputElement;
-  const uploadArea = document.getElementById('upload-area')!;
-  const filesList = document.getElementById('upload-files-list')!;
-  fileInput?.addEventListener('change', () => addFiles(fileInput.files!));
-  uploadArea?.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragging'); });
-  uploadArea?.addEventListener('dragleave', () => uploadArea.classList.remove('dragging'));
-  uploadArea?.addEventListener('drop', e => {
-    e.preventDefault(); uploadArea.classList.remove('dragging');
-    if (e.dataTransfer?.files) addFiles(e.dataTransfer.files);
-  });
-  function addFiles(files: FileList) {
-    Array.from(files).forEach(f => {
-      if (!state.files.find(x => x.name === f.name)) {
-        state.files.push(f);
-        const tag = document.createElement('div');
-        tag.className = 'upload-file-tag';
-        tag.innerHTML = `${f.name} <button onclick="removeFile('${f.name}', this)">×</button>`;
-        filesList.appendChild(tag);
-      }
-    });
-  }
-  function removeFile(name: string, btn: HTMLElement) {
-    state.files = state.files.filter(f => f.name !== name);
-    btn.closest('.upload-file-tag')?.remove();
-  }
-  (window as any).removeFile = removeFile;
 </script>

@@ -8,6 +8,7 @@ function doPost(e) {
     if (raw.length > 20000) return out({ok: false});
     const b = JSON.parse(raw), c = b.contact || {};
     if (b.type === 'simulation') return simulation(b);
+    if (b.type === 'contact') return contact(b);
     // un vrai visiteur met plus de 5 secondes à répondre au guide ; un e-mail valide est obligatoire
     if (!BESOINS.includes(b.need) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(c.email || '') || !(b.ms > 5000)) return out({ok: false});
     // garde-fou : 30 briefs par tranche de 10 minutes au plus
@@ -92,5 +93,27 @@ function feuilleSim() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let s = ss.getSheetByName('Simulations');
   if (!s) { s = ss.insertSheet('Simulations'); s.appendRow(['Date', 'E-mail', 'Métier', 'Entreprise', 'Numéro']); }
+  return s;
+}
+
+// ===== Formulaire de la page /contact : une ligne dans « Contacts », un e-mail pour vous =====
+function contact(b) {
+  const txt = (v, n) => String(v || '').trim().slice(0, n);
+  const nom = txt(b.name, 80), email = txt(b.email, 80), desc = txt(b.description, 4000);
+  if (!nom || !desc || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !(b.ms > 5000)) return out({ok: false});
+  // même plafond que les briefs : 30 messages par tranche de 10 minutes
+  const cache = CacheService.getScriptCache(), n = +(cache.get('n') || 0);
+  if (n >= 30) return out({ok: false});
+  cache.put('n', String(n + 1), 600);
+  const projet = [txt(b.projectType, 40), txt(b.budget, 40), txt(b.deadline, 40)].join(' · ');
+  feuilleContacts().appendRow([new Date(), nom, email, projet, desc].map(sur));
+  try { MailApp.sendEmail({to: Session.getEffectiveUser().getEmail(), replyTo: email, subject: 'Nouveau message · ' + nom,
+    body: nom + '\n' + email + '\n\n' + projet + '\n\n' + desc}); } catch (x) {}
+  return out({ok: true});
+}
+function feuilleContacts() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let s = ss.getSheetByName('Contacts');
+  if (!s) { s = ss.insertSheet('Contacts'); s.appendRow(['Date', 'Nom', 'E-mail', 'Projet', 'Message']); }
   return s;
 }

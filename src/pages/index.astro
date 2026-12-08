@@ -8,9 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sirven · sites, boutiques, publicité et automatisations</title>
 <meta name="description" content="Dites-moi ce dont vous avez besoin. Je vous dis quoi faire, combien, et en combien de temps. Sites, boutiques en ligne, Google Ads, publicité réseaux sociaux et automatisations.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style is:global>
 :root{--bg:#F4F2EE;--fg:#111;--acc:#2B3BFF;--pink:#E9A4D6;--card:rgba(255,255,255,.82);--mut:#6B6862}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -644,7 +642,7 @@ function devisDoc(){const v=id=>document.getElementById(id).value.trim(),m=v('dv
 // le PDF : une page A4 mise en page, imprimée par le navigateur (Enregistrer en PDF)
 function pdfHTML(d){const ini=(d.e.match(/[A-Za-zÀ-ÿ0-9]+/g)||['V']).slice(0,2).map(x=>x[0]).join('').toUpperCase(),now=new Date(),val=new Date(now.getTime()+30*864e5),fr=x=>x.toLocaleDateString('fr-FR');
  return `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Devis ${esc(d.num)} · ${esc(d.e)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${location.origin}/fonts/fonts.css">
 <style>@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font:10.5pt/1.5 Onest,system-ui,sans-serif;color:#15172a;background:#e9e8f0}
 .pg{width:210mm;min-height:297mm;margin:0 auto;background:#fff;display:flex;flex-direction:column}
