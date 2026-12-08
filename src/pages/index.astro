@@ -263,15 +263,25 @@ const NEEDS=[
 ];
 // Le musée : ajoutez une réalisation ici (capture 1280×800 dans public/musee/<k>.jpg). Une salle vide n'est pas affichée.
 const WORKS=[
- {cat:'Applications web',items:[{k:'flaynn',name:'Flaynn',url:'https://www.flaynn.fr/',tag:'SaaS',angle:'Plateforme startup-investisseur, de zéro à live'}]},
- {cat:'Logiciels internes et devis automatiques',items:[{k:'devis-auto',name:'Du brief au devis PDF',tag:'Outil interne',angle:'Le guide de ce site pose les questions, le devis se remplit, un bouton sort le PDF. Exemple sur un brief fictif.'}]},
- {cat:'Boutiques en ligne',items:[]},
+ {cat:'Applications web et mobiles',items:[
+  {k:'flaynn',name:'Flaynn',url:'https://flaynn.io/',tag:'SaaS',angle:'Plateforme de scoring de startups pre-seed, avec un verdict investisseur expliqué'},
+  {k:'nakama',name:'Nakama',url:'https://www.nakama-app.fr/',tag:'Plateforme',angle:'Matching comportemental entre sportifs et coachs, réservation et suivi'},
+  {k:'okeat',name:'Okeat',url:'https://okeat.app/',tag:'Application mobile',angle:'On scanne un produit, l\'appli dit s\'il est compatible avec ses allergies'},
+  {k:'secureats',name:'SecurEats',url:'https://secure-site-weld.vercel.app/',tag:'Site + application',angle:'Fast-food 2-en-1 : site vitrine et application installable'}]},
+ {cat:'Boutiques en ligne',items:[
+  {k:'blondelice',name:'Blondélice',url:'https://blondelice.com/',tag:'Boutique',angle:'Extensions de cheveux à Paris : nuances, longueurs, commande et livraison'}]},
  {cat:'Sites sur mesure',items:[
-  {k:'4dayvelopment',name:'4Dayvelopment',url:'https://4dayvelopment.com/',tag:'Agence digitale',angle:'Positionnement vitesse + qualité traduit en design'},
+  {k:'agencelinky',name:'Agence Linky',url:'https://agencelinky.fr/',tag:'Agence B2B',angle:'Site d\'acquisition B2B, une mascotte et un parcours jusqu\'à l\'audit'},
+  {k:'emon',name:'EMON',url:'https://www.emonworldwide.com/',tag:'Maison de cuir',angle:'Site vitrine ultra-luxe, direction artistique éditoriale'},
+  {k:'homasport',name:'Homa Sport',url:'https://homasport.com/',tag:'Training club',angle:'Club de sport parisien : salles, planning et cours d\'essai'},
+  {k:'4dayvelopment',name:'4Dayvelopment',url:'https://4dayvelopment.fr/',tag:'Agence digitale',angle:'Positionnement vitesse + qualité traduit en design'},
   {k:'compose-paris',name:'Compose Paris',url:'https://composeparis.fr/',tag:'Restaurant',angle:'Ambiance premium pour attirer les bons clients'},
+  {k:'clara-martinez',name:'Clara Martinez',url:'https://clara-martinez-project.vercel.app/',tag:'Business coach',angle:'Site vitrine premium, direction artistique sombre et fond animé'},
+  {k:'scory',name:'Scory',url:'https://scory.dev/',tag:'Portfolio',angle:'Portfolio immersif en 3D d\'un développeur créatif'},
   {k:'emoi-agency',name:'Emoi Agency',url:'https://emoi-agency.fr/',tag:'Agence digitale',angle:'Identité forte pour une agence en lancement'},
-  {k:'inspi-officiel',name:'Inspi Officiel',url:'https://inspiofficiel.fr/',tag:'Collectif cinéma',angle:'Présence digitale qui reflète l\'univers créatif'},
-  {k:'secours-pare-brise',name:'Secours Pare-Brise',url:'https://www.secoursparebrise.fr/',tag:'Services auto',angle:'Site vitrine pensé pour la prise de contact'}]},
+  {k:'inspi-officiel',name:'Inspi Officiel',url:'https://inspiofficiel.fr/',tag:'École de cinéma',angle:'Présence digitale qui reflète l\'univers créatif'},
+  {k:'secours-pare-brise',name:'Secours Pare-Brise',url:'https://www.secoursparebrise.fr/',tag:'Services auto',angle:'Site vitrine avec devis en ligne, pensé pour le référencement local'}]},
+ {cat:'Logiciels internes et devis automatiques',items:[{k:'devis-auto',name:'Du brief au devis PDF',tag:'Outil interne',angle:'Le guide de ce site pose les questions, le devis se remplit, un bouton sort le PDF. Exemple sur un brief fictif.'}]},
 ].filter(w=>w.items.length);
 const WORKN=WORKS.reduce((a,w)=>a+w.items.length,0);NEEDS.find(n=>n.musee).price=`${WORKN} réalisations`;
 const NS=NEEDS.length;
@@ -621,7 +631,7 @@ function guideSay(t,quiet){if(!document.body.classList.contains('guide-open')&&q
 function openGuide(){document.body.classList.add('guide-open');if(!log.children.length)start();if(location.hash==='#guide')history.replaceState(null,'',inside?'#'+inside:location.pathname+location.search)}
 function renderMusee(n){const card=w=>{const inner=`<img src="/musee/${w.k}.jpg" alt="Page d'accueil : ${w.name}" loading="lazy" width="1280" height="800"><div><small>${w.tag}</small><b>${w.name}</b><span>${w.angle}</span>${w.url?`<em>${w.url.replace(/^https?:\/\/(www\.)?|\/$/g,'')} ↗</em>`:''}</div>`;
   return w.url?`<a class="work" href="${w.url}" target="_blank" rel="noopener">${inner}</a>`:`<div class="work">${inner}</div>`};
- document.getElementById('inside').innerHTML=`<div class="room-head"><div class="k">${ICON[n.id]} · ${WORKN} réalisations</div><h2 class="d">${n.lieu}</h2><p>Des sites, une application et des outils internes. Cliquez sur une réalisation pour la voir en vrai.</p><div class="scroll">Faites défiler, la pièce tourne avec vous</div></div>
+ document.getElementById('inside').innerHTML=`<div class="room-head"><div class="k">${ICON[n.id]} · ${WORKN} réalisations</div><h2 class="d">${n.lieu}</h2><p>Des applications, une boutique, des sites sur mesure et des outils internes. Cliquez sur une réalisation pour la voir en vrai.</p><div class="scroll">Faites défiler, la pièce tourne avec vous</div></div>
  ${WORKS.map(w=>`<section class="wing"><h3 class="d">${w.cat}</h3><div class="works">${w.items.map(card).join('')}</div></section>`).join('')}
  <div class="boards"><section class="board"><div class="t" data-n="→">Et le vôtre ?</div><h3 class="d">Un projet qui ressemble à l'un d'eux ?</h3><div class="cta"><button class="btn" onclick="document.getElementById('guide-btn').click()">En parler au guide →</button><button class="btn ghost" onclick="location.hash=''">Revenir dans la ville</button></div></section></div>`}
 function closeGuide(){document.body.classList.remove('guide-open')}
