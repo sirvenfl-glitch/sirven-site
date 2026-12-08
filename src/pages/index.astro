@@ -357,6 +357,7 @@ const BUILD={
   for(let i=0;i<4;i++)add(g,new THREE.CylinderGeometry(.09,.09,1.3,12),M(C.a),-.75+i*.5,1.07,.55);add(g,B(2.35,.14,1.65),M(C.a),0,1.79,0);
   const r=new THREE.Group();r.position.set(0,2.13,0);r.scale.set(1.62,.55,1.12);g.add(r);add(r,new THREE.ConeGeometry(1,1,4),M(C.b,1),0,0,0).rotation.y=Math.PI/4;return 2.9},
  'kiosk':g=>{add(g,new THREE.CylinderGeometry(1.2,1.2,.16,24),M(C.a),0,.08,0);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;add(g,new THREE.CylinderGeometry(.05,.05,1.5,6),M(C.a),Math.cos(a)*.95,.9,Math.sin(a)*.95)}add(g,new THREE.ConeGeometry(1.45,.85,6),M(C.b,1),0,2.05,0);add(g,new THREE.SphereGeometry(.2,14,10),M(C.c,1),0,2.62,0);add(g,new THREE.CylinderGeometry(.42,.42,.9,14),M(C.c,1),0,.6,0);return 3},
+ 'phone':g=>{add(g,B(1,.1,1),M(C.a),0,.05,0);add(g,B(.9,2.1,.08),M(C.a),0,1.1,-.42);[-.42,.42].forEach(x=>add(g,B(.08,2.1,.9),M(C.a),x,1.1,0));add(g,B(1.1,.18,1.1),M(C.b,1),0,2.24,0);add(g,B(.6,.16,.06),M(C.c,1),0,2.05,.46);add(g,B(.36,.5,.14),M(C.b),0,1.3,-.32);add(g,B(.1,.36,.1),M(C.c,1),.24,1.36,-.26);return 2.6}, // le taxiphone : la page contact
  'sign':g=>{add(g,new THREE.CylinderGeometry(.08,.08,2,8),M(C.a),0,1,0);add(g,B(1.4,.45,.1),M(C.b,1),.35,1.75,0);add(g,B(1.1,.4,.1),M(C.c),-.25,1.2,.02);return 2.3},
 };
 /* ================= LA VILLE =================
@@ -389,6 +390,8 @@ PLAN.forEach((row,r)=>row.forEach((type,c)=>{const g=new THREE.Group();g.positio
   const n=NEEDS.findIndex(x=>x.id===type),o=new THREE.Group();o.position.set(COLS[c]+.7,0,ROWS[r]+.7);o.scale.setScalar(1.3);world.add(o);HOME[n]=o.position.clone();spots[n]=o;anch[n]=BUILD[type](o)}
  k.build(g)}));
 const kiosk=new THREE.Group();kiosk.position.set(-3.2,0,2.4);kiosk.scale.setScalar(1.1);BUILD.kiosk(kiosk);world.add(kiosk);
+const phone=new THREE.Group();phone.position.set(-3,0,-1.1);phone.rotation.y=-.5;phone.scale.setScalar(1.1);BUILD.phone(phone);world.add(phone);
+const EXTRA=[kiosk,phone]; // indices NS (guide) et NS+1 (contact) pour pick et les étiquettes
 /* rues : pointillés, passages piétons, lampadaires */
 const streets=new THREE.Group();world.add(streets);{const k=kit();
  const RX=[-20,-10,0,10,20],RZ=[-15,-5,5,15],near=(v,L)=>L.some(r=>Math.abs(v-r)<1.7);
@@ -499,7 +502,7 @@ renCar.position.set(-3.6,0,4.45);
 Pm(renMan,'cyl',BLi,0,.32,0,.15,.5,.15);Pm(renMan,'sph',M(0xF3E3D6),0,.72,0,.14,.14,.14);Pm(renMan,'cyl',PKi,0,.56,0,.17,.08,.17);renMan.visible=false;
 // ponytail: un vrai rendu (ombres comprises) au chargement, tout le mobilier visible, pour que l'entrée ne compile plus rien
 renMan.visible=true;walls.scale.y=.0001;fit();R.render(S,cam);walls.visible=renMan.visible=false;for(const id in PROPS)PROPS[id].visible=false;
-const sinkers=[...blocks,kiosk,renCar],SK=sinkers.map(o=>o.scale.x);
+const sinkers=[...blocks,...EXTRA,renCar],SK=sinkers.map(o=>o.scale.x);
 
 /* ================= CAMÉRA ================= */
 let tx=0,ty=0,px=0,py=0,zoom=1,zoomT=1,focus=new THREE.Vector3(),focusT=new THREE.Vector3(),scrollP=0,sp=0;
@@ -534,18 +537,19 @@ const tagBox=document.getElementById('tags');
 const tags=NEEDS.map((n,i)=>{const a=document.createElement('a');a.href='#'+n.id;a.innerHTML=`<i>${String(i+1).padStart(2,'0')}</i><span>${n.n}</span><b>${n.price}</b>`;tagBox.appendChild(a);a.onpointerenter=()=>sel(i);return a});
 const signTag=document.createElement('a');signTag.href='#guide';signTag.innerHTML='<i>?</i><span>Je ne sais pas</span><b>le kiosque du guide</b>';tagBox.appendChild(signTag);
 signTag.onclick=e=>{e.preventDefault();openGuide()};
-document.getElementById('kbd').innerHTML=NEEDS.map(n=>`<a href="#${n.id}">${n.n}, ${n.price}</a>`).join('')+'<a href="#guide">Je ne sais pas : ouvrir le guide</a>';
+const phoneTag=document.createElement('a');phoneTag.href='/contact';phoneTag.innerHTML='<i>@</i><span>Me contacter</span><b>le taxiphone</b>';tagBox.appendChild(phoneTag);
+document.getElementById('kbd').innerHTML=NEEDS.map(n=>`<a href="#${n.id}">${n.n}, ${n.price}</a>`).join('')+'<a href="#guide">Je ne sais pas : ouvrir le guide</a><a href="/contact">Me contacter : le taxiphone</a>';
 const sheet=document.getElementById('sheet');
 function drawSheet(){const n=NEEDS[cur];sheet.innerHTML=`<div class="cur"><i>${String(cur+1).padStart(2,'0')}</i><b>${n.n}</b><small>${n.price}</small><a class="btn" href="#${n.id}">Entrer</a></div>
  <button class="all">${sheet.classList.contains('open')?'Masquer':'Voir tous les lieux et « je ne sais pas »'}</button>
- <div class="grid">${NEEDS.map((m,i)=>`<button data-i="${i}">${String(i+1).padStart(2,'0')} ${m.n}<small>${m.price}</small></button>`).join('')}<button data-g>? Je ne sais pas<small>le guide vous oriente</small></button></div>`;
+ <div class="grid">${NEEDS.map((m,i)=>`<button data-i="${i}">${String(i+1).padStart(2,'0')} ${m.n}<small>${m.price}</small></button>`).join('')}<button data-g>? Je ne sais pas<small>le guide vous oriente</small></button><button data-c>@ Me contacter<small>le taxiphone</small></button></div>`;
  sheet.querySelector('.all').onclick=()=>{sheet.classList.toggle('open');drawSheet()};
- sheet.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{if(b.dataset.g!==undefined)return openGuide();sel(+b.dataset.i);sheet.classList.remove('open');drawSheet()})}
+ sheet.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{if(b.dataset.g!==undefined)return openGuide();if(b.dataset.c!==undefined)return location.href='/contact';sel(+b.dataset.i);sheet.classList.remove('open');drawSheet()})}
 let cur=0;function sel(i){if(i!==cur&&typeof sfx!=='undefined')sfx.tick();cur=i;tags.forEach((t,k)=>t.classList.toggle('on',k===i));drawSheet()}
 sel(0);
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 const toRay=(x,y)=>{v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,cam)};
-function pick(x,y){toRay(x,y);const h=ray.intersectObjects([...spots,kiosk],true)[0];if(!h)return -1;let o=h.object;while(o.parent&&!spots.includes(o)&&o!==kiosk)o=o.parent;return o===kiosk?NS:spots.indexOf(o)}
+function pick(x,y){toRay(x,y);const h=ray.intersectObjects([...spots,...EXTRA],true)[0];if(!h)return -1;let o=h.object;while(o.parent&&!spots.includes(o)&&!EXTRA.includes(o))o=o.parent;return EXTRA.includes(o)?NS+EXTRA.indexOf(o):spots.indexOf(o)}
 const ground=(x,y)=>{toRay(x,y);return ray.ray.intersectPlane(plane,new THREE.Vector3())||new THREE.Vector3()};
 /* navigation : glisser pour se déplacer, molette ou pincer pour zoomer. Un geste de plus de 6 px n'est pas un clic. */
 const ptr=new Map();let moved=0,pinch0=0,zoom0=1;
@@ -559,7 +563,7 @@ cv.addEventListener('pointermove',e=>{if(inside||trip)return;const q=ptr.get(e.p
  const d=ground(q.x,q.y).sub(ground(e.clientX,e.clientY));d.y=0;q.x=e.clientX;q.y=e.clientY; // caméra orthographique : le décalage écran → sol est le même partout
  pan.add(d);pan.x=Math.max(-PANX,Math.min(PANX,pan.x));pan.z=Math.max(-PANZ,Math.min(PANZ,pan.z));focus.copy(homeOff).add(pan)});
 const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);cv.style.cursor='';
- if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside){const i=pick(e.clientX,e.clientY);if(i===NS)openGuide();else if(i>=0)location.hash=NEEDS[i].id;else poke(e.clientX,e.clientY)}};
+ if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside){const i=pick(e.clientX,e.clientY);if(i===NS)openGuide();else if(i===NS+1)location.href='/contact';else if(i>=0)location.hash=NEEDS[i].id;else poke(e.clientX,e.clientY)}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{if(inside||trip)return;e.preventDefault();zoomT=clampZ(zoomT*Math.exp(-e.deltaY*.0015))},{passive:false});
 
@@ -823,12 +827,12 @@ function frame(now){now=now||performance.now();const dt=Math.min(.05,(now-last)/
  if(!still){spin.forEach((o,i)=>o.rotation.z=t*.8+i);if(life.visible)animLife(t);if(inside&&walls.visible)PANIM[inside]?.(t)}
  if(!fitted)fitHome();
  R.render(S,cam);
- if(!inside&&!TW.length&&!trip){[...spots,kiosk].forEach((o,i)=>{tmp.set(0,i<NS?anch[i]:3,0);o.localToWorld(tmp);tmp.project(cam);const el=i<NS?tags[i]:signTag,sx=(tmp.x*.5+.5)*innerWidth,sy=(-tmp.y*.5+.5)*innerHeight,off=Math.abs(tmp.x)>1.02||Math.abs(tmp.y)>1.02||(!mobile&&sx<640&&sy<640)||(mobile&&sy<250); // pas d'étiquette derrière le titre
+ if(!inside&&!TW.length&&!trip){[...spots,...EXTRA].forEach((o,i)=>{tmp.set(0,i<NS?anch[i]:3,0);o.localToWorld(tmp);tmp.project(cam);const el=i<NS?tags[i]:i===NS?signTag:phoneTag,sx=(tmp.x*.5+.5)*innerWidth,sy=(-tmp.y*.5+.5)*innerHeight,off=Math.abs(tmp.x)>1.02||Math.abs(tmp.y)>1.02||(!mobile&&sx<640&&sy<640)||(mobile&&sy<250); // pas d'étiquette derrière le titre
   el.style.visibility=off?'hidden':'';if(!off)el.style.transform=`translate3d(${((tmp.x*.5+.5)*innerWidth).toFixed(1)}px,${((-tmp.y*.5+.5)*innerHeight-8).toFixed(1)}px,0) translate(-50%,-100%)`})}
  requestAnimationFrame(frame)}
 // mobile : on cadre la ville pour que tous les lieux et le kiosque tiennent entre le titre et la feuille du bas
 let fitted=!mobile; // ordinateur : on garde le cadrage large, le 01 se rejoint en glissant
-function fitHome(){fitted=true;cam.updateMatrixWorld();const P=[...spots,kiosk].map((o,i)=>{const v=new THREE.Vector3(0,i<NS?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
+function fitHome(){fitted=true;cam.updateMatrixWorld();const P=[...spots,...EXTRA].map((o,i)=>{const v=new THREE.Vector3(0,i<NS?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
  const xs=P.map(v=>v.x),ys=P.map(v=>v.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
  const top=mobile?1-2*(262+34)/innerHeight:1-2*150/innerHeight,bot=-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z=Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1);
  const hw=(cam.right-cam.left)/2/z,hh=(cam.top-cam.bottom)/2/z,r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);
