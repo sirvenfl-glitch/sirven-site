@@ -30,6 +30,10 @@ await check('aucune étiquette sous les boutons de zoom', async () => {
   const z = await p.locator('#zoom').boundingBox();
   const r = await p.locator('#tags a').evaluateAll(els => els.filter(e => e.style.visibility !== 'hidden').map(e => e.getBoundingClientRect().toJSON()));
   for (const x of r) assert.ok(!overlap(x, z), JSON.stringify(x)) });
+await check('étiquettes jamais coupées par le bord', async () => {
+  const w = p.viewportSize().width;
+  const r = await p.locator('#tags a').evaluateAll(els => els.filter(e => e.style.visibility !== 'hidden').map(e => e.getBoundingClientRect().toJSON()));
+  for (const x of r) assert.ok(x.x >= 0 && x.x + x.width <= w, JSON.stringify(x)) });
 await check('rotation vers tablette met à jour la forme', async () => {
   await p.setViewportSize({ width: 1024, height: 768 }); await p.waitForTimeout(600);
   assert.equal(await p.evaluate(() => document.body.dataset.form), 'tablet') });
