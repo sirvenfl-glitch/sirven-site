@@ -81,16 +81,27 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 /* mobile sheet: the selected need + all needs on demand */
 #sheet{display:none}
 /* INSIDE */
-#inside{position:fixed;inset:0;z-index:4;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s;padding:110px 22px 160px;background:linear-gradient(180deg,rgba(244,242,238,.94) 0,rgba(244,242,238,.82) 340px,rgba(244,242,238,.25) 620px,rgba(244,242,238,0) 100%)}
+/* la pièce : un panneau qui laisse la pièce 3D visible (en haut sur téléphone, à droite sur ordinateur) */
+#inside{position:fixed;left:0;right:0;bottom:0;top:38vh;top:38dvh;z-index:4;overflow-y:auto;overscroll-behavior:contain;opacity:0;pointer-events:none;transition:opacity .4s;padding:22px 18px 28px;background:rgba(244,242,238,.97);border-radius:24px 24px 0 0;box-shadow:0 -20px 40px -24px rgba(20,20,60,.3)}
+.night #inside{background:rgba(21,23,46,.97)}
+.go{position:sticky;bottom:10px;z-index:3;margin-top:22px;display:flex;gap:8px}.go .btn{flex:1;justify-content:center;box-shadow:0 14px 30px -10px rgba(43,59,255,.6)}
+.fq{margin-top:18px}.fq>b{display:block;font-size:15px;margin-bottom:8px}.fq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.fq .opts button{padding:9px 13px;border-radius:999px;background:#fff;border:1.5px solid rgba(20,20,60,.12);font-weight:600;font-size:13.5px}
+.fq .opts button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.fq input[type=text],.fq input[type=email],.fq input[type=tel]{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(20,20,60,.14);font:inherit;font-size:15px;background:#fff}
+.prix{margin-top:18px;background:var(--acc);color:#fff;border-radius:18px;padding:18px 20px}.prix small{display:block;font-weight:600;opacity:.8;font-size:12.5px}.prix b{display:block;font-size:26px;margin-top:4px}.prix em{display:block;font-style:normal;font-size:13px;opacity:.85;margin-top:6px}
+#f-msg{margin-top:10px;font-weight:600;color:#c0264b;min-height:1em}
+.fin .acts{display:grid;gap:8px;margin-top:18px}
+.ok-line{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);margin-top:12px}.ok-line input{margin-top:3px}
 .inside #inside.show{opacity:1;pointer-events:auto}
-.room-head{max-width:1180px;margin:0 auto;min-height:58vh;display:flex;flex-direction:column;justify-content:center}
+.room-head{max-width:1180px;margin:0 auto}
 .room-head .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-.room-head h2{font-size:42px;line-height:.98;margin-top:16px}
+.room-head h2{font-size:27px;line-height:1.02;margin-top:10px}
 .room-head p{margin-top:20px;font-size:16px;line-height:1.55;max-width:46ch;color:var(--mut)}
 .room-head .scroll{margin-top:34px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;gap:10px;align-items:center}
 .room-head .scroll:before{content:'';width:1.5px;height:34px;background:linear-gradient(var(--acc),transparent);animation:drip 1.8s ease-in-out infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-.boards{max-width:1180px;margin:30px auto 0;display:grid;gap:22px;perspective:1200px}
+.boards{max-width:1180px;margin:20px auto 0;display:grid;gap:14px;perspective:1200px}
 .board{background:rgba(255,255,255,.93);border-radius:22px;padding:28px 26px 26px;box-shadow:0 2px 6px rgba(20,20,60,.06);border:1px solid rgba(20,20,60,.07);transition:transform .3s ease-out;transform-style:preserve-3d}
 .board .t{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center}
 .board .t:before{content:attr(data-n);color:var(--acc)}
@@ -167,7 +178,8 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
   #sheet .grid a small{display:block;color:var(--acc)}
   #guide-btn{bottom:150px;right:14px;padding:6px}
   #guide-btn span{display:none}
-  .inside #guide-btn{top:auto;bottom:16px;padding:10px 14px 10px 10px}.inside #guide-btn span{display:inline}
+  .inside #guide-btn{top:10px;bottom:auto;right:10px;padding:6px}
+  .inside header{padding-right:58px;gap:12px}.crumb{white-space:nowrap;min-width:0;overflow:hidden}
 }
 @media(min-width:1000px){
   header{padding:26px 44px;font-size:14px}.logo{font-size:26px}
@@ -175,10 +187,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
   .veil{right:auto;bottom:0;height:auto;width:min(760px,56vw);background:linear-gradient(90deg,rgba(244,242,238,.97) 0,rgba(244,242,238,.9) 58%,rgba(244,242,238,0))}
   .hero h1{font-size:72px}
   .hero p{font-size:17px;margin-top:20px}
-  #inside{padding:140px 64px 140px;background:linear-gradient(90deg,rgba(244,242,238,.96) 0,rgba(244,242,238,.85) 45%,rgba(244,242,238,.2) 75%,rgba(244,242,238,0) 100%)}
-  .room-head{margin:0;max-width:780px;min-height:calc(100vh - 280px)}.boards{margin-left:0;max-width:1000px}
-  .room-head h2{font-size:80px}.room-head p{font-size:18px}
-  .boards{grid-template-columns:repeat(2,1fr);gap:28px;margin-top:0}
+  #inside{top:0;right:auto;width:50vw;max-width:720px;border-radius:0;padding:120px 44px 30px;box-shadow:20px 0 50px -30px rgba(20,20,60,.25)}
+  .room-head{margin:0}.boards{margin-left:0}
+  .room-head h2{font-size:44px}.room-head p{font-size:17px}
+  .boards{gap:18px}
   .board{padding:34px 34px 32px}
 }
 .inside .room-head>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
@@ -198,7 +210,7 @@ a.work:hover{transform:translateY(-4px)}
 .work b{font-size:18px}.work span{font-size:14px;line-height:1.45;color:var(--mut)}.work em{font-style:normal;font-size:13px;font-weight:600;margin-top:4px}
 .night .work{background:rgba(30,32,62,.94);border-color:rgba(255,255,255,.08)}
 .inside .wing{animation:board 1s cubic-bezier(.2,.8,.2,1) backwards .3s}
-@media(min-width:1000px){.wing{margin-left:0;max-width:1000px}.works{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.wing{margin-left:0}.works{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:600px) and (max-width:999px){.works{grid-template-columns:1fr 1fr}}
 /* header controls */
 .ctl{display:flex;gap:8px;align-items:center}
@@ -280,7 +292,7 @@ import * as THREE from 'three';
 
 /* ================= CONTENU (FR) : une seule source, EN à ajouter ici ================= */
 const GUIDE='Ren'; // autres pistes : Feen, Joe, Lou
-import {NEEDS,WORKS} from '../data/contenu.js';
+import {NEEDS,WORKS,fourchette} from '../data/contenu.js';
 // exemples montrés dans chaque pièce (clés de WORKS) ; le reste est au musée
 const EXEMPLES={'site-simple':['metier-restaurant','metier-coiffeur','secours-pare-brise'],'boutique':['ozk-shop','blondelice'],
  'refonte':['agencelinky','emon','compose-paris'],'automatisation':['devis-auto'],'google-ads':['metier-page-ads','nexity'],
@@ -480,7 +492,7 @@ const sinkers=[...blocks,...EXTRA,renCar],SK=sinkers.map(o=>o.scale.x);
 let tx=0,ty=0,px=0,py=0,zoom=1,zoomT=1,focus=new THREE.Vector3(),focusT=new THREE.Vector3(),scrollP=0,sp=0;
 const pan=new THREE.Vector3(),homeOff=new THREE.Vector3(),roomOff=new THREE.Vector3();let ROOMZ,PANX,PANZ,HOMEZ=1;
 const clampZ=z=>Math.min(2.6,Math.max(Math.min(.72,HOMEZ),z));
-function camForm(){homeOff.set(...(mobile?[1,4.2,1]:[-7.4,.6,4.6]));roomOff.set(...(mobile?[0,4.6,0]:[-10.5,2.8,4.8]));ROOMZ=mobile?1.16:1.2;PANX=(EX-3)*(mobile?.8:1);PANZ=(EZ-3)*(mobile?.8:1);focus.copy(homeOff);focusT.copy(homeOff)}
+function camForm(){homeOff.set(...(mobile?[1,4.2,1]:[-7.4,.6,4.6]));roomOff.set(...(mobile?[4.9,-11,4.9]:[-10.5,2.8,4.8]));ROOMZ=mobile?.92:1.2;/* téléphone : la pièce dans le tiers haut, au-dessus du panneau */PANX=(EX-3)*(mobile?.8:1);PANZ=(EZ-3)*(mobile?.8:1);focus.copy(homeOff);focusT.copy(homeOff)}
 camForm();
 // on ne perd jamais la ville : plus on dézoome, moins on peut s'éloigner du centre
 const clampPan=()=>{const f=Math.min(1,zoomT/HOMEZ);pan.x=Math.max(-PANX*f,Math.min(PANX*f,pan.x));pan.z=Math.max(-PANZ*f,Math.min(PANZ*f,pan.z))};
@@ -579,23 +591,66 @@ document.getElementById('back').onclick=()=>{location.hash=''};
 function setStep(step,label){document.body.dataset.step=step;document.getElementById('crumb-f').textContent=label||(step==='fin'?'Envoyé':'Ma fourchette')}
 setStep('ville');
 document.getElementById('crumb-cur').onclick=()=>{if(inside&&document.body.dataset.step!=='lieu'){renderRoom(NEEDS.find(n=>n.id===inside));insideEl.scrollTop=0}};
-function renderRoom(n){setStep('lieu');document.getElementById('crumb-cur').textContent=n.n;
+function renderRoom(n){setStep('lieu');document.getElementById('crumb-cur').textContent=form==='phone'?n.court:n.n;
  if(n.musee)return renderMusee(n);
- const box=(k,t,body,c='')=>`<section class="board ${c}"><div class="t" data-n="${k}">${t}</div>${body}</section>`;
- let combien;
- if(n.tiers)combien=`<div class="tiers">${n.tiers.map((t,i)=>`<div class="tier${i===0?' top':''}"><b>${t[0]}</b><span>${t[1]}</span><em>${t[2]}</em></div>`).join('')}</div><p class="note">Délai : ${n.delai}. Tout ce qui dépasse le périmètre écrit devient une option, annoncée avant.</p>`;
- else combien=`<div class="price d">${n.price}</div>${n.garantie?`<p class="note" style="color:var(--fg);font-weight:600">${n.garantie}</p>`:''}${n.options?`<ul>${n.options.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}<p class="note">Délai : ${n.delai||'donné avec le devis'}.${n.credit?' '+n.credit:''}</p>`;
- const sim=n.sim==='devis'?box('04','Essayez un devis automatique',devisHTML(),'wide'):n.sim?box('04','Simulez votre budget',simHTML(n.sim)):'';
- document.getElementById('inside').innerHTML=`<div class="room-head"><div class="k">${ICON[n.id]} · ${n.n}</div><h2 class="d">${n.lieu}</h2><p>${n.line}. Lisez les tableaux, puis dites-moi où vous en êtes : je reviens vers vous avec une réponse précise.</p><div class="scroll">Faites défiler, la pièce tourne avec vous</div></div>
- <div class="boards${n.sim?' four':''}">
-  ${box('01','Ce qu\'on fait ensemble',`<h3 class="d">${n.n}</h3><ul>${n.ensemble.map(x=>`<li>${x}</li>`).join('')}</ul>`)}
-  ${box('02','Combien, en combien de temps',combien)}
-  ${box('03','Et ensuite',`<ol class="steps">${n.ensuite.map(x=>`<li>${x}</li>`).join('')}</ol><div class="cta"><button class="btn" onclick="brief('${n.id}')">Commencer mon brief →</button><button class="btn ghost" onclick="location.hash=''">Revenir dans la ville</button></div>`)}
-  ${sim}
- </div>`;
+ const box=(t,body,c='')=>`<section class="board ${c}"><div class="t">${t}</div>${body}</section>`,f=fourchette(n.id,{});
+ const combien=`<div class="price d">${f?f.texte:'Audit offert'}</div>${f&&!f.exact&&n.fourchette?.min?'<p class="note">Selon votre projet. La fourchette exacte s\'affiche après deux questions.</p>':''}`
+  +(n.tiers?`<div class="tiers">${n.tiers.map((t,i)=>`<div class="tier${i===0?' top':''}"><b>${t[0]}</b><span>${t[1]}</span><em>${t[2]}</em></div>`).join('')}</div>`:'')
+  +(n.garantie?`<p class="note" style="color:var(--fg);font-weight:600">${n.garantie}</p>`:'')+(n.options?`<p class="note">En option :</p><ul>${n.options.map(o=>`<li>${o}</li>`).join('')}</ul>`:'')+(n.credit?`<p class="note">${n.credit}</p>`:'')
+  +(n.sim==='devis'?`<h3 class="d" style="margin-top:18px">Essayez un devis automatique</h3>${devisHTML()}`:n.sim?simHTML(n.sim):'');
  const ex=(EXEMPLES[n.id]||[]).map(k=>WK[k]).filter(Boolean);
- if(ex.length)document.getElementById('inside').insertAdjacentHTML('beforeend',`<section class="wing"><h3 class="d">Déjà réalisé</h3><div class="works">${ex.map(card).join('')}</div><a class="btn ghost more" href="#musee">Voir toutes les réalisations (${WORKN}) →</a></section>`);
+ insideEl.innerHTML=`<div class="room-head"><div class="k">${ICON[n.id]} · ${n.n}</div><h2 class="d">${n.lieu}</h2><p>${n.line}.</p></div>
+ <div class="boards">
+  ${box('Ce qu\'on fait',`<ul>${n.ensemble.map(x=>`<li>${x}</li>`).join('')}</ul>`)}
+  ${box('Combien',combien,n.sim==='devis'?'wide':'')}
+  ${box('En combien de temps',`<p><b>${n.delai||'Donné avec le devis'}.</b></p><ol class="steps">${n.ensuite.map(x=>`<li>${x}</li>`).join('')}</ol>`)}
+ </div>
+ ${ex.length?`<section class="wing"><h3 class="d">Déjà réalisé</h3><div class="works">${ex.map(card).join('')}</div><a class="btn ghost more" href="#musee">Voir toutes les réalisations (${WORKN}) →</a></section>`:''}
+ <div class="go"><button class="btn" id="go-f">${f?'Voir ma fourchette':'Demander l\'audit offert'}</button></div>`;
+ document.getElementById('go-f').onclick=()=>openFourchette(n.id);
  if(n.sim==='devis')bindDevis();else if(n.sim)bindSim(n.sim);tilt()}
+
+/* ================= LA FOURCHETTE : questions → prix tout de suite → e-mail → devis précis sous 24 h ================= */
+const CONSENT='Vos réponses me sont envoyées par e-mail et rangées dans mon tableau de suivi (Google Sheets). Elles servent uniquement à préparer votre devis et à vous recontacter. Elles ne sont ni revendues ni partagées. Vous pouvez demander leur suppression à tout moment.';
+function openFourchette(id){const n=NEEDS.find(x=>x.id===id);if(!n)return;if(inside!==id){location.hash=id;return setTimeout(()=>openFourchette(id),1800)}
+ const t0=Date.now(),ans={},qs=[...Q_BRIEF[id],['activite','Votre activité, en une phrase ?','text']],sansPrix=!fourchette(id,{});
+ setStep('fourchette',sansPrix?'Audit offert':form==='phone'?'Fourchette':'Ma fourchette');
+ insideEl.innerHTML=`<div class="room-head"><div class="k">${ICON[id]} · ${n.n}</div><h2 class="d">${sansPrix?'Votre audit offert':'Votre fourchette, tout de suite'}</h2><p>${sansPrix?'Deux questions, puis je vous recontacte sous 24 h pour l\'audit.':'Répondez, le prix s\'ajuste. Le devis précis arrive ensuite sous 24 h.'}</p></div>
+ ${qs.map(([k,t,o])=>`<div class="fq" data-k="${k}"><b>${t}</b>${Array.isArray(o)?`<div class="opts">${o.map(v=>`<button type="button">${esc(v)}</button>`).join('')}</div>`:`<input type="text" ${o==='url'?'inputmode="url" placeholder="https://"':''} aria-label="${esc(t)}">`}</div>`).join('')}
+ ${sansPrix?'':'<div class="prix" aria-live="polite"><small>Votre fourchette</small><b id="f-prix"></b><em>Estimation. Le devis précis vous est envoyé sous 24 h.</em></div>'}
+ <form class="fq" id="f-form" novalidate><b>${sansPrix?'Où vous recontacter ?':'Recevoir le devis précis et le PDF'}</b>
+  <input type="text" id="f-nom" autocomplete="name" placeholder="Votre nom" aria-label="Votre nom">
+  <input type="email" id="f-mail" autocomplete="email" placeholder="Votre e-mail" aria-label="Votre e-mail" style="margin-top:8px">
+  <input type="tel" id="f-tel" autocomplete="tel" placeholder="Téléphone (facultatif)" aria-label="Téléphone (facultatif)" style="margin-top:8px">
+  <label class="ok-line"><input type="checkbox" id="f-ok"><span>${CONSENT} <a href="/confidentialite" target="_blank">En savoir plus</a></span></label>
+  <div id="f-msg" role="alert"></div>
+  <div class="go"><button class="btn" type="submit">${sansPrix?'Demander mon audit':'Recevoir mon devis précis'}</button></div></form>`;
+ insideEl.scrollTop=0;
+ const prix=()=>{const f=fourchette(id,ans);if(f)document.getElementById('f-prix').textContent=f.texte};prix();
+ insideEl.querySelectorAll('.fq[data-k]').forEach(q=>{const k=q.dataset.k,[,t]=qs.find(x=>x[0]===k);
+  q.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{q.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ans[k]=b.textContent;prix()});
+  const i=q.querySelector('input');if(i)i.oninput=()=>{ans[k]=i.value.trim()}});
+ const msg=document.getElementById('f-msg');
+ document.getElementById('f-form').onsubmit=async e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim(),email=v('f-mail');
+  if(!v('f-nom'))return msg.textContent='Indiquez votre nom.';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return msg.textContent='Indiquez une adresse e-mail valide : c\'est là que j\'envoie le devis.';
+  if(!document.getElementById('f-ok').checked)return msg.textContent='Cochez la case pour accepter l\'envoi de vos réponses.';
+  if(Date.now()-t0<5000)return msg.textContent='Prenez quelques secondes pour relire vos réponses, puis renvoyez.';
+  const f=fourchette(id,ans),b={need:id,needName:n.n,price:n.price,answers:Object.fromEntries(Object.entries(ans).filter(([,x])=>x).map(([k,x])=>[k,{q:qs.find(q=>q[0]===k)[1],v:x}])),
+   contact:{nom:v('f-nom'),email,tel:v('f-tel')},date:new Date().toISOString(),ref:'B'+Date.now().toString(36).toUpperCase(),fourchette:f?f.texte:''};
+  msg.textContent='';e.submitter&&(e.submitter.disabled=true);let ok=false;
+  // text/plain : pas de requête préalable CORS, le script Google l'accepte directement
+  if(BRIEF_URL)try{const r=await fetch(BRIEF_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...b,ms:Date.now()-t0})});ok=(await r.json()).ok===true}catch(x){}
+  finFourchette(n,b,f,ok)}}
+function finFourchette(n,b,f,ok){setStep('fin');const prenom=esc(b.contact.nom.split(' ')[0]);
+ insideEl.innerHTML=`<div class="room-head fin"><div class="k">${ICON[n.id]} · ${n.n}</div>
+  <h2 class="d">${ok?`C'est noté, ${prenom}.`:'Votre demande n\'a pas pu partir.'}</h2>
+  <p>${ok?(f?'Votre devis précis arrive sous 24 h, à l\'adresse '+esc(b.contact.email)+'.':'Je vous recontacte sous 24 h pour votre audit offert.'):'Écrivez-moi depuis la page contact : je vous réponds vite.'}</p>
+  ${f?`<div class="prix"><small>Votre fourchette</small><b>${f.texte}</b><em>Réf. ${b.ref}</em></div>`:''}
+  <div class="acts">${f?'<button class="btn" id="f-pdf">Télécharger ma fourchette (PDF)</button>':''}<a class="btn ghost" href="/contact">Écrire à Sirven</a><button class="btn ghost" id="f-ville">Retour à la ville</button></div></div>`;
+ insideEl.scrollTop=0;document.getElementById('f-ville').onclick=()=>{location.hash=''};
+ const pdf=document.getElementById('f-pdf');if(pdf)pdf.onclick=()=>{const w=open('','_blank');if(!w)return;w.document.write(estimHTML(n,b,f));w.document.close()}}
+window.openFourchette=openFourchette;
 
 /* simulateur. Google : la garantie (10 appels pour 400 €, 40 € l'appel au plus).
    Réseaux sociaux : fourchette marché 2026 pour les services locaux, 4 à 20 € par contact (blogs d'agences, pas une promesse). */
@@ -635,10 +690,7 @@ function devisDoc(){const v=id=>document.getElementById(id).value.trim(),m=v('dv
  <tr class="tot"><td colspan="3">Total HT</td><td class="r">${eur(ht)}</td></tr><tr class="tot"><td colspan="3">TVA 20 %</td><td class="r">${eur(ht*.2)}</td></tr><tr class="tot g"><td colspan="3">Total TTC</td><td class="r">${eur(ht*1.2)}</td></tr></table>
  <p style="margin-top:16px"><small>Devis d'exemple généré sur sirven.dev. Prix fictifs.</small></p>`}}
 // le PDF : une page A4 mise en page, imprimée par le navigateur (Enregistrer en PDF)
-function pdfHTML(d){const ini=(d.e.match(/[A-Za-zÀ-ÿ0-9]+/g)||['V']).slice(0,2).map(x=>x[0]).join('').toUpperCase(),now=new Date(),val=new Date(now.getTime()+30*864e5),fr=x=>x.toLocaleDateString('fr-FR');
- return `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Devis ${esc(d.num)} · ${esc(d.e)}</title>
-<link rel="stylesheet" href="${location.origin}/fonts/fonts.css">
-<style>@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+const PDFCSS=`<style>@page{size:A4;margin:0}*{box-sizing:border-box;margin:0;padding:0}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font:10.5pt/1.5 Onest,system-ui,sans-serif;color:#15172a;background:#e9e8f0}
 .pg{width:210mm;min-height:297mm;margin:0 auto;background:#fff;display:flex;flex-direction:column}
 .top{background:#2b3bff;color:#fff;padding:16mm 16mm 12mm;display:flex;justify-content:space-between;align-items:flex-end;position:relative;overflow:hidden}
@@ -656,7 +708,22 @@ td{padding:4mm 0;border-bottom:1px solid #e6e6ee;vertical-align:top}td.n{color:#
 .foot{margin-top:auto;padding:0 16mm 12mm;display:grid;grid-template-columns:1.4fr 1fr;gap:10mm;align-items:end}
 .cond{font-size:8.5pt;color:#555a70}.cond b{color:#15172a}.sign{border:1.5px dashed #b9bccc;border-radius:3mm;height:28mm;padding:3mm 4mm;font-size:8.5pt;color:#7a7e92}
 .ex{text-align:center;font-size:7.5pt;color:#9a9db0;padding:0 0 6mm}
-@media screen{.pg{margin:20px auto;box-shadow:0 10px 40px rgba(0,0,0,.15)}}</style>
+@media screen{.pg{margin:20px auto;box-shadow:0 10px 40px rgba(0,0,0,.15)}}</style>`;
+// l'estimation : même mise en page que le devis, une ligne par réponse, la fourchette en bas
+function estimHTML(n,b,f){const now=new Date(),fr=x=>x.toLocaleDateString('fr-FR');
+ return `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Estimation ${esc(b.ref)} · ${esc(n.n)}</title><link rel="stylesheet" href="${location.origin}/fonts/fonts.css">${PDFCSS}
+<div class="pg"><div class="top"><div><div class="mono">S</div><h1>${esc(n.n)}</h1><div class="met">Pour ${esc(b.contact.nom)}</div></div><div class="dv"><b>ESTIMATION</b><span>Réf. ${esc(b.ref)}</span></div></div>
+<div class="meta"><div><small>Date</small>${fr(now)}</div><div><small>Devis précis</small>sous 24 h</div><div><small>Contact</small>${esc(b.contact.email)}</div></div>
+<table><tr><th></th><th>Votre projet</th><th class="r">Votre réponse</th></tr>
+${Object.values(b.answers).map((a,i)=>`<tr><td class="n">${String(i+1).padStart(2,'0')}</td><td>${esc(a.q)}</td><td class="r" style="white-space:normal">${esc(a.v)}</td></tr>`).join('')}</table>
+<div class="sum"><div class="ttc"><span>Fourchette</span><b>${esc(f.texte)}</b></div></div>
+<div class="foot"><div class="cond"><b>Estimation, devis précis sous 24 h.</b><br>Cette fourchette vient de vos réponses et de la grille de prix de sirven.dev. Le devis précis la confirme ou l'ajuste avant tout engagement.</div><div></div></div>
+<div class="ex">sirven.dev · Flaynn SAS</div></div>
+<script>document.fonts.ready.then(()=>setTimeout(print,150))<\/script></html>`}
+function pdfHTML(d){const ini=(d.e.match(/[A-Za-zÀ-ÿ0-9]+/g)||['V']).slice(0,2).map(x=>x[0]).join('').toUpperCase(),now=new Date(),val=new Date(now.getTime()+30*864e5),fr=x=>x.toLocaleDateString('fr-FR');
+ return `<!doctype html><html lang="fr"><meta charset="utf-8"><title>Devis ${esc(d.num)} · ${esc(d.e)}</title>
+<link rel="stylesheet" href="${location.origin}/fonts/fonts.css">
+${PDFCSS}
 <div class="pg"><div class="top"><div><div class="mono">${esc(ini)}</div><h1>${esc(d.e)}</h1><div class="met">${esc(d.m||'Votre métier')}</div></div><div class="dv"><b>DEVIS</b><span>n° ${esc(d.num)}</span></div></div>
 <div class="meta"><div><small>Date</small>${fr(now)}</div><div><small>Valable jusqu'au</small>${fr(val)}</div><div><small>Client</small>Client exemple</div></div>
 <table><tr><th></th><th>Prestation</th><th class="r">Qté</th><th class="r">Prix unitaire</th><th class="r">Total HT</th></tr>
@@ -680,7 +747,7 @@ document.getElementById('gname').textContent=GUIDE;
 const log=document.getElementById('log'),ch=document.getElementById('choices');
 const say=(t,me)=>{const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;log.appendChild(d);log.scrollTop=1e5};
 function ask(t,opts){say(t);ch.innerHTML='';gin.hidden=true;opts.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{say(l,1);f()};ch.appendChild(b)})}
-const go=id=>{say('Je vous y emmène.');setTimeout(()=>{location.hash=id;ask('Lisez les tableaux à votre rythme. On commence votre brief ? Quelques questions, et votre devis est déjà préparé.',[['Oui, on commence',()=>brief(id)],['Je regarde d\'abord',()=>{say('D\'accord. Je suis là, en bas à droite.');if(mobile)setTimeout(closeGuide,900)}]])},500)};
+const go=id=>{say('Je vous y emmène.');setTimeout(()=>{location.hash=id;ask('Vous y êtes. Je vous montre votre fourchette de prix ?',[['Oui, ma fourchette',()=>{closeGuide();openFourchette(id)}],['Je regarde d\'abord',()=>{say('D\'accord. Le bouton en bas de la pièce vous donne la fourchette quand vous voulez.');if(mobile)setTimeout(closeGuide,900)}]])},500)};
 function start(){log.innerHTML='';gin.hidden=true;ask('Bonjour. Je vous pose deux questions et je vous emmène au bon endroit. Vous avez déjà un site ?',[
  ['Oui',()=>ask('Qu\'est-ce qui vous manque le plus aujourd\'hui ?',[['Il ne me ressemble plus',()=>go('refonte')],['Personne ne me trouve',()=>go('seo')],['Je veux plus d\'appels',()=>go('google-ads')],['Il faut l\'entretenir',()=>go('maintenance')]])],
  ['Non',()=>ask('Vous voulez surtout…',[['Être trouvé et contacté',()=>go('site-simple')],['Vendre en ligne',()=>go('boutique')],['Avoir des clients vite',()=>go('google-ads')],['Gagner du temps',()=>go('automatisation')]])],
@@ -707,24 +774,7 @@ function input(t,type,cb,skip){say(t);ch.innerHTML='';gin.hidden=false;gtxt.type
  if(skip){const b=document.createElement('button');b.textContent=skip;b.onclick=()=>{gin.hidden=true;say(skip,1);cb('')};ch.appendChild(b)}
  gin.onsubmit=e=>{e.preventDefault();const v=gtxt.value.trim();if(!v||(type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)))return gtxt.focus();gin.hidden=true;say(v,1);cb(v)}}
 const choose=(t,opts,cb)=>ask(t,opts.map(o=>[o,()=>cb(o)]));
-function brief(id){openGuide();const t0=Date.now(),n=NEEDS.find(x=>x.id===id),b={need:id,needName:n.n,price:n.price,answers:{},contact:{},date:new Date().toISOString()};
- const qs=[...Q_BRIEF[id],['activite','Votre activité, en une phrase ?','text']];let k=0;
- say(`Brief « ${n.n} ». ${qs.length+3} questions courtes, environ deux minutes.`);
- const next=()=>{if(k<qs.length){const [key,t,o]=qs[k++],cb=v=>{b.answers[key]={q:t,v};next()};return Array.isArray(o)?choose(t,o,cb):input(t,o,cb)}contact()};
- const contact=()=>input('Merci. Comment vous appelez-vous ?','name',v=>{b.contact.nom=v;
-  input('Votre e-mail, pour recevoir le devis ?','email',v=>{b.contact.email=v;
-   input('Un téléphone, si vous préférez être appelé ?','tel',v=>{b.contact.tel=v;
-    ask('Vos réponses me sont envoyées par e-mail et rangées dans mon tableau de suivi (Google Sheets). Elles servent uniquement à préparer votre devis et à vous recontacter. Elles ne sont ni revendues ni partagées. Vous pouvez demander leur suppression à tout moment.',[
-     ['J\'accepte, envoyer mon brief',()=>done()],['Lire la page confidentialité',()=>open('/confidentialite','_blank')],['Non merci',()=>{say('Pas de souci, rien n\'est enregistré. Vous pouvez aussi m\'écrire directement.');ch.innerHTML=''}]])},'Passer')})});
- const done=async()=>{b.ref='B'+Date.now().toString(36).toUpperCase();try{const all=JSON.parse(localStorage.getItem('sirven-briefs')||'[]');all.push(b);localStorage.setItem('sirven-briefs',JSON.stringify(all))}catch(e){}
-  ch.innerHTML='';say('Envoi de votre brief…');let ok=false;
-  // text/plain : pas de requête préalable CORS, le script Google l'accepte directement
-  if(BRIEF_URL)try{const r=await fetch(BRIEF_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...b,ms:Date.now()-t0})});ok=(await r.json()).ok===true}catch(e){}
-  log.lastChild.remove();
-  if(ok)say(`C\'est noté, ${b.contact.nom.split(' ')[0]}. Votre brief ${b.ref} est arrivé : je reviens vers vous avec un devis précis.`);
-  else{say(`Votre brief n\'a pas pu partir. Écrivez-moi depuis la page contact, je vous réponds vite.`);ask('',[['Ouvrir la page contact',()=>location.href='/contact']]);log.lastChild.remove()}};
- next()}
-window.brief=brief;
+
 function guideSay(t,quiet){if(!document.body.classList.contains('guide-open')&&quiet)return;say(t)}
 function openGuide(){document.body.classList.add('guide-open');if(!log.children.length)start();if(location.hash==='#guide')history.replaceState(null,'',inside?'#'+inside:location.pathname+location.search)}
 const card=w=>{const inner=`<img src="/musee/${w.k}.jpg" alt="Page d'accueil : ${w.name}" loading="lazy" width="1280" height="800"><div><small>${w.tag}</small><b>${w.name}</b><span>${w.angle}</span>${w.url?`<em>${w.url.replace(/^https?:\/\/(www\.)?|\/$/g,'')} ↗</em>`:''}</div>`;

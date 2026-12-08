@@ -89,7 +89,7 @@ export const WORKS=[
 ].filter(w=>w.items.length);
 
 // La fourchette affichée au visiteur. Seules les réponses listées dans « par » la resserrent ; null = pas de fourchette (audit ou musée).
-const eur=n=>n.toLocaleString('fr-FR')+'\u00a0€';
+const eur=n=>n.toLocaleString('fr-FR').replace(/\u202f/g,'\u00a0')+'\u00a0€'; // l'espace fine manque dans la police des titres
 export function fourchette(id,answers={}){const n=NEEDS.find(x=>x.id===id),f=n&&n.fourchette;if(!f)return null;
  if(f.audit)return{min:f.audit,max:f.mois,unite:'€/mois',exact:false,texte:`audit ${eur(f.audit)}, puis ${eur(f.mois)} par mois`};
  let [min,max]=[f.min,f.max];for(const q in f.par||{}){const r=f.par[q][answers[q]];if(r)[min,max]=r}

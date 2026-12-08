@@ -32,7 +32,7 @@ for (const [nom, dev] of [['iPhone 13', devices['iPhone 13']], ['iPhone SE', dev
       if (await p.evaluate(() => document.body.classList.contains('trip'))) maxZ = Math.max(maxZ, await p.evaluate(() => window.__zoomT)); await p.waitForTimeout(100) }
     assert.ok(await p.evaluate(() => document.getElementById('inside').classList.contains('show')), 'pièce pas affichée en 3,5 s');
     assert.ok(maxZ <= 1.6 * homeZ + 1e-6, `zoom ${maxZ} > ${1.6 * homeZ}`);
-    const crumb = await p.locator('.crumb').innerText(); assert.match(crumb, /La ville/); assert.match(crumb, /Une boutique en ligne/) });
+    const crumb = await p.locator('.crumb').innerText(); assert.match(crumb, /La ville/); assert.match(crumb, nom === 'ordinateur' ? /Une boutique en ligne/ : /Boutique/) });
   await check(`${nom} : « La ville » dans le fil ramène à la ville`, async () => {
     await p.locator('#back').click(); await p.waitForTimeout(600); assert.equal(await p.evaluate(() => document.body.classList.contains('inside')), false) });
 }
