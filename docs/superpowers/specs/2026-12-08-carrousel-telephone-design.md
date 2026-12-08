@@ -73,6 +73,15 @@ Cause commune : sur téléphone, on montre toute la ville à la fois (lieux et �
 - « La ville » (fil d'Ariane, bouton retour) ramène au carrousel sur le même lieu.
 - Les liens directs (`#boutique`), le guide Ren (`aller_au_lieu`, `voir_fourchette`) et la fourchette passent par le même chemin.
 
+### Étape 0 : mesurer d'abord (approuvé par Sirven)
+
+- Le compteur `?fps` est construit et mis en ligne sur la version d'essai avant tout le reste. Sirven ouvre la version d'essai sur son téléphone et donne le chiffre. Le niveau d'allègement ci-dessous se règle d'après ce chiffre : sous 30 images par seconde après allègement, on coupe aussi les ombres et l'animation de vie sur téléphone.
+
+### Touche vivante (approuvé par Sirven)
+
+- Toucher le lieu en grand dans la ville fait comme « Entrer ».
+- La ville bouge légèrement quand on incline le téléphone (le code `deviceorientation` existe déjà). Sur iPhone, l'accès aux mouvements est demandé au premier toucher, via `DeviceOrientationEvent.requestPermission` ; s'il est refusé, rien ne change.
+
 ### Fluidité sur téléphone
 
 - Résolution de rendu plafonnée à 1,25 (au lieu de 1,5).
