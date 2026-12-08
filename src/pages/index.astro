@@ -269,6 +269,7 @@ const WORKS=[
   {k:'okeat',name:'Okeat',url:'https://okeat.app/',tag:'Application mobile',angle:'On scanne un produit, l\'appli dit s\'il est compatible avec ses allergies'},
   {k:'secureats',name:'SecurEats',url:'https://secure-site-weld.vercel.app/',tag:'Site + application',angle:'Fast-food 2-en-1 : site vitrine et application installable'}]},
  {cat:'Boutiques en ligne',items:[
+  {k:'ozk-shop',name:'OZK Shop',url:'https://ozk-shop.pages.dev/',tag:'Boutique',angle:'Boutique CBD à Paris 15e : catalogue complet, retrait en boutique en 2 h'},
   {k:'blondelice',name:'Blondélice',url:'https://blondelice.com/',tag:'Boutique',angle:'Extensions de cheveux à Paris : nuances, longueurs, commande et livraison'}]},
  {cat:'Sites sur mesure',items:[
   {k:'agencelinky',name:'Agence Linky',url:'https://agencelinky.fr/',tag:'Agence B2B',angle:'Site d\'acquisition B2B, une mascotte et un parcours jusqu\'à l\'audit'},
@@ -293,7 +294,9 @@ const WORKS=[
   {k:'metier-lieu-de-reception',name:'Mas de l\'Aiguier',url:'https://4dayvelopment.fr/exemples/lieu-de-reception',tag:'Lieu de mariage',angle:'Ambiance éditoriale, vérification de la date en ligne'},
   {k:'metier-creation',name:'Clé de 15',url:'https://4dayvelopment.fr/exemples/creation',tag:'Atelier vélo',angle:'Horaires en direct, dépôt de vélo et tarifs clairs'},
   {k:'metier-page-ads',name:'Montagnon Chauffage',url:'https://4dayvelopment.fr/exemples/page-ads',tag:'Page Google Ads',angle:'Page de dépannage pensée pour transformer un clic en appel'},
-  {k:'maquette-club',name:'Orbe',tag:'Club de sport',angle:'Maquette proposée à un club de combat parisien : planning, coachs, cours d\'essai. Nom changé.'}]},
+  {k:'maquette-club',name:'Orbe',url:'https://maquettes.4dayvelopment.fr/orbe/',tag:'Club de sport',angle:'Maquette proposée à un club de combat parisien : planning, coachs, cours d\'essai. Nom changé.'}]},
+ {cat:'Publicité',items:[
+  {k:'nexity',name:'Nexity',tag:'2022 à 2024',angle:'Assistant chef de projet SEA/SMA puis chef de projet digital. Campagnes nationales sur l\'immobilier neuf, sur Google, Meta, LinkedIn, TikTok, Snapchat et Pinterest.'}]},
  {cat:'Logiciels internes et devis automatiques',items:[{k:'devis-auto',name:'Du brief au devis PDF',tag:'Outil interne',angle:'Le guide de ce site pose les questions, le devis se remplit, un bouton sort le PDF. Exemple sur un brief fictif.'}]},
 ].filter(w=>w.items.length);
 const WORKN=WORKS.reduce((a,w)=>a+w.items.length,0);NEEDS.find(n=>n.musee).price=`${WORKN} réalisations`;
