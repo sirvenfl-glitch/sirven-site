@@ -1,555 +1,677 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-
-const projects = [
-  { url: 'https://www.flaynn.fr/', tag: 'SaaS', name: 'Flaynn', domain: 'flaynn.fr', angle: 'Plateforme startup-investisseur, de zéro à live' },
-  { url: 'https://proprio-link.fr/', tag: 'Immobilier', name: 'Proprio Link', domain: 'proprio-link.fr', angle: 'Crédibilité immédiate pour capter des mandats' },
-  { url: 'https://www.secoursparebrise.fr/', tag: 'Services auto', name: 'Secours Pare-Brise', domain: 'secoursparebrise.fr', angle: 'Site vitrine pensé pour la prise de contact' },
-  { url: 'https://4dayvelopment.com/', tag: 'Agence digitale', name: '4Dayvelopment', domain: '4dayvelopment.com', angle: 'Positionnement vitesse + qualité traduit en design' },
-  { url: 'https://composeparis.fr/', tag: 'Restaurant', name: 'Compose Paris', domain: 'composeparis.fr', angle: 'Ambiance premium pour attirer les bons clients' },
-  { url: 'https://emoi-agency.fr/', tag: 'Agence digitale', name: 'Emoi Agency', domain: 'emoi-agency.fr', angle: 'Identité forte pour une agence en lancement' },
-  { url: 'https://inspiofficiel.fr/', tag: 'Collectif cinéma', name: 'Inspi Officiel', domain: 'inspiofficiel.fr', angle: 'Présence digitale qui reflète l\'univers créatif' },
-  { url: 'https://thiepsrestaurant.fr/', tag: 'Restaurant', name: "Thiep's Restaurant", domain: 'thiepsrestaurant.fr', angle: 'Refonte orientée réservation et découverte' },
-];
+// Page d'accueil : la ville. Le contenu (besoins, prix, brief) vit dans le script, une seule source.
 ---
-
-<Base title="Sirven — Web & IA">
-  <Nav currentPage="home" />
-
-  <!-- HERO -->
-  <section class="page-section hero">
-    <div class="container hero-content">
-      <p class="hero-eyebrow" data-fr="Sites web · Automatisation · IA" data-en="Websites · Automation · AI">Sites web · Automatisation · IA</p>
-      <h1 class="hero-title" data-fr="Je construis des sites qui donnent <em>envie de vous choisir</em> avant même le premier échange." data-en="I build websites that make people <em>choose you</em> before the first word is said.">
-        Je construis des sites qui donnent <em>envie de vous choisir</em> avant même le premier échange.
-      </h1>
-      <p class="hero-sub" data-fr="Vous avez quelque chose de sérieux à proposer. Votre présence en ligne devrait le montrer avant que vous ayez à l'expliquer." data-en="You have something real to offer. Your online presence should show it before you have to explain it.">
-        Vous avez quelque chose de sérieux à proposer. Votre présence en ligne devrait le montrer avant que vous ayez à l'expliquer.
-      </p>
-      <p class="hero-cadrage" data-fr="Pour marques, agences et business qui veulent être pris au sérieux dès le premier regard." data-en="For brands, agencies and businesses that want to be taken seriously from the very first glance.">
-        Pour marques, agences et business qui veulent être pris au sérieux dès le premier regard.
-      </p>
-      <a href="/contact" class="hero-cta js-magnetic">
-        <span data-fr="Démarrer un projet" data-en="Start a project">Démarrer un projet</span>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-          <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
-    <div class="hero-bg-line"></div>
-    <div class="hero-scroll">
-      <div class="scroll-line"></div>
-      <span>Scroll</span>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section class="page-section section">
-    <div class="container">
-      <p class="section-label reveal" data-fr="Services" data-en="Services">Services</p>
-      <div class="services-grid">
-        <div class="service-card reveal reveal-delay-1">
-          <p class="service-num">01</p>
-          <h2 class="service-title" data-fr="Sites web" data-en="Websites">Sites web</h2>
-          <p class="service-desc" data-fr="Vos visiteurs décident en quelques secondes si vous êtes crédibles. Je construis des sites qui gagnent ce verdict dès le premier scroll." data-en="Your visitors decide in seconds whether you're worth their time. I build sites that win that verdict on the first scroll.">
-            Vos visiteurs décident en quelques secondes si vous êtes crédibles. Je construis des sites qui gagnent ce verdict dès le premier scroll.
-          </p>
-        </div>
-        <div class="service-card reveal reveal-delay-2">
-          <p class="service-num">02</p>
-          <h2 class="service-title" data-fr="Automatisation IA" data-en="AI Automation">Automatisation IA</h2>
-          <p class="service-desc" data-fr="Chaque message sans réponse, chaque rendez-vous raté, c'est du business perdu. Je mets en place des automatisations simples qui capturent ces opportunités à votre place." data-en="Every unanswered message, every missed booking is lost business. I set up simple automations that capture those opportunities for you.">
-            Chaque message sans réponse, chaque rendez-vous raté, c'est du business perdu. Je mets en place des automatisations simples qui capturent ces opportunités à votre place.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROOF -->
-  <section class="page-section section proof-section">
-    <div class="container">
-      <p class="section-label reveal" data-fr="Pourquoi ça marche" data-en="Why it works">Pourquoi ça marche</p>
-      <div class="proof-grid">
-        <div class="proof-stat reveal reveal-delay-1">
-          <span class="proof-num js-count" data-target="8">0</span>
-          <span class="proof-unit" data-fr="projets livrés" data-en="projects delivered">projets livrés</span>
-          <p class="proof-desc" data-fr="Des secteurs différents, une exigence constante." data-en="Different industries, constant standards.">Des secteurs différents, une exigence constante.</p>
-        </div>
-        <div class="proof-stat reveal reveal-delay-2">
-          <span class="proof-num js-count" data-target="4">0</span>
-          <span class="proof-unit" data-fr="jours en moyenne" data-en="days on average">jours en moyenne</span>
-          <p class="proof-desc" data-fr="De la validation du brief à la mise en ligne." data-en="From brief validation to going live.">De la validation du brief à la mise en ligne.</p>
-        </div>
-        <div class="proof-stat reveal reveal-delay-3">
-          <span class="proof-num">100</span><span class="proof-num-suffix">%</span>
-          <span class="proof-unit" data-fr="sur-mesure" data-en="custom-built">sur-mesure</span>
-          <p class="proof-desc" data-fr="Pas de template. Chaque site est construit pour votre contexte." data-en="No templates. Every site is built for your context.">Pas de template. Chaque site est construit pour votre contexte.</p>
-        </div>
-      </div>
-      <div class="proof-quote reveal">
-        <p class="quote-text" data-fr="&ldquo;Ce que vous voyez ici, c'est ce que vous obtenez. Pas de sous-traitance, pas de template amélioré — juste du travail fait avec soin et méthode.&rdquo;" data-en="&ldquo;What you see here is what you get. No outsourcing, no upgraded templates — just work done with care and method.&rdquo;">
-          &ldquo;Ce que vous voyez ici, c'est ce que vous obtenez. Pas de sous-traitance, pas de template amélioré — juste du travail fait avec soin et méthode.&rdquo;
-        </p>
-        <span class="quote-author">— Sirven</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- WORKS -->
-  <section class="page-section section">
-    <div class="container">
-      <div class="works-header reveal">
-        <h2 class="works-title" data-fr="Quelques projets." data-en="Selected work.">Quelques projets.</h2>
-        <p class="works-subtitle" data-fr="Des secteurs différents. Un seul standard." data-en="Different industries. One standard.">Des secteurs différents. Un seul standard.</p>
-      </div>
-      <div class="works-grid">
-        {projects.map((p, i) => (
-          <a href={p.url} target="_blank" rel="noopener" class={`work-item js-tilt reveal reveal-delay-${(i % 4) + 1}`}>
-            <div class="work-arrow-icon">
-              <svg width="11" height="11" viewBox="0 0 12 12" fill="none">
-                <path d="M2 10L10 2M10 2H4M10 2v6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-            <span class="work-tag">{p.tag}</span>
-            <div class="work-info">
-              <p class="work-name">{p.name}</p>
-              <p class="work-angle">{p.angle}</p>
-              <p class="work-domain">{p.domain}</p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="page-section reveal">
-    <div class="container">
-      <div class="cta-inner">
-        <h2 class="cta-title" data-fr="Vous avez un projet&nbsp;en tête&nbsp;?" data-en="Got something&nbsp;in mind?">Vous avez un projet&nbsp;en tête&nbsp;?</h2>
-        <p class="cta-sub" data-fr="Prenons 20 minutes pour voir ce qu'on peut faire." data-en="Let's take 20 minutes and see what we can build.">Prenons 20 minutes pour voir ce qu'on peut faire.</p>
-        <a href="/contact" class="cta-btn js-magnetic">
-          <span data-fr="Démarrer un projet" data-en="Start a project">Démarrer un projet</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-</Base>
-
-<style>
-  /* HERO */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding-bottom: 80px;
-    position: relative;
-    overflow: hidden;
-  }
-  .hero-bg-line {
-    position: absolute;
-    top: 50%; left: -10%;
-    width: 120%; height: 1px;
-    background: var(--border);
-    transform: rotate(-6deg);
-    pointer-events: none;
-  }
-  .hero-content { position: relative; z-index: 2; }
-  .hero-eyebrow {
-    font-family: var(--font-display);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 28px;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeUp 0.8s ease forwards 0.3s;
-  }
-  .hero-title {
-    font-family: var(--font-display);
-    font-size: clamp(34px, 6vw, 88px);
-    font-weight: 800;
-    line-height: 1.0;
-    letter-spacing: -0.03em;
-    color: var(--fg);
-    max-width: 900px;
-    margin-bottom: 32px;
-    opacity: 0;
-    transform: translateY(30px);
-    animation: fadeUp 0.9s ease forwards 0.5s;
-  }
-  .hero-title :global(em) { font-style: normal; color: var(--accent); }
-  .hero-sub {
-    font-size: clamp(14px, 1.4vw, 17px);
-    font-weight: 300;
-    color: var(--fg-muted);
-    max-width: 500px;
-    line-height: 1.75;
-    margin-bottom: 20px;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeUp 0.8s ease forwards 0.8s;
-  }
-  .hero-cadrage {
-    font-family: var(--font-display);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: var(--fg-muted);
-    border-left: 2px solid var(--accent);
-    padding-left: 14px;
-    margin-bottom: 36px;
-    max-width: 440px;
-    line-height: 1.65;
-    opacity: 0;
-    transform: translateY(16px);
-    animation: fadeUp 0.8s ease forwards 1.0s;
-  }
-  .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-family: var(--font-display);
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--bg);
-    background: var(--accent);
-    padding: 16px 32px;
-    border-radius: 100px;
-    text-decoration: none;
-    transition: opacity 0.2s, transform 0.2s;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 1.1s;
-    will-change: transform;
-  }
-  .hero-scroll {
-    position: absolute;
-    bottom: 36px; right: 40px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 1.3s;
-  }
-  .hero-scroll span {
-    font-family: var(--font-display);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    color: var(--fg-muted);
-    text-transform: uppercase;
-    writing-mode: vertical-lr;
-  }
-  .scroll-line { width: 1px; height: 56px; background: var(--border); position: relative; overflow: hidden; }
-  .scroll-line::after {
-    content: '';
-    position: absolute;
-    top: -100%; left: 0;
-    width: 100%; height: 100%;
-    background: var(--accent);
-    animation: scrollAnim 1.8s ease-in-out infinite;
-  }
-  @keyframes scrollAnim { 0% { top: -100%; } 100% { top: 100%; } }
-  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-
-  /* SECTION */
-  .section { padding: 120px 0; }
-  .section-label {
-    font-family: var(--font-display);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    color: var(--accent);
-    text-transform: uppercase;
-    margin-bottom: 56px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); max-width: 80px; }
-
-  /* SERVICES */
-  .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-  .service-card {
-    border: 1px solid var(--border);
-    padding: 52px 44px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.4s;
-  }
-  .service-card:first-child { border-right: none; }
-  .service-card::before { content: ''; position: absolute; inset: 0; background: var(--accent-glow); opacity: 0; transition: opacity 0.4s; }
-  .service-card:hover { border-color: var(--border-hover); }
-  .service-card:hover::before { opacity: 1; }
-  .service-num { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: var(--fg-muted); margin-bottom: 28px; }
-  .service-title { font-family: var(--font-display); font-size: clamp(22px, 2.8vw, 36px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 20px; color: var(--fg); }
-  .service-desc { font-size: 15px; font-weight: 300; color: var(--fg-muted); line-height: 1.75; }
-
-  /* PROOF */
-  .proof-section { padding-top: 0; }
-  .proof-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    margin-bottom: 48px;
-  }
-  .proof-stat {
-    border: 1px solid var(--border);
-    padding: 40px 36px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color 0.3s;
-  }
-  .proof-stat:not(:last-child) { border-right: none; }
-  .proof-stat:hover { border-color: var(--border-hover); }
-  .proof-num {
-    font-family: var(--font-display);
-    font-size: clamp(48px, 6vw, 80px);
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    color: var(--fg);
-    line-height: 1;
-    display: inline-block;
-  }
-  .proof-num-suffix {
-    font-family: var(--font-display);
-    font-size: clamp(32px, 4vw, 52px);
-    font-weight: 800;
-    color: var(--accent);
-    letter-spacing: -0.03em;
-  }
-  .proof-unit {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-top: 8px;
-    margin-bottom: 16px;
-  }
-  .proof-desc { font-size: 13px; font-weight: 300; color: var(--fg-muted); line-height: 1.65; }
-  .proof-quote {
-    border: 1px solid var(--border);
-    padding: 40px 48px;
-    position: relative;
-  }
-  .proof-quote::before {
-    content: '"';
-    position: absolute;
-    top: -24px; left: 40px;
-    font-family: var(--font-display);
-    font-size: 80px;
-    font-weight: 800;
-    color: var(--accent);
-    opacity: 0.3;
-    line-height: 1;
-  }
-  .quote-text {
-    font-family: var(--font-display);
-    font-size: clamp(15px, 1.6vw, 20px);
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    line-height: 1.55;
-    color: var(--fg);
-    margin-bottom: 16px;
-    max-width: 720px;
-  }
-  .quote-author {
-    font-family: var(--font-display);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--fg-muted);
-  }
-
-  /* WORKS */
-  .works-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
-  .works-title { font-family: var(--font-display); font-size: clamp(28px, 4vw, 56px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
-  .works-subtitle { font-size: 13px; font-weight: 300; color: var(--fg-muted); text-align: right; max-width: 160px; line-height: 1.6; }
-  .works-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
-  .work-item {
-    border: 1px solid var(--border);
-    padding: 28px 24px;
-    position: relative;
-    overflow: hidden;
-    text-decoration: none;
-    color: var(--fg);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: border-color 0.3s;
-    aspect-ratio: 3 / 4;
-    gap: 12px;
-    will-change: transform;
-  }
-  .work-item:not(:last-child) { border-right: none; }
-  .work-item:nth-child(n+5) { border-top: none; }
-  .work-item::before { content: ''; position: absolute; inset: 0; background: var(--accent-glow); opacity: 0; transition: opacity 0.4s; }
-  .work-item:hover { border-color: var(--border-hover); }
-  .work-item:hover::before { opacity: 1; }
-  .work-item:hover .work-arrow-icon { transform: translate(2px, -2px); border-color: var(--border-active); }
-  .work-arrow-icon {
-    position: absolute;
-    top: 20px; right: 20px;
-    width: 26px; height: 26px;
-    border: 1px solid var(--border);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--accent);
-    transition: transform 0.3s, border-color 0.3s;
-    z-index: 1;
-    flex-shrink: 0;
-  }
-  .work-tag { font-family: var(--font-display); font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--fg-muted); position: relative; z-index: 1; }
-  .work-info { position: relative; z-index: 1; }
-  .work-name { font-family: var(--font-display); font-size: clamp(13px, 1.3vw, 17px); font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 6px; }
-  .work-angle { font-size: 11px; color: var(--fg-muted); font-weight: 300; line-height: 1.5; margin-bottom: 8px; }
-  .work-domain { font-size: 10px; color: var(--fg-muted); font-weight: 400; opacity: 0.6; font-family: var(--font-display); letter-spacing: 0.04em; }
-
-  /* CTA */
-  .cta-inner { padding: 120px 0; text-align: center; position: relative; }
-  .cta-inner::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 1px; height: 80px; background: var(--border); }
-  .cta-title { font-family: var(--font-display); font-size: clamp(26px, 4.5vw, 64px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 20px; max-width: 680px; margin-left: auto; margin-right: auto; }
-  .cta-sub { font-size: 15px; font-weight: 300; color: var(--fg-muted); margin-bottom: 40px; }
-  .cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-family: var(--font-display);
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    color: var(--bg);
-    background: var(--accent);
-    padding: 18px 40px;
-    border-radius: 100px;
-    text-decoration: none;
-    transition: opacity 0.2s, transform 0.2s;
-    will-change: transform;
-  }
-  .cta-btn:hover { opacity: 0.9; }
-
-  /* MOBILE */
-  @media (max-width: 900px) {
-    .services-grid { grid-template-columns: 1fr; }
-    .service-card:first-child { border-right: 1px solid var(--border); border-bottom: none; }
-    .service-card { padding: 36px 28px; }
-    .proof-grid { grid-template-columns: 1fr 1fr; }
-    .proof-stat:nth-child(3) { border-right: 1px solid var(--border); border-top: none; grid-column: 1 / -1; }
-    .proof-stat:nth-child(2) { border-right: 1px solid var(--border); }
-    .works-grid { grid-template-columns: repeat(2, 1fr); }
-    .work-item { aspect-ratio: unset; min-height: 160px; padding: 20px 18px; }
-    .work-item:nth-child(odd) { border-right: none; }
-    .work-item:nth-child(2n) { border-right: 1px solid var(--border); }
-    .work-item:nth-child(n+3) { border-top: none; }
-    .works-header { flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 32px; }
-    .works-subtitle { text-align: left; max-width: 100%; }
-    .section { padding: 72px 0; }
-    .hero { min-height: 95vh; padding-bottom: 60px; }
-    .hero-scroll { display: none; }
-    .cta-inner { padding: 80px 0; }
-    .proof-quote { padding: 32px 28px; }
-  }
-
-  @media (max-width: 480px) {
-    .works-grid { grid-template-columns: 1fr; }
-    .work-item { border-right: 1px solid var(--border) !important; min-height: auto; }
-    .work-item:nth-child(n+2) { border-top: none !important; }
-    .proof-grid { grid-template-columns: 1fr; }
-    .proof-stat { border-right: 1px solid var(--border) !important; }
-    .proof-stat:not(:last-child) { border-bottom: none; }
-  }
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sirven · sites, boutiques, publicité et automatisations</title>
+<meta name="description" content="Dites-moi ce dont vous avez besoin. Je vous dis quoi faire, combien, et en combien de temps. Sites, boutiques en ligne, Google Ads, publicité réseaux sociaux et automatisations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style is:global>
+:root{--bg:#F4F2EE;--fg:#111;--acc:#2B3BFF;--pink:#E9A4D6;--card:rgba(255,255,255,.82);--mut:#6B6862}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:'Onest',sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.d{font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:-.05em}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-size:13px;font-weight:600}
+.logo{font-size:22px}.logo i{font-style:normal;color:var(--acc)}
+.lang span{opacity:.45}
+.crumb{display:none;font-size:13px;font-weight:600;gap:8px;align-items:center}
+.inside .crumb{display:flex}.inside header{background:linear-gradient(var(--bg) 65%,rgba(244,242,238,0))}.inside .lang{display:none}
+.crumb button{opacity:.55}.crumb button:hover{opacity:1}
+/* ISLAND */
+.veil{position:fixed;z-index:1;pointer-events:none;left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,rgba(244,242,238,.96) 0,rgba(244,242,238,.88) 62%,rgba(244,242,238,0));transition:opacity .4s}
+.inside .veil{opacity:0}
+.hero{position:fixed;z-index:3;left:20px;right:20px;top:62px;pointer-events:none;transition:opacity .4s,transform .4s}
+.hero h1{font-size:29px;line-height:.96}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{margin-top:10px;font-size:13.5px;line-height:1.4;color:var(--mut);max-width:32ch}
+.inside .hero,.inside #tags,.inside #sheet,.inside .hint{opacity:0;pointer-events:none;transform:translateY(-10px)}
+#tags a{position:fixed;left:0;top:0;z-index:2;will-change:transform;background:rgba(255,255,255,.94);color:var(--fg);padding:9px 13px;border-radius:12px;font-weight:600;font-size:13.5px;line-height:1.15;white-space:nowrap;text-decoration:none;box-shadow:0 10px 24px rgba(20,20,60,.12);transition:opacity .3s}
+#tags a b{display:block;font-weight:700;color:var(--acc);margin-top:2px;font-size:12px}
+#tags a i{display:none;font-style:normal}
+#tags a:after{content:'';position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+#tags a.on{background:var(--acc);color:#fff}#tags a.on b{color:#fff}
+.hint{position:fixed;z-index:3;left:44px;bottom:34px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mut);display:flex;gap:10px;align-items:center}
+.hint:before{content:'';width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px rgba(43,59,255,.18)}
+/* mobile sheet: the selected need + all needs on demand */
+#sheet{display:none}
+/* INSIDE */
+#inside{position:fixed;inset:0;z-index:4;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .4s;padding:110px 22px 160px;background:linear-gradient(180deg,rgba(244,242,238,.94) 0,rgba(244,242,238,.82) 340px,rgba(244,242,238,.25) 620px,rgba(244,242,238,0) 100%)}
+.inside #inside.show{opacity:1;pointer-events:auto}
+.room-head{max-width:1180px;margin:0 auto;min-height:58vh;display:flex;flex-direction:column;justify-content:center}
+.room-head .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.room-head h2{font-size:42px;line-height:.98;margin-top:16px}
+.room-head p{margin-top:20px;font-size:16px;line-height:1.55;max-width:46ch;color:var(--mut)}
+.room-head .scroll{margin-top:34px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;gap:10px;align-items:center}
+.room-head .scroll:before{content:'';width:1.5px;height:34px;background:linear-gradient(var(--acc),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.boards{max-width:1180px;margin:30px auto 0;display:grid;gap:22px;perspective:1200px}
+.board{background:rgba(255,255,255,.93);border-radius:22px;padding:28px 26px 26px;box-shadow:0 2px 6px rgba(20,20,60,.06);border:1px solid rgba(20,20,60,.07);transition:transform .3s ease-out;transform-style:preserve-3d}
+.board .t{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:flex;gap:8px;align-items:center}
+.board .t:before{content:attr(data-n);color:var(--acc)}
+.board h3{font-size:26px;line-height:1.02;margin-top:14px}
+.board ul{list-style:none;margin-top:18px;display:grid;gap:12px}
+.board li{font-size:15px;line-height:1.5;padding-left:16px;position:relative}
+.board li:before{content:'';position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;background:var(--acc)}
+.board .note{margin-top:16px;font-size:13px;line-height:1.55;color:var(--mut)}
+.price{font-size:40px;line-height:1;margin-top:14px}
+.price small{font-family:'Onest';font-weight:500;font-size:13px;letter-spacing:0;color:var(--mut);margin-left:6px}
+.tiers{display:grid;gap:10px;margin-top:18px}
+.tier{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 16px;border-radius:14px;background:rgba(17,17,17,.04)}
+.tier b{font-size:14px}.tier span{font-weight:700;color:var(--acc)}.tier em{grid-column:1/3;font-style:normal;font-size:12.5px;color:var(--mut);line-height:1.35}
+.tier.top{background:var(--fg);color:#fff}.tier.top span{color:#B9BDFF}.tier.top em{color:rgba(255,255,255,.6)}
+.steps{counter-reset:s;list-style:none;margin-top:18px;display:grid;gap:14px}
+.steps li{counter-increment:s;padding-left:36px;position:relative;font-size:15px;line-height:1.45}
+.steps li:before{content:counter(s);position:absolute;left:0;top:-1px;width:21px;height:21px;border-radius:50%;background:var(--acc);color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.cta{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:14.5px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+/* simulator */
+.sim label{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:14px}
+.sim input[type=range]{width:100%;margin-top:10px;accent-color:var(--acc)}
+.sim .out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.sim .out div{background:rgba(43,59,255,.07);border-radius:14px;padding:14px 16px}
+.sim .out small{display:block;font-size:11.5px;color:var(--mut)}
+.sim .out strong{font-family:'Bricolage Grotesque';font-weight:800;font-size:26px;letter-spacing:-.04em}
+/* guide (scripted assistant) */
+#guide-btn{position:fixed;z-index:7;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border-radius:999px;background:var(--fg);color:#fff;font-weight:600;font-size:13.5px;box-shadow:0 14px 30px rgba(17,17,17,.25)}
+#guide-btn i{width:26px;height:26px;border-radius:50%;background:conic-gradient(from 200deg,#2B3BFF,#E9A4D6,#A9F0E4,#2B3BFF);display:block}
+#guide{position:fixed;z-index:8;right:16px;bottom:16px;width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:#fff;border-radius:20px;box-shadow:0 30px 60px -20px rgba(20,20,60,.4);transform:translateY(20px) scale(.97);opacity:0;pointer-events:none;transition:.25s}
+.guide-open #guide{transform:none;opacity:1;pointer-events:auto}.guide-open #guide-btn{opacity:0;pointer-events:none}
+#guide .top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eee}
+#guide .top i{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,#2B3BFF,#E9A4D6,#A9F0E4,#2B3BFF)}
+#guide .top b{font-size:14px}#guide .top small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
+#guide .top button{margin-left:auto;font-size:20px;opacity:.5}
+#log{padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
+.m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;background:#F1F0F5}
+.m.me{align-self:flex-end;background:var(--acc);color:#fff}
+#choices{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px}
+#gin{display:flex;gap:6px;padding:0 16px 16px}#gin[hidden]{display:none}
+#gin input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1.5px solid #ddd;font:inherit;font-size:15px}
+#gin input:focus{outline:none;border-color:var(--acc)}#gin .btn{padding:11px 15px}
+.m a{color:inherit;font-weight:600}
+#choices button{padding:8px 11px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--acc);color:var(--acc);font-size:13px;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:999px){
+  .hint{display:none}
+  #tags a{padding:5px 8px;border-radius:999px;font-size:12px}#tags a i{display:block;font-weight:700}#tags a span,#tags a b{display:none}
+  #tags a:after{bottom:-4px;width:8px;height:8px}
+  #sheet{display:block;position:fixed;z-index:3;left:10px;right:10px;bottom:10px;background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:18px;padding:12px;box-shadow:0 20px 40px -20px rgba(20,20,60,.35);transition:opacity .4s,transform .4s}
+  #sheet .cur{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center}
+  #sheet .cur i{font-style:normal;font-weight:700;color:var(--acc);grid-row:1/3;font-size:13px}
+  #sheet .cur b{font-size:15px}#sheet .cur small{grid-column:2;font-size:12.5px;color:var(--acc);font-weight:600}
+  #sheet .cur .btn{grid-row:1/3;grid-column:3;padding:10px 14px}
+  #sheet .all{margin-top:10px;width:100%;padding:8px;border-radius:10px;background:rgba(17,17,17,.05);font-size:12.5px;font-weight:600}
+  #sheet .grid{display:none;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+  #sheet.open .grid{display:grid}
+  #sheet .grid button{text-align:left;padding:8px 9px;border-radius:10px;background:#fff;font-size:12px;font-weight:600;line-height:1.2}
+  #sheet .grid button small{display:block;color:var(--acc)}
+  #guide-btn{bottom:150px;right:14px;padding:6px}
+  #guide-btn span{display:none}
+  .inside #guide-btn{top:auto;bottom:16px;padding:10px 14px 10px 10px}.inside #guide-btn span{display:inline}
+}
+@media(min-width:1000px){
+  header{padding:26px 44px;font-size:14px}.logo{font-size:26px}
+  .hero{left:44px;top:110px;right:auto;width:560px}
+  .veil{right:auto;bottom:0;height:auto;width:min(760px,56vw);background:linear-gradient(90deg,rgba(244,242,238,.97) 0,rgba(244,242,238,.9) 58%,rgba(244,242,238,0))}
+  .hero h1{font-size:72px}
+  .hero p{font-size:17px;margin-top:20px}
+  #inside{padding:140px 64px 140px;background:linear-gradient(90deg,rgba(244,242,238,.96) 0,rgba(244,242,238,.85) 45%,rgba(244,242,238,.2) 75%,rgba(244,242,238,0) 100%)}
+  .room-head{margin:0;max-width:780px;min-height:calc(100vh - 280px)}.boards{margin-left:0;max-width:1000px}
+  .room-head h2{font-size:80px}.room-head p{font-size:18px}
+  .boards{grid-template-columns:repeat(2,1fr);gap:28px;margin-top:0}
+  .board{padding:34px 34px 32px}
+}
+.inside .room-head>*{animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards}
+.inside .room-head>:nth-child(1){animation-delay:.05s}.inside .room-head>:nth-child(2){animation-delay:.13s}.inside .room-head>:nth-child(3){animation-delay:.25s}.inside .room-head>:nth-child(4){animation-delay:.37s}
+.inside .board{animation:board 1s cubic-bezier(.2,.8,.2,1) backwards}
+.inside .board:nth-child(1){animation-delay:.3s}.inside .board:nth-child(2){animation-delay:.4s}.inside .board:nth-child(3){animation-delay:.5s}.inside .board:nth-child(4){animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+@keyframes board{from{opacity:0;transform:translateY(56px)}}
+/* header controls */
+.ctl{display:flex;gap:8px;align-items:center}
+.ctl button{padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.16);font-size:12.5px;font-weight:600;display:flex;gap:7px;align-items:center}
+.ctl button:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25}
+.ctl button[aria-pressed=true]:before{opacity:1;background:var(--acc)}
+/* le trajet */
+#tags{transition:opacity .3s}
+#trip{position:fixed;z-index:6;left:50%;bottom:30px;transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:14px;text-align:center;font-weight:600;font-size:14px;white-space:nowrap}
+#trip small{display:block;font-weight:500;font-size:12px;opacity:.6;margin-top:3px}
+.trip #trip{opacity:1;transform:translate(-50%,0)}
+.trip .hero,.trip #tags,.trip #sheet,.trip .hint,.trip .veil{opacity:0;pointer-events:none}
+/* la nuit */
+body{transition:background .8s}
+body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,32,62,.88)}
+.night .ctl button{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.night .veil{background:linear-gradient(180deg,rgba(21,23,46,.96) 0,rgba(21,23,46,.88) 62%,rgba(21,23,46,0))}
+.night #inside{background:linear-gradient(180deg,rgba(21,23,46,.94) 0,rgba(21,23,46,.82) 340px,rgba(21,23,46,.25) 620px,rgba(21,23,46,0) 100%)}
+.night.inside header{background:linear-gradient(var(--bg) 65%,rgba(21,23,46,0))}
+.night .board{background:rgba(30,32,62,.94);border-color:rgba(255,255,255,.08)}
+.night #tags a{background:rgba(30,32,62,.95);color:var(--fg)}.night #tags a.on{background:var(--acc)}
+.night .tier{background:rgba(255,255,255,.06)}.night .tier.top{background:var(--acc)}.night .tier.top span{color:#fff}
+.night #guide{background:#1E2040}.night #guide .top{border-color:#2C2F58}.night .m{background:#2C2F58}.night .m.me{background:var(--acc)}
+.night #gin input{background:#15172E;color:var(--fg);border-color:#3A3D6A}
+.night #guide-btn{background:#fff;color:#111}
+.night #sheet .grid button{background:rgba(255,255,255,.08)}.night #sheet .all{background:rgba(255,255,255,.08)}
+@media(min-width:1000px){
+  .night .veil{background:linear-gradient(90deg,rgba(21,23,46,.97) 0,rgba(21,23,46,.9) 58%,rgba(21,23,46,0))}
+  .night #inside{background:linear-gradient(90deg,rgba(21,23,46,.96) 0,rgba(21,23,46,.85) 45%,rgba(21,23,46,.2) 75%,rgba(21,23,46,0) 100%)}
+}
+@media(max-width:999px){.ctl button{padding:6px 10px;font-size:12px}.inside .ctl{display:none}#trip{bottom:24px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<header>
+ <div class="logo d">sirven<i>.</i>dev</div>
+ <nav class="crumb" aria-label="Fil d'Ariane"><button id="back">La ville</button><span>›</span><span id="crumb-cur"></span></nav>
+ <div class="ctl"><button id="b-night" aria-pressed="false">Nuit</button><button id="b-sound" aria-pressed="false">Son</button><div class="lang">FR <span>/ EN</span></div></div>
+</header>
+<div id="trip" aria-live="polite"><b></b><small>Touchez l'écran pour passer</small></div>
+<div class="veil"></div>
+<section class="hero">
+ <h1 class="d">Dites-moi ce dont vous avez besoin. <em>Je vous dis quoi faire, combien, et en combien de temps.</em></h1>
+ <p>Sites, boutiques, publicité et automatisations. Entrez dans le lieu qui vous correspond.</p>
+</section>
+<div id="tags"></div>
+<div class="hint">Glissez pour explorer la ville, cliquez sur un lieu pour y entrer</div>
+<div id="sheet"></div>
+<nav class="sr" id="kbd" aria-label="Tous les besoins"></nav>
+<main id="inside" aria-live="polite"></main>
+<button id="guide-btn" aria-label="Ouvrir le guide"><i></i><span>Une question ? Demandez au guide</span></button>
+<aside id="guide" aria-label="Guide">
+ <div class="top"><i></i><div><b id="gname">Le guide</b><small>Je vous oriente, sans engagement</small></div><button id="gclose" aria-label="Fermer">×</button></div>
+ <div id="log"></div><div id="choices"></div>
+ <form id="gin" hidden><input id="gtxt" autocomplete="on"><button class="btn" aria-label="Valider">→</button></form>
+</aside>
 
 <script>
-  // MAGNETIC BUTTONS
-  document.querySelectorAll('.js-magnetic').forEach((btn) => {
-    const el = btn as HTMLElement;
-    el.addEventListener('mousemove', (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
-      const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
-      el.style.transform = `translate(${x}px, ${y}px) scale(1.04)`;
-    });
-    el.addEventListener('mouseleave', () => {
-      el.style.transform = '';
-    });
-  });
+import * as THREE from 'three';
 
-  // TILT ON WORK CARDS
-  document.querySelectorAll('.js-tilt').forEach((card) => {
-    const el = card as HTMLElement;
-    el.addEventListener('mousemove', (e: MouseEvent) => {
-      const rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      el.style.transform = `perspective(800px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) scale(1.01)`;
-    });
-    el.addEventListener('mouseleave', () => {
-      el.style.transition = 'transform 0.4s ease';
-      el.style.transform = '';
-      setTimeout(() => { el.style.transition = ''; }, 400);
-    });
-  });
+/* ================= CONTENU (FR) : une seule source, EN à ajouter ici ================= */
+const GUIDE='Ren'; // autres pistes : Feen, Joe, Lou
+const NEEDS=[
+ {id:'site-simple',n:'Un site simple',line:'Une page claire pour être trouvé et contacté',price:'dès 490 €',
+  lieu:'Ici, on construit la page qui vous fait trouver et contacter.',
+  ensemble:['Une page claire, pensée pour le téléphone','Un formulaire de contact qui arrive dans votre boîte','La mise en ligne, en français','Vous relisez, je corrige, on publie'],
+  tiers:[['Premium','1 290 €','8 pages, français et anglais, textes rédigés'],['Standard','790 €','5 pages, SEO de base, fiche Google'],['Entrée','490 €','1 page, mobile, formulaire, mise en ligne']],
+  delai:'5 jours pour l\'entrée',
+  ensuite:['Vous remplissez le brief (5 questions)','On échange 20 minutes','Je vous montre une première version','Mise en ligne']},
+ {id:'boutique',n:'Une boutique en ligne',line:'Vendre vos produits en ligne',price:'dès 890 €',
+  lieu:'Ici, on installe votre comptoir en ligne : produits, paiement, livraison.',
+  ensemble:['Le catalogue de départ, prêt à vendre','Le paiement en ligne','Les modes de livraison','Le nombre de produits et le thème, fixés ensemble avant de commencer'],
+  options:['Fiches produits par lot','Email de panier abandonné','Version anglaise'],delai:'Selon le périmètre, donné avec le devis',
+  ensuite:['Brief : vos produits, votre paiement, votre livraison','Je vous propose un rendez-vous','Périmètre écrit et devis','Construction et mise en ligne']},
+ {id:'refonte',n:'Refaire mon site',line:'Un site qui ne vous ressemble plus',price:'dès 590 €',
+  lieu:'Ici, on regarde votre site actuel avant de toucher à quoi que ce soit.',
+  ensemble:['Un diagnostic de votre site actuel','Ce qu\'on garde, ce qu\'on change, ce qu\'on supprime','Le niveau de refonte adapté, pas plus'],
+  options:['Référencement (SEO)','Version anglaise','Maintenance après la refonte'],delai:'Après le diagnostic',
+  ensuite:['Vous m\'envoyez l\'adresse de votre site','Diagnostic','Je vous propose un niveau de refonte et son prix','On refait']},
+ {id:'automatisation',n:'Automatiser des tâches',line:'Réponses, rendez-vous, relances',price:'dès 690 €',
+  lieu:'Ici, on enlève une tâche répétitive de votre journée.',
+  ensemble:['1 automatisation, jusqu\'à 3 outils reliés','Exemples : répondre aux avis, prendre les rendez-vous, relancer les prospects','Une documentation simple pour vous','Un suivi après la mise en route'],
+  options:['Pack de 3 automatisations','Forfait mensuel'],delai:'Selon les outils, donné au rendez-vous',
+  ensuite:['Vous décrivez la tâche qui vous coûte du temps','Rendez-vous','Mise en place et tests','Vous la regardez tourner']},
+ {id:'google-ads',n:'Google Ads',line:'Des appels de clients qui vous cherchent',price:'audit 190 €',sim:'google',
+  lieu:'Ici, on fait sonner votre téléphone avec des clients qui cherchent déjà ce que vous faites.',
+  ensemble:['Un audit de votre compte ou de votre marché : 190 €','Création et réglage des campagnes','Suivi des appels obtenus','Offre de lancement pour un nouveau compte : 1er mois de gestion offert'],
+  garantie:'Objectif garanti : 10 appels dans le mois pour au moins 400 € de budget publicitaire. Objectif non atteint : la gestion du mois n\'est pas facturée.',
+  credit:'Un appel compte s\'il dure plus de 30 secondes et passe par le numéro suivi dans Google Ads. Google offre aussi un crédit aux nouveaux annonceurs, par exemple 400 € offerts pour 400 € dépensés : le montant exact s\'affiche à la création de votre compte.',
+  ensuite:['Audit','On fixe ensemble le budget et la zone','Lancement des campagnes','Bilan des appels à la fin du mois']},
+ {id:'social-ads',n:'Publicité réseaux sociaux',line:'Instagram et Facebook',price:'dès 300 €/mois',sim:'social',
+  lieu:'Ici, on vous montre à ceux qui ne vous cherchent pas encore.',
+  ensemble:['Le choix du réseau selon votre clientèle','Création des publicités','Réglage des audiences','Suivi des contacts obtenus'],
+  options:['Budget publicitaire en plus, payé directement à Meta'],delai:'Lancement après l\'audit',
+  ensuite:['Brief','Audit et objectif chiffré','Lancement','Bilan mensuel']},
+ {id:'seo',n:'Référencement (SEO)',line:'Remonter dans Google sans payer chaque clic',price:'dès 450 €/mois',
+  lieu:'Ici, on vous rend visible quand on vous cherche, sans payer chaque clic.',
+  ensemble:['Un état des lieux de votre visibilité','Les pages et les mots qui comptent pour vous','Votre fiche Google'],
+  delai:'Le référencement se construit sur plusieurs mois',
+  ensuite:['Brief','État des lieux','Plan d\'action et devis','Suivi']},
+ {id:'maintenance',n:'Maintenance',line:'Votre site entretenu chaque mois',price:'dès 60 €/mois',
+  lieu:'Ici, on garde votre site en forme, sans que vous ayez à y penser.',
+  ensemble:['Mises à jour et sauvegardes','Petites modifications','Surveillance que le site répond','Premier mois offert après une création'],
+  delai:'Chaque mois, sans engagement long',
+  ensuite:['Vous me donnez l\'accès à votre site','Vérification','Forfait mensuel']},
+ {id:'entreprise',n:'Sur-mesure ou entreprise',line:'Un besoin plus large',price:'audit offert',
+  lieu:'Ici, on prend le temps de comprendre un projet plus large.',
+  ensemble:['Un audit offert de votre besoin','Un devis précis','L\'équipe adaptée selon l\'ampleur du projet'],
+  delai:'Sur devis',
+  ensuite:['Brief','Audit offert','Devis','Lancement']},
+];
+const ICON={'site-simple':'maison','boutique':'étal','refonte':'échafaudage','automatisation':'engrenage','google-ads':'panneau','social-ads':'téléphone','seo':'phare','maintenance':'caisse à outils','entreprise':'tour'};
 
-  // PARALLAX HERO
-  const heroTitle = document.querySelector('.hero-title') as HTMLElement;
-  const heroCadrage = document.querySelector('.hero-cadrage') as HTMLElement;
-  if (heroTitle) {
-    window.addEventListener('scroll', () => {
-      const y = window.scrollY;
-      heroTitle.style.transform = `translateY(${y * 0.1}px)`;
-      if (heroCadrage) heroCadrage.style.transform = `translateY(${y * 0.06}px)`;
-    }, { passive: true });
-  }
+/* ================= SCÈNE ================= */
+const Q=new URLSearchParams(location.search),SHOT=Q.has('shot');
+const cv=document.getElementById('gl');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+const mobile=innerWidth<1000,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+R.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:1.75));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
+if(Q.has('debug'))window.__R=R;
+const S=new THREE.Scene();S.background=new THREE.Color(0xF4F2EE);S.fog=new THREE.Fog(0xF4F2EE,38,78);
+const cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,160);
+const H0=mobile?19:13.6;
+const fit=()=>{const a=innerWidth/innerHeight;cam.left=-H0*a;cam.right=H0*a;cam.top=H0;cam.bottom=-H0;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight,false)};
+fit();addEventListener('resize',fit);
+const hemi=new THREE.HemisphereLight(0xffffff,0xE4E1EA,1.1);S.add(hemi);
+const sun=new THREE.DirectionalLight(0xffffff,2.0),SUN=new THREE.Vector3(-8,17,10);sun.castShadow=true;sun.shadow.mapSize.setScalar(mobile?1024:2048);sun.shadow.bias=-.0004;
+Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,far:80});S.add(sun,sun.target); // ponytail: l'ombre suit la caméra au lieu de couvrir toute la ville
+const C={a:0xFFFFFF,b:0x2B3BFF,c:0xE9A4D6,d:0xA9F0E4,side:0xE4E1EA};
+// ponytail: un matériau par couleur, partagé : aucun shader à compiler pendant une transition
+const MC={};const M=(c,iri)=>MC[c+(iri?'i':'')]||=(iri?new THREE.MeshPhysicalMaterial({color:c,roughness:.12,metalness:.1,clearcoat:1,iridescence:1,iridescenceIOR:1.6,iridescenceThicknessRange:[200,800]})
+                   :new THREE.MeshStandardMaterial({color:c,roughness:.7}));
+const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+const add=(p,g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const spin=[];
+const BUILD={
+ 'site-simple':g=>{add(g,B(1.8,1.4,1.8),M(C.a),0,.7,0);const r=add(g,new THREE.ConeGeometry(1.5,1.1,4),M(C.b,1),0,1.95,0);r.rotation.y=Math.PI/4;add(g,B(.5,.8,.05),M(C.c),0,.4,.92);return 3},
+ 'boutique':g=>{add(g,B(2.2,1,1.4),M(C.c,1),0,.5,0);add(g,B(2.5,.18,1.7),M(C.b),0,1.9,.15);[-1.05,1.05].forEach(x=>add(g,B(.12,1.9,.12),M(C.a),x,.95,.7));add(g,B(.5,.4,.5),M(C.a),-.5,1.2,0);add(g,B(.5,.4,.5),M(C.b),.3,1.2,0);return 2.6},
+ 'refonte':g=>{add(g,B(1.6,2.4,1.6),M(C.c,1),0,1.2,0);[.7,1.5,2.3].forEach(y=>add(g,B(2.1,.1,2.1),M(C.a),0,y,0));[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([x,z])=>add(g,B(.08,2.5,.08),M(C.a),x,1.25,z));return 3},
+ 'automatisation':g=>{add(g,B(2.2,1.3,2),M(C.a),0,.65,0);add(g,B(.4,1.2,.4),M(C.c),-.7,1.6,-.6);const t=add(g,new THREE.TorusGeometry(.62,.22,10,8),M(C.b,1),.25,1.95,.2);spin.push(t);return 2.9},
+ 'google-ads':g=>{[-.8,.8].forEach(x=>add(g,B(.14,1.6,.14),M(C.a),x,.8,0));add(g,B(2.4,1.3,.18),M(C.b,1),0,2.2,0);add(g,B(2.1,1,.05),M(C.a),0,2.2,.1);const pin=add(g,new THREE.ConeGeometry(.28,.6,16),M(C.c,1),0,3.4,0);pin.rotation.x=Math.PI;add(g,new THREE.SphereGeometry(.3,16,12),M(C.c,1),0,3.8,0);return 4.4},
+ 'social-ads':g=>{add(g,B(1.8,2.6,1.6),M(C.a),0,1.3,0);add(g,B(1.1,1.9,.1),M(C.c,1),0,1.4,.84);add(g,B(.3,.06,.12),M(C.a),0,.55,.9);[[.9,3,.5],[-.7,3.3,.2],[.3,3.7,-.3]].forEach(([x,y,z],i)=>spin.push(add(g,new THREE.SphereGeometry(.22+i*.06,16,12),M(i%2?C.b:C.d,1),x,y,z)));return 4.1},
+ 'seo':g=>{add(g,new THREE.CylinderGeometry(.55,.75,3.2,16),M(C.a),0,1.6,0);[.8,1.8].forEach(y=>add(g,new THREE.CylinderGeometry(.62,.68,.22,16),M(C.b),0,y,0));add(g,new THREE.CylinderGeometry(.5,.5,.6,16),M(C.d,1),0,3.5,0);add(g,new THREE.ConeGeometry(.6,.5,16),M(C.b,1),0,4.05,0);return 4.6},
+ 'maintenance':g=>{add(g,B(2.4,1.5,2),M(C.a),0,.75,0);add(g,B(1.6,1.1,.08),M(C.b,1),0,.6,1.02);[.3,.55,.8].forEach(y=>add(g,B(1.6,.03,.1),M(C.a),0,y,1.05));add(g,B(2.5,.16,2.1),M(C.c),0,1.58,0);add(g,B(.9,.45,.5),M(C.b,1),.4,1.9,-.2);add(g,new THREE.TorusGeometry(.22,.05,8,16,Math.PI),M(C.a),.4,2.12,-.2);return 2.6},
+ 'entreprise':g=>{add(g,B(1.3,5,1.3),M(C.a),0,2.5,0);add(g,B(1.4,.3,1.4),M(C.b,1),0,5.15,0);[1.3,2.4,3.5].forEach(y=>add(g,B(1.34,.08,1.34),M(C.c),0,y,0));return 5.7},
+ 'kiosk':g=>{add(g,new THREE.CylinderGeometry(1.2,1.2,.16,24),M(C.a),0,.08,0);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;add(g,new THREE.CylinderGeometry(.05,.05,1.5,6),M(C.a),Math.cos(a)*.95,.9,Math.sin(a)*.95)}add(g,new THREE.ConeGeometry(1.45,.85,6),M(C.b,1),0,2.05,0);add(g,new THREE.SphereGeometry(.2,14,10),M(C.c,1),0,2.62,0);add(g,new THREE.CylinderGeometry(.42,.42,.9,14),M(C.c,1),0,.6,0);return 3},
+ 'sign':g=>{add(g,new THREE.CylinderGeometry(.08,.08,2,8),M(C.a),0,1,0);add(g,B(1.4,.45,.1),M(C.b,1),.35,1.75,0);add(g,B(1.1,.4,.1),M(C.c),-.25,1.2,.02);return 2.3},
+};
+/* ================= LA VILLE =================
+   Le décor fixe est regroupé : une InstancedMesh par (forme, matériau) et par îlot. Une ville entière = peu d'appels de dessin. */
+const GEO={tor:new THREE.TorusGeometry(1,.28,10,28),box:new THREE.BoxGeometry(1,1,1),cone:new THREE.ConeGeometry(1,1,7),sph:new THREE.SphereGeometry(1,12,9),cyl:new THREE.CylinderGeometry(1,1,1,12)};
+const _q=new THREE.Quaternion(),_e=new THREE.Euler(),_p=new THREE.Vector3(),_s=new THREE.Vector3();
+function kit(){const L=new Map(),k={
+ put(g,mat,x,y,z,sx,sy,sz,ry=0,cast=true){const key=g+mat.uuid+cast;if(!L.has(key))L.set(key,{g,mat,cast,m:[]});_q.setFromEuler(_e.set(0,ry,0));L.get(key).m.push(new THREE.Matrix4().compose(_p.set(x,y,z),_q,_s.set(sx,sy,sz)));return k},
+ box(mat,x,y,z,w,h,d,cast=true){return k.put('box',mat,x,y+h/2,z,w,h,d,0,cast)}, // y = pied de la boîte
+ build(parent){L.forEach(({g,mat,cast,m})=>{const im=new THREE.InstancedMesh(GEO[g],mat,m.length);m.forEach((x,i)=>im.setMatrixAt(i,x));im.castShadow=cast;im.receiveShadow=true;im.computeBoundingSphere();parent.add(im)});return parent}};return k}
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const WHITE=M(0xFFFFFF),GREY=M(0xEFEDF3),GLASS=M(0xD5DAF6),GLASS2=new THREE.MeshStandardMaterial({color:0xD5DAF6,roughness:.7}),LAMP=new THREE.MeshStandardMaterial({color:C.c,roughness:.4}),TRUNK=M(0xD8D2CB),LEAF=[M(0xBFEDE3),M(0xF3CBE6),M(0xD9F5EF)];
+const tree=(k,x,z,s=1)=>{k.box(TRUNK,x,0,z,.14*s,.7*s,.14*s);k.put(rnd()<.5?'sph':'cone',LEAF[Math.floor(rnd()*3)],x,(rnd()<.5?1.15:1.25)*s,z,.55*s,.7*s,.55*s)};
+// bâtiment de remplissage : blanc ou gris, fenêtres sur les deux façades vues par la caméra
+const house=(k,x,z,w,d,h)=>{k.box(rnd()<.6?WHITE:GREY,x,0,z,w,h,d);k.box(WHITE,x,h,z,w+.12,.12,d+.12);
+ for(let f=.55;f<h-.4;f+=.9){for(let c=-w/2+.45;c<w/2-.3;c+=.75)k.box(rnd()<.55?GLASS:GLASS2,x+c,f,z+d/2+.02,.42,.5,.04,false);for(let c=-d/2+.45;c<d/2-.3;c+=.75)k.box(rnd()<.55?GLASS:GLASS2,x+w/2+.02,f,z+c,.04,.5,.42,false)}};
+const world=new THREE.Group();S.add(world);if(mobile)world.scale.setScalar(.8);
+const BW=7.2,COLS=[-15,-5,5,15],ROWS=[-10,0,10],EX=21,EZ=16;
+const PLAN=[['fill','entreprise','seo','site-simple'],['maintenance','plaza','refonte','google-ads'],['park','boutique','social-ads','automatisation']];
+const slab=new THREE.Mesh(B(EX*2,1.4,EZ*2),[M(C.side),M(C.side),M(0xE6E3EC),M(C.side),M(C.side),M(C.side)]);slab.position.y=-.7;slab.receiveShadow=true;world.add(slab);
+const blocks=[],HOME={},spots=[],anch=[];
+PLAN.forEach((row,r)=>row.forEach((type,c)=>{const g=new THREE.Group();g.position.set(COLS[c],0,ROWS[r]);world.add(g);blocks.push(g);const k=kit();
+ k.box(type==='park'?M(0xE3F5F0):type==='plaza'?M(0xF7F5FB):WHITE,0,0,0,BW,.18,BW,false);
+ const T=BW/2-.45;[[-T,-T],[T,-T],[-T,T],[T,T]].forEach(([x,z])=>tree(k,x,z,.9));
+ if(type==='park'){for(let i=0;i<16;i++)tree(k,(rnd()-.5)*5.6,(rnd()-.5)*5.6,.8+rnd()*.5);k.put('cyl',M(C.d,1),.8,.2,.9,1.6,.06,1.2,0,false);[[-1.6,1.9],[1.9,-1.4]].forEach(([x,z])=>{k.box(WHITE,x,.18,z,1,.12,.3);k.box(WHITE,x,.18,z-.12,1,.4,.06)})}
+ else if(type==='plaza'){k.put('cyl',WHITE,-1.2,.38,-1.2,1.7,.4,1.7);k.put('cyl',M(C.d,1),-1.2,.6,-1.2,1.4,.06,1.4,0,false);k.put('cyl',WHITE,-1.2,.9,-1.2,.2,1,.2);k.put('sph',M(C.c,1),-1.2,1.5,-1.2,.3,.3,.3);[[2.5,-2.5],[-2.6,2.4]].forEach(([x,z])=>k.box(WHITE,x,.18,z,1,.12,.3))}
+ else if(type==='fill'){house(k,-1.6,-1.6,2.6,2.6,5.2);house(k,1.7,-1.6,2.2,2.6,3.4);house(k,-1.6,1.7,2.6,2.2,2.6);house(k,1.8,1.8,2,2,4.3)}
+ else{house(k,-2,-2,2.4,2.2,2+rnd()*2.2);house(k,1.7,-2.2,2.4,1.8,1.6+rnd()*1.4);house(k,-2.3,1.2,1.6,2.4,1.4+rnd()*1.2);
+  k.box(M(0xF1EFFA),.6,.18,.6,4.2,.04,4.2,false); // le parvis du lieu
+  const n=NEEDS.findIndex(x=>x.id===type),o=new THREE.Group();o.position.set(COLS[c]+.7,0,ROWS[r]+.7);o.scale.setScalar(1.3);world.add(o);HOME[n]=o.position.clone();spots[n]=o;anch[n]=BUILD[type](o)}
+ k.build(g)}));
+const kiosk=new THREE.Group();kiosk.position.set(-3.2,0,2.4);kiosk.scale.setScalar(1.1);BUILD.kiosk(kiosk);world.add(kiosk);
+/* rues : pointillés, passages piétons, lampadaires */
+const streets=new THREE.Group();world.add(streets);{const k=kit();
+ const RX=[-20,-10,0,10,20],RZ=[-15,-5,5,15],near=(v,L)=>L.some(r=>Math.abs(v-r)<1.7);
+ RZ.forEach(z=>{for(let x=-20;x<=20;x+=1.6)if(!near(x,RX))k.box(WHITE,x,0,z,.8,.02,.12,false)});
+ RX.forEach(x=>{for(let z=-15;z<=15;z+=1.6)if(!near(z,RZ))k.box(WHITE,x,0,z,.12,.02,.8,false)});
+ RX.forEach(x=>RZ.forEach(z=>{for(let i=-2;i<=2;i++){k.box(WHITE,x+i*.32,0,z+1.95,.18,.02,.7,false);k.box(WHITE,x+1.95,0,z+i*.32,.7,.02,.18,false)}}));
+ COLS.forEach(x=>ROWS.forEach(z=>[[-1,1],[1,-1]].forEach(([a,b])=>{const lx=x+a*(BW/2+.25),lz=z+b*(BW/2+.25);k.put('cyl',WHITE,lx,.8,lz,.05,1.6,.05);k.put('sph',LAMP,lx,1.65,lz,.13,.13,.13,0,false)})));
+ k.build(streets)}
+/* la vie : voitures et passants (instanciés, mis à jour à chaque image) */
+const life=new THREE.Group();world.add(life);
+const CARS=[],PEDS=[],RXs=[-20,-10,0,10,20],RZs=[-15,-5,5,15];
+for(let i=0;i<14;i++){const ax=i%2?'x':'z',L=ax==='x'?RZs:RXs,dir=rnd()<.5?1:-1;CARS.push({ax,line:L[Math.floor(rnd()*L.length)],lane:dir*.55,dir,t:rnd(),v:.018+rnd()*.012})}
+const CAR_COL=[0xFFFFFF,0x2B3BFF,0xE9A4D6,0xA9F0E4,0xFFFFFF,0x111111].map(c=>new THREE.Color(c));
+const carBody=new THREE.InstancedMesh(GEO.box,new THREE.MeshStandardMaterial({roughness:.35}),CARS.length),carTop=new THREE.InstancedMesh(GEO.box,M(0xF2F1F6),CARS.length);
+CARS.forEach((c,i)=>carBody.setColorAt(i,CAR_COL[i%CAR_COL.length]));carBody.castShadow=carTop.castShadow=true;const HEAD=new THREE.MeshBasicMaterial({color:0xFFF1C4}),carLight=new THREE.InstancedMesh(GEO.box,HEAD,CARS.length);life.add(carBody,carTop,carLight);
+blocks.forEach(b=>{for(let i=0;i<2;i++)PEDS.push({x:b.position.x,z:b.position.z,side:Math.floor(rnd()*4),ph:rnd()*6.3,v:.25+rnd()*.25})});
+const PED_COL=[0x2B3BFF,0xE9A4D6,0x111111,0xA9F0E4].map(c=>new THREE.Color(c));
+const pedBody=new THREE.InstancedMesh(GEO.cyl,new THREE.MeshStandardMaterial({roughness:.6}),PEDS.length),pedHead=new THREE.InstancedMesh(GEO.sph,M(0xF3E3D6),PEDS.length);
+PEDS.forEach((p,i)=>pedBody.setColorAt(i,PED_COL[i%4]));pedBody.castShadow=true;life.add(pedBody,pedHead);
+const _m=new THREE.Matrix4();
+const hopY=(t0,hgt)=>{if(!t0)return 0;const p=(performance.now()-t0)/480;return p>=1?0:Math.sin(p*Math.PI)*hgt};
+function animLife(t){const W=EX-.5,Z=EZ-.5;
+ CARS.forEach((c,i)=>{const span=c.ax==='x'?W*2:Z*2,u=((c.t+t*c.v*c.dir)%1+1)%1,a=-span/2+u*span;
+  const x=c.ax==='x'?a:c.line+c.lane,z=c.ax==='x'?c.line+c.lane:a,ry=c.ax==='x'?0:Math.PI/2;
+  const h=hopY(c.hop,.7),fx=c.ax==='x'?.56*c.dir:0,fz=c.ax==='x'?0:-.56*c.dir;
+  _q.setFromEuler(_e.set(0,ry,0));carBody.setMatrixAt(i,_m.compose(_p.set(x,.22+h,z),_q,_s.set(1.1,.32,.52)));carTop.setMatrixAt(i,_m.compose(_p.set(x,.48+h,z),_q,_s.set(.6,.24,.46)));carLight.setMatrixAt(i,_m.compose(_p.set(x+fx,.24+h,z+fz),_q,_s.set(c.ax==='x'?.04:.42,.08,c.ax==='x'?.42:.04)))});
+ PEDS.forEach((p,i)=>{const e=BW/2+.2,u=Math.sin(t*p.v+p.ph)*(BW/2-.4),sd=p.side,x=p.x+(sd===0?u:sd===1?e:sd===2?u:-e),z=p.z+(sd===0?e:sd===1?u:sd===2?-e:u),b=Math.abs(Math.sin(t*6+p.ph))*.04+hopY(p.hop,.55);
+  _q.identity();pedBody.setMatrixAt(i,_m.compose(_p.set(x,.36+b,z),_q,_s.set(.11,.42,.11)));pedHead.setMatrixAt(i,_m.compose(_p.set(x,.68+b,z),_q,_s.set(.1,.1,.1)))});
+ carLight.instanceMatrix.needsUpdate=carBody.instanceMatrix.needsUpdate=carTop.instanceMatrix.needsUpdate=pedBody.instanceMatrix.needsUpdate=pedHead.instanceMatrix.needsUpdate=true}
+animLife(0);[carBody,carTop,carLight,pedBody,pedHead].forEach(m=>{m.boundingSphere=new THREE.Sphere(new THREE.Vector3(),40);m.frustumCulled=false}); // ponytail: une sphère qui couvre toute la ville : les objets bougent mais restent dedans
+/* la pièce : un sol, deux murs et des cadres qui montent autour du lieu choisi. Couleurs propres à chaque lieu. */
+const HALF=9,walls=new THREE.Group();world.add(walls);
+const FM=[0,1,2].map(()=>M(C.b,1).clone());
+const ROOMCOL={'site-simple':[C.b,C.c,C.d],'boutique':[C.c,C.b,C.d],'refonte':[C.c,C.d,C.b],'automatisation':[C.b,C.d,C.c],'google-ads':[C.b,C.c,C.b],'social-ads':[C.c,C.c,C.b],'seo':[C.d,C.b,C.c],'maintenance':[C.b,C.b,C.c],'entreprise':[C.b,C.d,C.b]};
+add(walls,B(HALF*2,.08,HALF*2),M(0xFFFFFF),0,.04,0).castShadow=false;
+add(walls,B(HALF*2,7.5,.4),M(0xFAF9FC),0,3.75,-HALF);add(walls,B(.4,7.5,HALF*2),M(0xF3F1F7),-HALF,3.75,0);
+[[-5,3.9,3.8,2.6,0],[1.4,4.6,2.9,3.4,1],[6,3.4,2.4,1.8,2]].forEach(([x,y,w,h,f])=>{add(walls,B(w+.3,h+.3,.1),M(0xFFFFFF),x,y,-HALF+.25);add(walls,B(w,h,.12),FM[f],x,y,-HALF+.27)});
+[[3.9,-3.8,2.9,1],[3.6,2.4,3.4,0]].forEach(([y,z,w,f])=>{add(walls,B(.1,2.6,w+.3),M(0xFFFFFF),-HALF+.25,y,z);add(walls,B(.12,2.3,w),FM[f],-HALF+.27,y,z)});
+add(walls,new THREE.CylinderGeometry(3.8,3.8,.05,48),M(0xE9E6F2),0,.1,0);
+/* les intérieurs : chaque lieu a son mobilier, posé dans la pièce. Il monte avec les murs. */
+const PROPS={},PANIM={};
+const Pm=(g,k,m,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(GEO[k],m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o};
+const Pb=(g,m,x,y,z,w,h,d)=>Pm(g,'box',m,x,y+h/2,z,w,h,d); // y = pied de la boîte
+const grow=(o,base,h)=>{o.scale.y=Math.max(.001,h);o.position.y=base+h/2}; // une boîte qui pousse depuis son pied
+const BLi=M(C.b,1),PKi=M(C.c,1),MIi=M(C.d,1),BLs=M(C.b),PKs=M(C.c),MIs=M(C.d),DARK=M(0x23253C),WOOD=M(0xEADFD0),SCR=M(0xF7F6FB);
+const ROOMS={
+ 'site-simple':g=>{Pb(g,WOOD,4.6,1,-6.2,3.2,.12,1.4);[[3.2,-6.75],[6,-6.75],[3.2,-5.65],[6,-5.65]].forEach(([x,z])=>Pb(g,WHITE,x,0,z,.1,1,.1));
+  Pb(g,WHITE,4.6,1.12,-6.6,.3,.45,.22);Pb(g,WHITE,4.6,1.5,-6.62,2.6,1.7,.1);Pb(g,SCR,4.6,1.6,-6.56,2.4,1.5,.04);
+  const bl=[[0,2.85,2.1,.16,PKs],[-.5,2.3,1.1,.44,BLs],[.55,2.3,.9,.44,MIs],[0,1.95,2.1,.18,GREY],[-.6,1.72,.9,.12,PKs]].map(([x,y,w,h,m])=>{const o=Pb(g,m,4.6+x,y,-6.52,w,h,.03);o.userData.w=w;return o});
+  Pb(g,PKs,4.6,0,-4.9,.9,.55,.9);Pb(g,PKs,4.6,.55,-4.5,.9,.9,.14);
+  Pm(g,'cyl',WHITE,-3,.35,-7.4,.38,.7,.38);Pm(g,'sph',LEAF[0],-3,1.25,-7.4,.7,.8,.7);Pm(g,'sph',LEAF[1],-2.6,1.7,-7.2,.4,.45,.4);
+  return t=>bl.forEach((o,i)=>{const p=((t*.45-i*.12)%1.4+1.4)%1.4;o.scale.x=Math.max(.001,o.userData.w*Math.min(1,p*2.5))})},
+ 'boutique':g=>{[-1.2,5.7].forEach(x=>Pb(g,WHITE,x,0,-8.3,.12,3,.9));[.6,1.4,2.2].forEach((y,r)=>{Pb(g,WHITE,2.25,y,-8.3,7,.08,.9);
+   for(let i=0;i<9;i++)Pb(g,[BLs,PKs,MIs,WHITE][(i+r)%4],-.8+i*.7,y+.08,-8.3,.45,.3+((i*7+r)%3)*.1,.45)});
+  Pb(g,WHITE,5.6,0,-1.8,1.2,1.1,3);Pb(g,PKi,5.6,1.1,-1.8,1.35,.08,3.15);Pb(g,DARK,5.6,1.18,-2.8,.6,.3,.5);Pb(g,BLi,5.45,1.48,-2.8,.06,.4,.45);
+  [[3.6,2.3,PKs],[4.4,2.9,BLs]].forEach(([x,z,m])=>{Pb(g,m,x,0,z,.75,.85,.32);Pm(g,'tor',WHITE,x,1.02,z,.2,.2,.2)});
+  const box=Pb(g,WOOD,5.6,1.18,-.6,.5,.4,.5);
+  return t=>{const p=(t*.35)%1;box.position.z=-.2-p*2.2;box.position.y=1.38+Math.sin(p*Math.PI)*.15}},
+ 'refonte':g=>{[[2.5,-7.5],[5.1,-7.5],[2.5,-6.1],[5.1,-6.1]].forEach(([x,z])=>Pb(g,WHITE,x,0,z,.08,3.8,.08));[1.3,2.6].forEach(y=>Pb(g,WOOD,3.8,y,-6.8,2.9,.08,1.5));
+  Pb(g,GREY,3.8,.2,-8.76,2.8,3.4,.06);const paint=Pb(g,PKi,3.8,.2,-8.7,2.8,.01,.06),roll=Pm(g,'cyl',BLi,3.8,.3,-8.5,.13,1.3,.13,0,0,Math.PI/2);
+  [[1.5,PKs],[2,BLs],[1.75,MIs]].forEach(([x,m],i)=>Pm(g,'cyl',m,x,.28,-5.6+i*.5,.26,.56,.26));
+  Pb(g,WHITE,-3.8,0,-7.6,.1,3.4,.1);Pb(g,WHITE,-2.9,0,-7.6,.1,3.4,.1);for(let y=.5;y<3.3;y+=.55)Pb(g,WHITE,-3.35,y,-7.6,.9,.07,.1);
+  return t=>{const p=(t*.22)%1,h=3.3*Math.min(1,p*1.25);grow(paint,.2,h);roll.position.y=.25+h}},
+ 'automatisation':g=>{Pb(g,WHITE,2,0,-6.6,8.6,.7,1.1);Pb(g,DARK,2,.7,-6.6,8.6,.06,1);[-2.3,6.3].forEach(x=>Pm(g,'cyl',WHITE,x,.62,-6.6,.3,1.1,.3,Math.PI/2));
+  const pk=[0,1,2,3,4].map(i=>Pb(g,[WOOD,PKs,WOOD,MIs,WOOD][i],0,.76,-6.6,.6,.45,.6));
+  const g1=Pm(g,'cyl',BLi,-1.4,2.2,-8.72,.75,.16,.75,Math.PI/2),g2=Pm(g,'cyl',PKi,-.2,1.45,-8.72,.5,.16,.5,Math.PI/2);[g1,g2].forEach(o=>{o.geometry=new THREE.CylinderGeometry(1,1,1,8)});
+  Pm(g,'cyl',WHITE,6.6,.15,-4.2,.5,.3,.5);Pm(g,'cyl',PKi,6.6,1,-4.2,.18,1.4,.18);const arm=new THREE.Group();arm.position.set(6.6,1.75,-4.2);g.add(arm);Pm(arm,'box',BLi,.7,0,0,1.6,.22,.22);Pm(arm,'sph',MIi,1.5,-.1,0,.2,.2,.2);
+  return t=>{pk.forEach((o,i)=>{o.position.x=-2.1+((t*.7+i*1.72)%8.6)});g1.rotation.y=t*.8;g2.rotation.y=-t*1.2;arm.rotation.y=Math.sin(t*.9)*1.1}},
+ 'google-ads':g=>{Pb(g,WHITE,3,.5,-8.72,2.9,2.1,.08);Pb(g,SCR,3,.6,-8.66,2.7,1.9,.04);const bars=[0,1,2,3,4].map(i=>Pb(g,i===4?PKi:BLs,1.95+i*.52,.75,-8.6,.34,.5,.06));
+  Pm(g,'cyl',WHITE,5.4,.5,1.2,.5,1,.5);const ph=Pb(g,DARK,5.4,1,1.2,.48,.9,.1);const ring=Pm(g,'tor',MIi,5.4,1.45,1.3,.5,.5,.5);
+  const pins=[[-3,-6.5],[1,-7.2],[-5.5,-3.4]].map(([x,z])=>{const p=new THREE.Group();p.position.set(x,0,z);g.add(p);Pm(p,'cone',PKi,0,.75,0,.28,.6,.28,Math.PI);Pm(p,'sph',PKi,0,1.15,0,.3,.3,.3);return p});
+  return t=>{bars.forEach((o,i)=>grow(o,.75,(.35+i*.3)*(.55+.45*Math.sin(t*1.3-i*.5)**2)));const r=t%2.2<1;ph.rotation.z=r?Math.sin(t*45)*.07:0;const q=(t*1.6)%1;ring.scale.setScalar(r?.3+q*.9:.001);pins.forEach((p,i)=>p.position.y=.15+Math.sin(t*2+i*2)*.15)}},
+ 'social-ads':g=>{Pm(g,'cyl',WHITE,4.5,1.25,-6,.05,2.5,.05);const rl=Pm(g,'tor',WHITE,4.5,2.7,-6,.75,.75,.75);Pb(g,DARK,4.5,2.35,-5.95,.36,.68,.06);Pb(g,PKi,4.5,2.42,-5.9,.3,.56,.02);
+  Pb(g,PKs,1.6,0,-7.6,2.8,.55,1.1);Pb(g,PKs,1.6,.55,-8.05,2.8,.85,.25);Pb(g,WHITE,.4,.55,-7.6,.3,.35,1.1);Pb(g,WHITE,2.8,.55,-7.6,.3,.35,1.1);
+  const bub=[0,1,2,3,4,5,6].map(i=>Pm(g,'sph',[PKi,BLi,MIi][i%3],0,0,0,.2,.2,.2));
+  return t=>{bub.forEach((o,i)=>{const p=(t*.32+i/7)%1;o.position.set(3.2+Math.sin(t*1.5+i)*.5,1+p*4.2,-6.3+Math.cos(t+i)*.4);o.scale.setScalar(.22*Math.sin(p*Math.PI)+.001)});rl.rotation.z=t*.3}},
+ 'seo':g=>{[[3,.85,WHITE],[4.1,1.3,BLi],[5.2,.6,WHITE]].forEach(([x,h,m])=>Pb(g,m,x,0,-5.6,1.1,h,1.1));const tro=new THREE.Group();tro.position.set(4.1,1.3,-5.6);g.add(tro);Pm(tro,'cyl',MIi,0,.25,0,.12,.5,.12);Pm(tro,'cone',MIi,0,.75,0,.35,.5,.35,Math.PI);Pm(tro,'sph',PKi,0,1.15,0,.14,.14,.14);
+  Pm(g,'cyl',WHITE,-3.6,.7,-6.4,.06,1.4,.06);const tel=Pm(g,'cyl',BLi,-3.4,1.65,-6.6,.2,1.8,.2,0,0,-1.05);
+  const mag=new THREE.Group();mag.position.set(5.6,2.3,1.4);g.add(mag);Pm(mag,'tor',BLi,0,0,0,.5,.5,.5);Pm(mag,'box',WHITE,.5,-.55,0,.14,.8,.14,0,0,.75);
+  return t=>{tro.rotation.y=t;mag.position.y=2.3+Math.sin(t*1.4)*.25;mag.rotation.y=Math.sin(t*.7)*.8;tel.rotation.z=-1.05+Math.sin(t*.5)*.12}},
+ 'maintenance':g=>{Pb(g,DARK,4.5,0,-7.6,1.5,3.1,1);const leds=[];for(let r=0;r<7;r++)for(let c=0;c<3;c++)leds.push(Pb(g,(r+c)%3?MIs:PKs,4.05+c*.35,.35+r*.38,-7.08,.12,.08,.03));
+  Pb(g,BLi,5.2,0,1.2,1.3,.55,.62);Pb(g,BLs,5.2,.55,1.2,1.34,.08,.66);Pm(g,'tor',WHITE,5.2,.82,1.2,.24,.24,.24);
+  const sh=new THREE.Group();sh.position.set(-3,2.4,-7);g.add(sh);Pm(sh,'cyl',BLi,0,0,0,.85,.16,.85,Math.PI/2);Pb(sh,WHITE,0,-.45,.12,.18,.9,.05);Pb(sh,WHITE,0,-.09,.12,.9,.18,.05);
+  return t=>{leds.forEach((o,i)=>o.visible=((t*2.3+i*.37*(i%5+1))%2)<1.3);sh.rotation.y=Math.sin(t*.8)*.6;sh.position.y=2.4+Math.sin(t*1.2)*.2}},
+ 'entreprise':g=>{Pb(g,WHITE,-3,.9,3.3,3.8,.12,1.7);[-4.4,-1.6].forEach(x=>Pb(g,WHITE,x,0,3.3,.15,.9,1.2));
+  [-4.2,-3,-1.8].forEach((x,i)=>[2.1,4.5].forEach((z,j)=>{const m=(i+j)%2?PKs:BLs;Pb(g,m,x,0,z,.6,.55,.6);Pb(g,m,x,.55,z+(j?.27:-.27),.6,.6,.08)}));
+  const gl=Pm(g,'sph',MIi,-3,1.42,3.3,.36,.36,.36);Pm(g,'cyl',WHITE,-3,1.08,3.3,.12,.14,.12);
+  Pb(g,WHITE,-1.6,0,-8.4,2.8,2.6,.7);[.15,.95,1.75].forEach((y,r)=>{for(let i=0;i<8;i++)Pb(g,[BLs,PKs,MIs,WHITE][(i+r)%4],-2.75+i*.32,y,-8.25,.22,.62,.5)});
+  return t=>{gl.rotation.y=t*.6}},
+};
+for(const id in ROOMS){const g=new THREE.Group();g.rotation.y=Math.PI/2;g.scale.setScalar(1.12);walls.add(g); // ponytail: dessiné contre le mur du fond, tourné d'un quart pour tomber dans la partie visible de la pièce
+ PANIM[id]=ROOMS[id](g);PROPS[id]=g}
 
-  // COUNT UP ANIMATION
-  const countEls = document.querySelectorAll('.js-count');
-  const countObs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        const el = e.target as HTMLElement;
-        const target = parseInt(el.dataset.target || '0');
-        let start = 0;
-        const duration = 1400;
-        const startTime = performance.now();
-        const tick = (now: number) => {
-          const progress = Math.min((now - startTime) / duration, 1);
-          const ease = 1 - Math.pow(1 - progress, 3);
-          el.textContent = String(Math.floor(ease * target));
-          if (progress < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-        countObs.unobserve(el);
-      }
-    });
-  }, { threshold: 0.5 });
-  countEls.forEach(el => countObs.observe(el));
+/* la voiture de Ren, garée près du kiosque, et Ren lui-même */
+const renCar=new THREE.Group(),renMan=new THREE.Group();world.add(renCar,renMan);
+Pm(renCar,'box',BLi,0,.32,0,1.3,.36,.66);Pm(renCar,'box',PKi,-.12,.64,0,.72,.3,.56);Pm(renCar,'sph',MIi,-.12,.86,0,.08,.08,.08);
+[[.42,.33],[-.42,.33],[.42,-.33],[-.42,-.33]].forEach(([x,z])=>Pm(renCar,'cyl',DARK,x,.16,z,.16,.1,.16,Math.PI/2));
+[-.18,.18].forEach(z=>Pm(renCar,'box',HEAD,.66,.36,z,.04,.1,.14));
+renCar.position.set(-3.6,0,4.45);
+Pm(renMan,'cyl',BLi,0,.32,0,.15,.5,.15);Pm(renMan,'sph',M(0xF3E3D6),0,.72,0,.14,.14,.14);Pm(renMan,'cyl',PKi,0,.56,0,.17,.08,.17);renMan.visible=false;
+// ponytail: un vrai rendu (ombres comprises) au chargement, tout le mobilier visible, pour que l'entrée ne compile plus rien
+renMan.visible=true;walls.scale.y=.0001;fit();R.render(S,cam);walls.visible=renMan.visible=false;for(const id in PROPS)PROPS[id].visible=false;
+const sinkers=[...blocks,kiosk,renCar],SK=sinkers.map(o=>o.scale.x);
 
-  // HORIZONTAL SCROLL HINT ON WORKS (mobile)
-  const worksGrid = document.querySelector('.works-grid') as HTMLElement;
-  if (worksGrid && window.innerWidth < 480) {
-    worksGrid.style.overflowX = 'auto';
-    worksGrid.style.display = 'flex';
-    worksGrid.style.flexWrap = 'nowrap';
-    document.querySelectorAll('.work-item').forEach(el => {
-      (el as HTMLElement).style.minWidth = '72vw';
-      (el as HTMLElement).style.borderRight = '1px solid var(--border)';
-    });
-  }
+/* ================= CAMÉRA ================= */
+let tx=0,ty=0,px=0,py=0,zoom=1,zoomT=1,focus=new THREE.Vector3(),focusT=new THREE.Vector3(),scrollP=0,sp=0;
+const pan=new THREE.Vector3(),homeOff=mobile?new THREE.Vector3(1,4.2,1):new THREE.Vector3(-7.4,.6,4.6);
+const roomOff=mobile?new THREE.Vector3(0,4.6,0):new THREE.Vector3(-10.5,2.8,4.8),ROOMZ=mobile?1.16:1.2;
+const PANX=(EX-3)*(mobile?.8:1),PANZ=(EZ-3)*(mobile?.8:1),clampZ=z=>Math.min(2.6,Math.max(Math.min(.72,HOMEZ),z));let HOMEZ=1;
+focus.copy(homeOff);focusT.copy(homeOff);
+addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma!=null){tx=e.gamma/60;ty=(e.beta-45)/90}});
+
+/* ================= TRANSITIONS (une seule horloge, celle de la boucle) ================= */
+const TW=[],ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=t=>t<0?0:t>1?1:t;
+const tween=(ms,fn)=>new Promise(r=>{if(still){fn(1);return r()}TW.push({t0:performance.now(),ms,fn,r})});
+/* ci = lieu choisi, -1 = la ville. Chaque objet part de là où il est : on peut interrompre à tout moment. */
+function layout(ci){TW.length=0;const into=ci>=0,c0=into?spots[ci].position.clone():new THREE.Vector3();
+ if(into){const cc=ROOMCOL[NEEDS[ci].id];FM.forEach((m,i)=>m.color.setHex(cc[i]));for(const id in PROPS)PROPS[id].visible=id===NEEDS[ci].id}
+ const from=spots.map(o=>({p:o.position.clone(),s:o.scale.x})),sf=sinkers.map(o=>o.scale.x),st=streets.scale.y,ws=walls.scale.y;
+ const to=spots.map((o,k)=>({p:into&&k===ci?new THREE.Vector3():HOME[k].clone(),s:into?(k===ci?1.8:.001):1.3}));
+ const far=o=>into?Math.min(1,o.position.distanceTo(c0)/28):0;const fS=spots.map(far),fK=sinkers.map(far);
+ walls.visible=streets.visible=true;spots.forEach(o=>o.visible=true);sinkers.forEach(o=>o.visible=true);life.visible=false;
+ return tween(into?1500:1200,p=>{
+  spots.forEach((o,k)=>{const d=into?(k===ci?.05:.04+fS[k]*.3):.25,e=ez(cl((p-d)/.62));
+   o.position.lerpVectors(from[k].p,to[k].p,e);if(!into||k!==ci)o.position.y+=Math.sin(e*Math.PI)*(into?-.8:.6);
+   const sc=from[k].s+(to[k].s-from[k].s)*e;o.scale.setScalar(sc);o.visible=sc>.01});
+  sinkers.forEach((o,k)=>{const d=into?.02+fK[k]*.3:.15+(1-fK[k])*.1,e=ez(cl((p-d)/.62)),sc=sf[k]+((into?.001:SK[k])-sf[k])*e;o.scale.setScalar(sc);o.position.y=into?-e*1.5:-(1-e)*1.5*(1-sf[k]/SK[k]);o.visible=sc>.01});
+  const es=ez(cl(into?p/.5:(p-.3)/.6));streets.scale.y=Math.max(.001,st+((into?.001:1)-st)*es);streets.visible=streets.scale.y>.01;
+  const ew=ez(cl(into?(p-.4)/.6:p/.45));walls.scale.y=Math.max(.0001,ws+((into?1:.0001)-ws)*ew);walls.visible=walls.scale.y>.01;
+ }).then(()=>{if(!into)life.visible=true})}
+
+/* ================= ÉTIQUETTES, CLAVIER, FEUILLE MOBILE ================= */
+const tagBox=document.getElementById('tags');
+const tags=NEEDS.map((n,i)=>{const a=document.createElement('a');a.href='#'+n.id;a.innerHTML=`<i>0${i+1}</i><span>${n.n}</span><b>${n.price}</b>`;tagBox.appendChild(a);a.onpointerenter=()=>sel(i);return a});
+const signTag=document.createElement('a');signTag.href='#guide';signTag.innerHTML='<i>?</i><span>Je ne sais pas</span><b>le kiosque du guide</b>';tagBox.appendChild(signTag);
+signTag.onclick=e=>{e.preventDefault();openGuide()};
+document.getElementById('kbd').innerHTML=NEEDS.map(n=>`<a href="#${n.id}">${n.n}, ${n.price}</a>`).join('')+'<a href="#guide">Je ne sais pas : ouvrir le guide</a>';
+const sheet=document.getElementById('sheet');
+function drawSheet(){const n=NEEDS[cur];sheet.innerHTML=`<div class="cur"><i>0${cur+1}</i><b>${n.n}</b><small>${n.price}</small><a class="btn" href="#${n.id}">Entrer</a></div>
+ <button class="all">${sheet.classList.contains('open')?'Masquer':'Voir les 9 lieux et « je ne sais pas »'}</button>
+ <div class="grid">${NEEDS.map((m,i)=>`<button data-i="${i}">0${i+1} ${m.n}<small>${m.price}</small></button>`).join('')}<button data-g>? Je ne sais pas<small>le guide vous oriente</small></button></div>`;
+ sheet.querySelector('.all').onclick=()=>{sheet.classList.toggle('open');drawSheet()};
+ sheet.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{if(b.dataset.g!==undefined)return openGuide();sel(+b.dataset.i);sheet.classList.remove('open');drawSheet()})}
+let cur=0;function sel(i){if(i!==cur&&typeof sfx!=='undefined')sfx.tick();cur=i;tags.forEach((t,k)=>t.classList.toggle('on',k===i));drawSheet()}
+sel(0);
+const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+const toRay=(x,y)=>{v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,cam)};
+function pick(x,y){toRay(x,y);const h=ray.intersectObjects([...spots,kiosk],true)[0];if(!h)return -1;let o=h.object;while(o.parent&&!spots.includes(o)&&o!==kiosk)o=o.parent;return o===kiosk?9:spots.indexOf(o)}
+const ground=(x,y)=>{toRay(x,y);return ray.ray.intersectPlane(plane,new THREE.Vector3())||new THREE.Vector3()};
+/* navigation : glisser pour se déplacer, molette ou pincer pour zoomer. Un geste de plus de 6 px n'est pas un clic. */
+const ptr=new Map();let moved=0,pinch0=0,zoom0=1;
+cv.addEventListener('pointerdown',e=>{if(trip){skipTrip();return}if(inside)return;cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptr.size===1)moved=0;
+ if(ptr.size===2){const [a,b]=[...ptr.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)||1;zoom0=zoomT;moved=99}});
+cv.addEventListener('pointermove',e=>{if(inside||trip)return;const q=ptr.get(e.pointerId);
+ if(!q){const i=pick(e.clientX,e.clientY);cv.style.cursor=i<0?'grab':'pointer';if(i>=0&&i<9)sel(i);return}
+ const dx=e.clientX-q.x,dy=e.clientY-q.y;moved+=Math.hypot(dx,dy);
+ if(ptr.size===2){q.x=e.clientX;q.y=e.clientY;const [a,b]=[...ptr.values()];zoomT=clampZ(zoom0*Math.hypot(a.x-b.x,a.y-b.y)/pinch0);return}
+ if(moved<6)return;cv.style.cursor='grabbing';
+ const d=ground(q.x,q.y).sub(ground(e.clientX,e.clientY));d.y=0;q.x=e.clientX;q.y=e.clientY; // caméra orthographique : le décalage écran → sol est le même partout
+ pan.add(d);pan.x=Math.max(-PANX,Math.min(PANX,pan.x));pan.z=Math.max(-PANZ,Math.min(PANZ,pan.z));focus.copy(homeOff).add(pan)});
+const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);cv.style.cursor='';
+ if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside){const i=pick(e.clientX,e.clientY);if(i===9)openGuide();else if(i>=0)location.hash=NEEDS[i].id;else poke(e.clientX,e.clientY)}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{if(inside||trip)return;e.preventDefault();zoomT=clampZ(zoomT*Math.exp(-e.deltaY*.0015))},{passive:false});
+
+/* ================= ENTRER / SORTIR ================= */
+let inside=null,gen=0;const later=(ms,f)=>{const g=++gen;setTimeout(()=>g===gen&&f(),still?0:ms)};
+const insideEl=document.getElementById('inside');
+insideEl.addEventListener('scroll',()=>{const m=insideEl.scrollHeight-insideEl.clientHeight;scrollP=m>0?insideEl.scrollTop/m:0},{passive:true});
+function enter(id){const i=NEEDS.findIndex(n=>n.id===id);if(i<0)return leave();if(inside===id)return;
+ if(!inside&&canTrip&&!still){if(trip&&trip.i===i)return;endTrip(false);drive(i).then(ok=>ok&&location.hash.slice(1)===id&&goIn(id,i));return}
+ goIn(id,i)}
+function goIn(id,i){const first=!inside;sfx.in();inside=id;sel(i);insideEl.classList.remove('show');
+ document.body.classList.add('inside');
+ // ponytail: le HTML de la pièce arrive quand la caméra est posée : son premier rendu ne coupe pas le mouvement
+ clearTimeout(enter.t);enter.t=setTimeout(()=>{if(inside!==id)return;renderRoom(NEEDS[i]);insideEl.scrollTop=0;scrollP=0;insideEl.classList.add('show')},still?0:first?1050:350);
+ layout(i);
+ if(first){const p=new THREE.Vector3();spots[i].getWorldPosition(p);p.y+=1.4;focusT.copy(p);zoomT=TRIPZ}
+ later(first?520:0,()=>{focusT.copy(roomOff);zoomT=ROOMZ});
+ guideSay(`Vous êtes dans « ${NEEDS[i].n} ». Je peux vous expliquer une étape ou vous aider à remplir le brief.`,true)}
+function leave(){endTrip(false);if(!inside)return;inside=null;clearTimeout(enter.t);insideEl.classList.remove('show');document.body.classList.remove('inside');++gen;
+ layout(-1);zoomT=HOMEZ;sfx.out()}
+const route=()=>{const h=location.hash.slice(1);if(h==='guide'){openGuide();return}h?enter(h):leave()};
+addEventListener('hashchange',route);
+document.getElementById('back').onclick=()=>{location.hash=''};
+
+function renderRoom(n){document.getElementById('crumb-cur').textContent=n.n;
+ const box=(k,t,body)=>`<section class="board"><div class="t" data-n="${k}">${t}</div>${body}</section>`;
+ let combien;
+ if(n.tiers)combien=`<div class="tiers">${n.tiers.map((t,i)=>`<div class="tier${i===0?' top':''}"><b>${t[0]}</b><span>${t[1]}</span><em>${t[2]}</em></div>`).join('')}</div><p class="note">Délai : ${n.delai}. Tout ce qui dépasse le périmètre écrit devient une option, annoncée avant.</p>`;
+ else combien=`<div class="price d">${n.price}</div>${n.garantie?`<p class="note" style="color:var(--fg);font-weight:600">${n.garantie}</p>`:''}${n.options?`<ul>${n.options.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}<p class="note">Délai : ${n.delai||'donné avec le devis'}.${n.credit?' '+n.credit:''}</p>`;
+ const sim=n.sim?box('04','Simulez votre budget',simHTML(n.sim)):'';
+ document.getElementById('inside').innerHTML=`<div class="room-head"><div class="k">${ICON[n.id]} · ${n.n}</div><h2 class="d">${n.lieu}</h2><p>${n.line}. Lisez les tableaux, puis dites-moi où vous en êtes : je reviens vers vous avec une réponse précise.</p><div class="scroll">Faites défiler, la pièce tourne avec vous</div></div>
+ <div class="boards${n.sim?' four':''}">
+  ${box('01','Ce qu\'on fait ensemble',`<h3 class="d">${n.n}</h3><ul>${n.ensemble.map(x=>`<li>${x}</li>`).join('')}</ul>`)}
+  ${box('02','Combien, en combien de temps',combien)}
+  ${box('03','Et ensuite',`<ol class="steps">${n.ensuite.map(x=>`<li>${x}</li>`).join('')}</ol><div class="cta"><button class="btn" onclick="brief('${n.id}')">Commencer mon brief →</button><button class="btn ghost" onclick="location.hash=''">Revenir dans la ville</button></div>`)}
+  ${sim}
+ </div>`;
+ if(n.sim)bindSim(n.sim);tilt()}
+
+/* simulateur. Google : la garantie (10 appels pour 400 €, 40 € l'appel au plus).
+   Réseaux sociaux : fourchette marché 2026 pour les services locaux, 4 à 20 € par contact (blogs d'agences, pas une promesse). */
+const SOC=[4,20];
+function simHTML(k){const g=k==='google',b0=g?400:300;return `<div class="sim"><label>Budget publicitaire mensuel <span id="bv">${b0} €</span></label><input id="bud" type="range" min="${g?400:150}" max="3000" step="50" value="${b0}" aria-label="Budget mensuel">
+ <div class="out"><div><small>${g?'Appels visés':'Contacts possibles'}</small><strong id="r1">${g?'10':''}</strong></div><div><small>${g?'Coût par appel, au plus':'Coût par contact'}</small><strong id="r2">${g?'40 €':SOC[0]+' à '+SOC[1]+' €'}</strong></div></div>
+ <p class="note">${g?'Repère : la garantie de lancement, 10 appels pour 400 € investis. Au-delà, estimation proportionnelle, confirmée pendant l\'audit.':'Fourchette observée sur le marché pour les services locaux, pas une garantie : votre secteur et votre ville la déplacent. On la précise pendant l\'audit, avant de dépenser un euro.'}</p></div>`}
+function bindSim(k){const r=document.getElementById('bud'),up=()=>{const b=+r.value;document.getElementById('bv').textContent=b.toLocaleString('fr-FR')+' €';
+ document.getElementById('r1').textContent=k==='google'?(b===400?'10':'≈ '+Math.floor(b/40)):Math.floor(b/SOC[1])+' à '+Math.floor(b/SOC[0])};r.oninput=up;up()}
+function tilt(){if(still||mobile)return;document.querySelectorAll('.board').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*6}deg) translateZ(8px)`};c.onpointerleave=()=>{c.style.transform=''}})}
+
+/* ================= GUIDE (scénarisé, jamais de prix hors grille) ================= */
+document.getElementById('gname').textContent=GUIDE;
+const log=document.getElementById('log'),ch=document.getElementById('choices');
+const say=(t,me)=>{const d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;log.appendChild(d);log.scrollTop=1e5};
+function ask(t,opts){say(t);ch.innerHTML='';gin.hidden=true;opts.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{say(l,1);f()};ch.appendChild(b)})}
+const go=id=>{say('Je vous y emmène.');setTimeout(()=>{location.hash=id;ask('Lisez les tableaux à votre rythme. On commence votre brief ? Quelques questions, et votre devis est déjà préparé.',[['Oui, on commence',()=>brief(id)],['Je regarde d\'abord',()=>{say('D\'accord. Je suis là, en bas à droite.');if(mobile)setTimeout(closeGuide,900)}]])},500)};
+function start(){log.innerHTML='';gin.hidden=true;ask('Bonjour. Je vous pose deux questions et je vous emmène au bon endroit. Vous avez déjà un site ?',[
+ ['Oui',()=>ask('Qu\'est-ce qui vous manque le plus aujourd\'hui ?',[['Il ne me ressemble plus',()=>go('refonte')],['Personne ne me trouve',()=>go('seo')],['Je veux plus d\'appels',()=>go('google-ads')],['Il faut l\'entretenir',()=>go('maintenance')]])],
+ ['Non',()=>ask('Vous voulez surtout…',[['Être trouvé et contacté',()=>go('site-simple')],['Vendre en ligne',()=>go('boutique')],['Avoir des clients vite',()=>go('google-ads')],['Gagner du temps',()=>go('automatisation')]])],
+ ['C\'est pour une entreprise de plus de 50 personnes',()=>go('entreprise')]])}
+/* ================= BRIEF : le guide pose les questions du lieu, le devis se prépare ================= */
+// [clé, question, choix | type de saisie]. Les réponses alimentent devis.html.
+const Q_BRIEF={
+ 'site-simple':[['formule','Quelle formule vous parle ?',['Entrée, 490 €','Standard, 790 €','Premium, 1 290 €','Je ne sais pas encore']],['contenus','Vous avez déjà vos textes et vos photos ?',['Oui','Une partie','Non']]],
+ 'boutique':[['produits','Combien de produits au départ ?',['Moins de 20','20 à 100','Plus de 100']],['contenus','Vos photos produits sont prêtes ?',['Oui','Une partie','Non']]],
+ 'refonte':[['site','Quelle est l\'adresse de votre site actuel ?','url'],['probleme','Qu\'est-ce qui vous gêne le plus ?',['Il fait daté','Il ne m\'apporte pas de clients','Je ne peux pas le modifier','Tout ça']]],
+ 'automatisation':[['tache','Quelle tâche vous prend le plus de temps ?','text'],['outils','Avec quels outils ? (Gmail, agenda, tableur…)','text']],
+ 'google-ads':[['compte','Vous avez déjà un compte Google Ads ?',['Non, c\'est nouveau','Oui']],['budget','Quel budget publicitaire par mois ?',['400 €','400 à 1 000 €','Plus de 1 000 €','Je ne sais pas']],['zone','Dans quelle zone voulez-vous des clients ?','text']],
+ 'social-ads':[['reseau','Où est votre clientèle ?',['Instagram','Facebook','Les deux','Je ne sais pas']],['budget','Quel budget publicitaire par mois ?',['Moins de 300 €','300 à 1 000 €','Plus de 1 000 €','Je ne sais pas']]],
+ 'seo':[['site','Quelle est l\'adresse de votre site ?','url'],['zone','Vous cherchez des clients où ?','text']],
+ 'maintenance':[['site','Quelle est l\'adresse de votre site ?','url'],['techno','Il est fait avec quoi ?',['WordPress','Shopify','Autre','Je ne sais pas']]],
+ 'entreprise':[['taille','Combien de personnes dans l\'entreprise ?',['50 à 250','Plus de 250']],['besoin','Décrivez le projet en quelques mots.','text']],
+};
+const gin=document.getElementById('gin'),gtxt=document.getElementById('gtxt');
+function input(t,type,cb,skip){say(t);ch.innerHTML='';gin.hidden=false;gtxt.type=type==='url'?'text':type;gtxt.value='';
+ gtxt.inputMode=type==='url'?'url':type==='tel'?'tel':type==='email'?'email':'text';
+ gtxt.autocomplete={email:'email',tel:'tel',name:'name'}[type]||'off';gtxt.focus({preventScroll:true});
+ if(skip){const b=document.createElement('button');b.textContent=skip;b.onclick=()=>{gin.hidden=true;say(skip,1);cb('')};ch.appendChild(b)}
+ gin.onsubmit=e=>{e.preventDefault();const v=gtxt.value.trim();if(!v||(type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)))return gtxt.focus();gin.hidden=true;say(v,1);cb(v)}}
+const choose=(t,opts,cb)=>ask(t,opts.map(o=>[o,()=>cb(o)]));
+function brief(id){openGuide();const n=NEEDS.find(x=>x.id===id),b={need:id,needName:n.n,price:n.price,answers:{},contact:{},date:new Date().toISOString()};
+ const qs=[...Q_BRIEF[id],['activite','Votre activité, en une phrase ?','text']];let k=0;
+ say(`Brief « ${n.n} ». ${qs.length+3} questions courtes, environ deux minutes.`);
+ const next=()=>{if(k<qs.length){const [key,t,o]=qs[k++],cb=v=>{b.answers[key]={q:t,v};next()};return Array.isArray(o)?choose(t,o,cb):input(t,o,cb)}contact()};
+ const contact=()=>input('Merci. Comment vous appelez-vous ?','name',v=>{b.contact.nom=v;
+  input('Votre e-mail, pour recevoir le devis ?','email',v=>{b.contact.email=v;
+   input('Un téléphone, si vous préférez être appelé ?','tel',v=>{b.contact.tel=v;
+    ask('Vos réponses servent uniquement à préparer votre devis et à vous recontacter. Elles ne sont ni revendues ni partagées. Vous pouvez demander leur suppression à tout moment.',[
+     ['J\'accepte, envoyer mon brief',()=>done()],['Non merci',()=>{say('Pas de souci, rien n\'est enregistré. Vous pouvez aussi m\'écrire directement.');ch.innerHTML=''}]])},'Passer')})});
+ const done=()=>{const all=JSON.parse(localStorage.getItem('sirven-briefs')||'[]');b.ref='B'+Date.now().toString(36).toUpperCase();all.push(b);localStorage.setItem('sirven-briefs',JSON.stringify(all));
+  ch.innerHTML='';say(`C\'est noté, ${b.contact.nom.split(' ')[0]}. Votre brief ${b.ref} est arrivé : je reviens vers vous avec un devis précis.`)}; // ponytail: stocké dans le navigateur, l'envoi réel (n8n, e-mail…) se branche ici dans done()
+ next()}
+window.brief=brief;
+function guideSay(t,quiet){if(!document.body.classList.contains('guide-open')&&quiet)return;say(t)}
+function openGuide(){document.body.classList.add('guide-open');if(!log.children.length)start();if(location.hash==='#guide')history.replaceState(null,'',inside?'#'+inside:location.pathname+location.search)}
+function closeGuide(){document.body.classList.remove('guide-open')}
+document.getElementById('guide-btn').onclick=openGuide;document.getElementById('gclose').onclick=closeGuide;
+
+/* ================= LE TRAJET : Ren vous conduit jusqu'à la porte ================= */
+let trip=null,canTrip=false;const TRIPZ=mobile?2.5:2.2,V3=THREE.Vector3,tripEl=document.getElementById('trip');
+// itinéraire dans la grille des rues : on longe sa rue, on prend la rue verticale la plus directe, on longe la rue d'arrivée. Coins arrondis.
+function itin(P,T){const w=[P.clone()];
+ if(Math.abs(P.z-T.z)>.1){const X=RXs.reduce((a,x)=>{const c=v=>Math.abs(P.x-v)+Math.abs(v-T.x)+.01*Math.abs(P.x-v);return c(x)<c(a)?x:a});w.push(new V3(X,0,P.z),new V3(X,0,T.z))}
+ w.push(T.clone());const W=w.filter((p,i)=>!i||p.distanceTo(w[i-1])>.05),pts=[W[0]];
+ for(let i=1;i<W.length-1;i++){const a=W[i-1],b=W[i],c=W[i+1],r=Math.min(1.6,a.distanceTo(b)/2,b.distanceTo(c)/2),p0=b.clone().addScaledVector(a.clone().sub(b).normalize(),r),p1=b.clone().addScaledVector(c.clone().sub(b).normalize(),r);
+  for(let k=0;k<=8;k++){const s=k/8;pts.push(new V3().addScaledVector(p0,(1-s)*(1-s)).addScaledVector(b,2*s*(1-s)).addScaledVector(p1,s*s))}}
+ if(W.length>1)pts.push(W[W.length-1]);const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+pts[i].distanceTo(pts[i-1]));return{pts,cum,len:cum[cum.length-1]}}
+function drive(i){const h=HOME[i],T=new V3(h.x,0,h.z+3.75),it=itin(renCar.position,T);
+ document.body.classList.add('trip');tripEl.querySelector('b').textContent=`${GUIDE} vous conduit : ${NEEDS[i].n}`;sfx.engine(1);
+ return new Promise(res=>{trip={i,...it,t0:performance.now(),ms:still?0:Math.min(3400,Math.max(1300,900+it.len*70)),ph:'drive',ry:renCar.rotation.y,door:new V3(h.x,0,h.z+1.5),res}})}
+function endTrip(ok){if(!trip)return;const r=trip.res;if(ok){const e=trip.pts[trip.pts.length-1];renCar.position.copy(e)}
+ trip=null;renMan.visible=false;document.body.classList.remove('trip');sfx.engine(0);r(ok)}
+const skipTrip=()=>{if(trip){if(trip.ph==='drive'){const e=trip.pts[trip.pts.length-1];renCar.position.copy(e)}endTrip(true)}};
+addEventListener('keydown',e=>{if(trip&&(e.key==='Escape'||e.key===' '||e.key==='Enter')){e.preventDefault();skipTrip()}});
+const ss=p=>(1-Math.cos(Math.PI*p))/2,wrapA=a=>Math.atan2(Math.sin(a),Math.cos(a));
+function stepTrip(now,dt){const T=trip,e=(now-T.t0)/(T.ms||1);
+ if(T.ph==='drive'){const p=cl(e),s=ss(p)*T.len;let i=1;while(i<T.cum.length-1&&T.cum[i]<s)i++;
+  const a=T.pts[i-1]||T.pts[0],b=T.pts[i]||a,f=(s-T.cum[i-1])/((T.cum[i]-T.cum[i-1])||1);if(b!==a){renCar.position.lerpVectors(a,b,cl(f));T.ry=Math.atan2(-(b.z-a.z),b.x-a.x)}
+  sfx.rev(Math.sin(p*Math.PI));
+  if(p>=1){T.ph='walk';T.t0=now;renMan.position.copy(renCar.position).add(new V3(0,0,-.55));renMan.scale.setScalar(1);renMan.visible=true;sfx.engine(0)}}
+ else{const p=cl((now-T.t0)/900),w=cl(p/.72);renMan.position.lerpVectors(renCar.position.clone().add(new V3(0,0,-.55)),T.door,ss(w));renMan.position.y=Math.abs(Math.sin(w*Math.PI*5))*.08;
+  renMan.scale.setScalar(p<.72?1:Math.max(.001,1-(p-.72)/.28));if(p>=1){sfx.door();endTrip(true);return}}
+ renCar.rotation.y+=wrapA(T.ry-renCar.rotation.y)*Math.min(1,dt*9);
+ (T.ph==='walk'?renMan:renCar).getWorldPosition(focusT);focusT.y+=.4;zoomT=TRIPZ}
+
+/* ================= LA NUIT ================= */
+const DAYC=new THREE.Color(0xF4F2EE),NIGHTC=new THREE.Color(0x15172E),_c=new THREE.Color();let night=0,nightT=0;
+function applyNight(v){S.background.lerpColors(DAYC,NIGHTC,v);S.fog.color.copy(S.background);hemi.intensity=1.1-.72*v;hemi.color.setHex(0xffffff).lerp(_c.setHex(0x8C9BFF),v);hemi.groundColor.setHex(0xE4E1EA).lerp(_c.setHex(0x2A2D55),v);
+ sun.intensity=2-1.45*v;sun.color.setHex(0xffffff).lerp(_c.setHex(0xA9B8FF),v);GLASS.emissive.setHex(0xFFC36A).multiplyScalar(v*1.15);LAMP.emissive.setHex(0xFFD9A0).multiplyScalar(v*2.4);HEAD.color.setHex(0xFFF1C4).multiplyScalar(1+v*.6)}
+const nb=document.getElementById('b-night');
+function setNight(on){nightT=on?1:0;document.body.classList.toggle('night',on);nb.setAttribute('aria-pressed',on);try{localStorage.setItem('sirven-nuit',on?'1':'0')}catch(e){}}
+nb.onclick=()=>{setNight(!nightT);sfx.pop()};
+{const st=localStorage.getItem('sirven-nuit'),h=new Date().getHours();setNight(st?st==='1':h>=20||h<7);night=nightT;applyNight(night)} // par défaut : la nuit tombe sur la ville le soir
+
+/* ================= LE SON : tout est synthétisé, rien à télécharger. Coupé par défaut. ================= */
+const SND={on:localStorage.getItem('sirven-son')==='1'};
+function actx(){if(SND.c)return SND.c;const c=SND.c=new (window.AudioContext||window.webkitAudioContext)();SND.out=c.createGain();SND.out.gain.value=0;SND.out.connect(c.destination);
+ const buf=c.createBuffer(1,c.sampleRate*3,c.sampleRate),d=buf.getChannelData(0);let b=0;for(let i=0;i<d.length;i++){b=.985*b+.015*(Math.random()*2-1);d[i]=b*4}
+ const n=c.createBufferSource();n.buffer=buf;n.loop=true;const lf=c.createBiquadFilter();lf.type='lowpass';lf.frequency.value=420;const ng=c.createGain();ng.gain.value=.09;n.connect(lf).connect(ng).connect(SND.out);n.start(); // la rumeur de la ville
+ SND.eo=c.createOscillator();SND.eo.type='sawtooth';SND.eo.frequency.value=48;const ef=c.createBiquadFilter();ef.type='lowpass';ef.frequency.value=260;SND.eg=c.createGain();SND.eg.gain.value=0;SND.eo.connect(ef).connect(SND.eg).connect(SND.out);SND.eo.start();
+ SND.nb=buf;return c}
+function tone(f,dur=.25,type='sine',vol=.12,f2,delay=0){if(!SND.on||!SND.c)return;const c=SND.c,o=c.createOscillator(),g=c.createGain(),t=c.currentTime+delay;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(SND.out);o.start(t);o.stop(t+dur+.05)}
+function swoosh(up){if(!SND.on||!SND.c)return;const c=SND.c,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain(),t=c.currentTime;n.buffer=SND.nb;f.type='bandpass';f.Q.value=1.2;
+ f.frequency.setValueAtTime(up?300:1800,t);f.frequency.exponentialRampToValueAtTime(up?1800:300,t+.8);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+.9);n.connect(f).connect(g).connect(SND.out);n.start(t);n.stop(t+1)}
+const sfx={pop:()=>tone(620,.14,'sine',.1,930),tick:()=>tone(1320,.05,'sine',.025),honk:()=>{tone(392,.16,'square',.035);tone(392,.2,'square',.035,0,.2)},
+ door:()=>{tone(784,.7,'sine',.09);tone(1175,.9,'sine',.07,0,.13)},in:()=>swoosh(1),out:()=>swoosh(0),
+ engine:on=>{if(SND.c&&SND.eg)SND.eg.gain.setTargetAtTime(on&&SND.on?.05:0,SND.c.currentTime,.15)},rev:v=>{if(SND.c&&SND.eo)SND.eo.frequency.setTargetAtTime(48+v*38,SND.c.currentTime,.05)}};
+const sb=document.getElementById('b-sound');sb.setAttribute('aria-pressed',SND.on);
+sb.onclick=()=>{SND.on=!SND.on;try{localStorage.setItem('sirven-son',SND.on?'1':'0')}catch(e){}sb.setAttribute('aria-pressed',SND.on);const c=actx();c.resume();SND.out.gain.setTargetAtTime(SND.on?1:0,c.currentTime,.25);sfx.pop()};
+addEventListener('pointerdown',()=>{if(SND.on){const c=actx();c.resume();SND.out.gain.setTargetAtTime(1,c.currentTime,.4)}},{once:true}); // le navigateur n'autorise le son qu'après un premier geste
+
+/* ================= LES DÉTAILS QUI RÉAGISSENT : arbres, fontaine, voitures, passants ================= */
+const BOUNCE=[];
+function poke(x,y){toRay(x,y);for(const h of ray.intersectObjects([life,...blocks],true)){const o=h.object,id=h.instanceId;if(id==null)continue;
+  if(o===carBody||o===carTop||o===carLight){CARS[id].hop=performance.now();sfx.honk();return}
+  if(o===pedBody||o===pedHead){PEDS[id].hop=performance.now();sfx.pop();return}
+  if(o.geometry===GEO.sph||o.geometry===GEO.cone){if(!BOUNCE.some(b=>b.o===o&&b.id===id)){const m=new THREE.Matrix4();o.getMatrixAt(id,m);BOUNCE.push({o,id,m,t0:performance.now()})}sfx.pop();return}
+  if(o.castShadow)return}} // une maison arrête le rayon
+function stepBounce(now){for(let i=BOUNCE.length;i--;){const b=BOUNCE[i],p=(now-b.t0)/750,g=b.o.geometry;g.boundingBox||g.computeBoundingBox();b.m.decompose(_p,_q,_s);
+ const bot=_p.y+g.boundingBox.min.y*_s.y,w=p>=1?0:Math.sin(p*Math.PI*3)*(1-p)*.4;_s.y*=1+w;_s.x*=1-w*.45;_s.z*=1-w*.45;_p.y=bot-g.boundingBox.min.y*_s.y;
+ b.o.setMatrixAt(b.id,_m.compose(_p,_q,_s));b.o.instanceMatrix.needsUpdate=true;if(p>=1)BOUNCE.splice(i,1)}}
+
+/* ================= BOUCLE ================= */
+const tmp=new THREE.Vector3(),clock=new THREE.Clock();let last=performance.now();
+function frame(now){now=now||performance.now();const dt=Math.min(.05,(now-last)/1000);last=now;const t=clock.getElapsedTime()+(SHOT?2:0);
+ for(let i=TW.length;i--;){const w=TW[i],p=cl((now-w.t0)/w.ms);w.fn(p);if(p>=1){TW.splice(i,1);w.r()}}
+ const k=1-Math.pow(.0009,dt); // amorti indépendant de la fréquence d'affichage (60 ou 120 Hz)
+ if(trip)stepTrip(now,dt);else if(!inside)focusT.copy(homeOff).add(pan);
+ if(Math.abs(nightT-night)>.002){night+=(nightT-night)*Math.min(1,dt*2.2);applyNight(night)}
+ if(BOUNCE.length)stepBounce(now);
+ px+=(tx-px)*k*.6;py+=(ty-py)*k*.6;focus.lerp(focusT,k*.55);zoom+=(zoomT-zoom)*k*.55;sp+=(scrollP-sp)*k;
+ const ang=Math.PI/4+px*(inside?.22:.3)+(inside?sp*.55:0);
+ cam.position.set(Math.sin(ang)*30,19-py*4-(inside?sp*3:0),Math.cos(ang)*30).add(focus);tmp.copy(focus);if(inside)tmp.y-=sp*1.5;cam.lookAt(tmp);
+ cam.zoom=zoom;cam.updateProjectionMatrix();
+ sun.position.copy(focus).add(SUN);sun.target.position.copy(focus);sun.target.updateMatrixWorld();
+ if(!inside&&!TW.length&&!still)spots.forEach((o,i)=>{o.position.y+=((i===cur?.3:0)-o.position.y)*k*.7});
+ if(!still){spin.forEach((o,i)=>o.rotation.z=t*.8+i);if(life.visible)animLife(t);if(inside&&walls.visible)PANIM[inside]?.(t)}
+ if(!fitted)fitHome();
+ R.render(S,cam);
+ if(!inside&&!TW.length&&!trip){[...spots,kiosk].forEach((o,i)=>{tmp.set(0,i<9?anch[i]:3,0);o.localToWorld(tmp);tmp.project(cam);const el=i<9?tags[i]:signTag,sx=(tmp.x*.5+.5)*innerWidth,sy=(-tmp.y*.5+.5)*innerHeight,off=Math.abs(tmp.x)>1.02||Math.abs(tmp.y)>1.02||(!mobile&&sx<640&&sy<640)||(mobile&&sy<250); // pas d'étiquette derrière le titre
+  el.style.visibility=off?'hidden':'';if(!off)el.style.transform=`translate3d(${((tmp.x*.5+.5)*innerWidth).toFixed(1)}px,${((-tmp.y*.5+.5)*innerHeight-8).toFixed(1)}px,0) translate(-50%,-100%)`})}
+ requestAnimationFrame(frame)}
+// mobile : on cadre la ville pour que les 9 lieux et le kiosque tiennent entre le titre et la feuille du bas
+let fitted=!mobile; // ordinateur : on garde le cadrage large, le 01 se rejoint en glissant
+function fitHome(){fitted=true;cam.updateMatrixWorld();const P=[...spots,kiosk].map((o,i)=>{const v=new THREE.Vector3(0,i<9?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
+ const xs=P.map(v=>v.x),ys=P.map(v=>v.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const top=mobile?1-2*(262+34)/innerHeight:1-2*150/innerHeight,bot=-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z=Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1);
+ const hw=(cam.right-cam.left)/2/z,hh=(cam.top-cam.bottom)/2/z,r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);
+ homeOff.addScaledVector(r,((x0+x1)/2*z-(L+Rr)/2)*hw).addScaledVector(u,((y0+y1)/2*z-(top+bot)/2)*hh);focus.copy(homeOff);focusT.copy(homeOff);zoom=zoomT=HOMEZ=z;cam.zoom=z;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(focus);cam.lookAt(focus)}
+frame();
+// les pièces utilisent des graisses et caractères absents de l'île : on les charge d'avance (latin + latin étendu), sinon la police arrive pendant l'entrée et tout le texte est recalculé
+document.fonts.ready.then(()=>setTimeout(()=>document.fonts.forEach(f=>f.status==='unloaded'&&f.load()),300));
+if(location.hash)route();canTrip=true;
 </script>
+</body>
+</html>
