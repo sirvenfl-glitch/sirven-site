@@ -135,6 +135,18 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 .inside .board:nth-child(1){animation-delay:.3s}.inside .board:nth-child(2){animation-delay:.4s}.inside .board:nth-child(3){animation-delay:.5s}.inside .board:nth-child(4){animation-delay:.6s}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}}
 @keyframes board{from{opacity:0;transform:translateY(56px)}}
+/* le musée */
+.wing{max-width:1180px;margin:34px auto 0}.wing h3{font-size:28px;margin-bottom:16px}
+.works{display:grid;gap:18px}
+.work{display:block;background:rgba(255,255,255,.94);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;border:1px solid rgba(20,20,60,.07);box-shadow:0 2px 6px rgba(20,20,60,.06);transition:transform .3s}
+a.work:hover{transform:translateY(-4px)}
+.work img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.work div{padding:16px 18px 18px;display:grid;gap:4px}.work small{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.work b{font-size:18px}.work span{font-size:14px;line-height:1.45;color:var(--mut)}.work em{font-style:normal;font-size:13px;font-weight:600;margin-top:4px}
+.night .work{background:rgba(30,32,62,.94);border-color:rgba(255,255,255,.08)}
+.inside .wing{animation:board 1s cubic-bezier(.2,.8,.2,1) backwards .3s}
+@media(min-width:1000px){.wing{margin-left:0;max-width:1000px}.works{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:600px) and (max-width:999px){.works{grid-template-columns:1fr 1fr}}
 /* header controls */
 .ctl{display:flex;gap:8px;align-items:center}
 .ctl button{padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.16);font-size:12.5px;font-weight:600;display:flex;gap:7px;align-items:center}
@@ -218,13 +230,13 @@ const NEEDS=[
   ensuite:['Vous m\'envoyez l\'adresse de votre site','Diagnostic','Je vous propose un niveau de refonte et son prix','On refait']},
  {id:'automatisation',n:'Automatiser des tâches',line:'Réponses, rendez-vous, relances',price:'dès 690 €',
   lieu:'Ici, on enlève une tâche répétitive de votre journée.',
-  ensemble:['1 automatisation, jusqu\'à 3 outils reliés','Exemples : répondre aux avis, prendre les rendez-vous, relancer les prospects','Une documentation simple pour vous','Un suivi après la mise en route'],
+  ensemble:['1 automatisation, jusqu\'à 3 outils reliés','Exemples : répondre aux avis, prendre les rendez-vous, relancer les prospects, envoyer un devis automatique','Une documentation simple pour vous','Un suivi après la mise en route'],
   options:['Pack de 3 automatisations','Forfait mensuel'],delai:'Selon les outils, donné au rendez-vous',
   ensuite:['Vous décrivez la tâche qui vous coûte du temps','Rendez-vous','Mise en place et tests','Vous la regardez tourner']},
  {id:'google-ads',n:'Google Ads',line:'Des appels de clients qui vous cherchent',price:'audit 190 €',sim:'google',
   lieu:'Ici, on fait sonner votre téléphone avec des clients qui cherchent déjà ce que vous faites.',
-  ensemble:['Un audit de votre compte ou de votre marché : 190 €','Création et réglage des campagnes','Suivi des appels obtenus','Offre de lancement pour un nouveau compte : 1er mois de gestion offert'],
-  garantie:'Objectif garanti : 10 appels dans le mois pour au moins 400 € de budget publicitaire. Objectif non atteint : la gestion du mois n\'est pas facturée.',
+  ensemble:['Un audit de votre compte ou de votre marché : 190 €','Création et réglage des campagnes','Suivi des appels obtenus'],
+  garantie:'Premier mois de gestion offert : je gère votre compte un mois pour obtenir 10 appels, avec au moins 400 € de budget publicitaire payé à Google.',
   credit:'Un appel compte s\'il dure plus de 30 secondes et passe par le numéro suivi dans Google Ads. Google offre aussi un crédit aux nouveaux annonceurs, par exemple 400 € offerts pour 400 € dépensés : le montant exact s\'affiche à la création de votre compte.',
   ensuite:['Audit','On fixe ensemble le budget et la zone','Lancement des campagnes','Bilan des appels à la fin du mois']},
  {id:'social-ads',n:'Publicité réseaux sociaux',line:'Instagram et Facebook',price:'dès 300 €/mois',sim:'social',
@@ -242,13 +254,28 @@ const NEEDS=[
   ensemble:['Mises à jour et sauvegardes','Petites modifications','Surveillance que le site répond','Premier mois offert après une création'],
   delai:'Chaque mois, sans engagement long',
   ensuite:['Vous me donnez l\'accès à votre site','Vérification','Forfait mensuel']},
- {id:'entreprise',n:'Sur-mesure ou entreprise',line:'Un besoin plus large',price:'audit offert',
-  lieu:'Ici, on prend le temps de comprendre un projet plus large.',
-  ensemble:['Un audit offert de votre besoin','Un devis précis','L\'équipe adaptée selon l\'ampleur du projet'],
+ {id:'entreprise',n:'Sur-mesure : apps et logiciels',line:'Web apps, applications, logiciels internes',price:'audit offert',
+  lieu:'Ici, on construit l\'outil qui n\'existe pas encore pour votre métier.',
+  ensemble:['Web apps et applications sur mesure','Logiciels internes : suivi, planning, tableaux de bord','Systèmes de devis automatiques, du formulaire au PDF','Un audit offert de votre besoin, puis un devis précis'],
   delai:'Sur devis',
   ensuite:['Brief','Audit offert','Devis','Lancement']},
+ {id:'musee',n:'Le musée',line:'Ce que j\'ai déjà construit',musee:true,lieu:'Ici, ce que j\'ai déjà construit.'},
 ];
-const ICON={'site-simple':'maison','boutique':'étal','refonte':'échafaudage','automatisation':'engrenage','google-ads':'panneau','social-ads':'téléphone','seo':'phare','maintenance':'caisse à outils','entreprise':'tour'};
+// Le musée : ajoutez une réalisation ici (capture 1280×800 dans public/musee/<k>.jpg). Une salle vide n'est pas affichée.
+const WORKS=[
+ {cat:'Applications web',items:[{k:'flaynn',name:'Flaynn',url:'https://www.flaynn.fr/',tag:'SaaS',angle:'Plateforme startup-investisseur, de zéro à live'}]},
+ {cat:'Logiciels internes et devis automatiques',items:[{k:'devis-auto',name:'Du brief au devis PDF',tag:'Outil interne',angle:'Le guide de ce site pose les questions, le devis se remplit, un bouton sort le PDF. Exemple sur un brief fictif.'}]},
+ {cat:'Boutiques en ligne',items:[]},
+ {cat:'Sites sur mesure',items:[
+  {k:'4dayvelopment',name:'4Dayvelopment',url:'https://4dayvelopment.com/',tag:'Agence digitale',angle:'Positionnement vitesse + qualité traduit en design'},
+  {k:'compose-paris',name:'Compose Paris',url:'https://composeparis.fr/',tag:'Restaurant',angle:'Ambiance premium pour attirer les bons clients'},
+  {k:'emoi-agency',name:'Emoi Agency',url:'https://emoi-agency.fr/',tag:'Agence digitale',angle:'Identité forte pour une agence en lancement'},
+  {k:'inspi-officiel',name:'Inspi Officiel',url:'https://inspiofficiel.fr/',tag:'Collectif cinéma',angle:'Présence digitale qui reflète l\'univers créatif'},
+  {k:'secours-pare-brise',name:'Secours Pare-Brise',url:'https://www.secoursparebrise.fr/',tag:'Services auto',angle:'Site vitrine pensé pour la prise de contact'}]},
+].filter(w=>w.items.length);
+const WORKN=WORKS.reduce((a,w)=>a+w.items.length,0);NEEDS.find(n=>n.musee).price=`${WORKN} réalisations`;
+const NS=NEEDS.length;
+const ICON={'site-simple':'maison','boutique':'étal','refonte':'échafaudage','automatisation':'engrenage','google-ads':'panneau','social-ads':'téléphone','seo':'phare','maintenance':'caisse à outils','entreprise':'tour','musee':'musée'};
 
 /* ================= SCÈNE ================= */
 const Q=new URLSearchParams(location.search),SHOT=Q.has('shot');
@@ -283,6 +310,9 @@ const BUILD={
  'seo':g=>{add(g,new THREE.CylinderGeometry(.55,.75,3.2,16),M(C.a),0,1.6,0);[.8,1.8].forEach(y=>add(g,new THREE.CylinderGeometry(.62,.68,.22,16),M(C.b),0,y,0));add(g,new THREE.CylinderGeometry(.5,.5,.6,16),M(C.d,1),0,3.5,0);add(g,new THREE.ConeGeometry(.6,.5,16),M(C.b,1),0,4.05,0);return 4.6},
  'maintenance':g=>{add(g,B(2.4,1.5,2),M(C.a),0,.75,0);add(g,B(1.6,1.1,.08),M(C.b,1),0,.6,1.02);[.3,.55,.8].forEach(y=>add(g,B(1.6,.03,.1),M(C.a),0,y,1.05));add(g,B(2.5,.16,2.1),M(C.c),0,1.58,0);add(g,B(.9,.45,.5),M(C.b,1),.4,1.9,-.2);add(g,new THREE.TorusGeometry(.22,.05,8,16,Math.PI),M(C.a),.4,2.12,-.2);return 2.6},
  'entreprise':g=>{add(g,B(1.3,5,1.3),M(C.a),0,2.5,0);add(g,B(1.4,.3,1.4),M(C.b,1),0,5.15,0);[1.3,2.4,3.5].forEach(y=>add(g,B(1.34,.08,1.34),M(C.c),0,y,0));return 5.7},
+ 'musee':g=>{[[2.7,.14,2,0],[2.5,.14,1.8,.14],[2.3,.14,1.6,.28]].forEach(([w,h,d,y])=>add(g,B(w,h,d),M(C.a),0,y+h/2,0));add(g,B(2,1.3,1.1),M(C.d,1),0,1.07,-.15);
+  for(let i=0;i<4;i++)add(g,new THREE.CylinderGeometry(.09,.09,1.3,12),M(C.a),-.75+i*.5,1.07,.55);add(g,B(2.35,.14,1.65),M(C.a),0,1.79,0);
+  const r=new THREE.Group();r.position.set(0,2.13,0);r.scale.set(1.62,.55,1.12);g.add(r);add(r,new THREE.ConeGeometry(1,1,4),M(C.b,1),0,0,0).rotation.y=Math.PI/4;return 2.9},
  'kiosk':g=>{add(g,new THREE.CylinderGeometry(1.2,1.2,.16,24),M(C.a),0,.08,0);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;add(g,new THREE.CylinderGeometry(.05,.05,1.5,6),M(C.a),Math.cos(a)*.95,.9,Math.sin(a)*.95)}add(g,new THREE.ConeGeometry(1.45,.85,6),M(C.b,1),0,2.05,0);add(g,new THREE.SphereGeometry(.2,14,10),M(C.c,1),0,2.62,0);add(g,new THREE.CylinderGeometry(.42,.42,.9,14),M(C.c,1),0,.6,0);return 3},
  'sign':g=>{add(g,new THREE.CylinderGeometry(.08,.08,2,8),M(C.a),0,1,0);add(g,B(1.4,.45,.1),M(C.b,1),.35,1.75,0);add(g,B(1.1,.4,.1),M(C.c),-.25,1.2,.02);return 2.3},
 };
@@ -302,7 +332,7 @@ const house=(k,x,z,w,d,h)=>{k.box(rnd()<.6?WHITE:GREY,x,0,z,w,h,d);k.box(WHITE,x
  for(let f=.55;f<h-.4;f+=.9){for(let c=-w/2+.45;c<w/2-.3;c+=.75)k.box(rnd()<.55?GLASS:GLASS2,x+c,f,z+d/2+.02,.42,.5,.04,false);for(let c=-d/2+.45;c<d/2-.3;c+=.75)k.box(rnd()<.55?GLASS:GLASS2,x+w/2+.02,f,z+c,.04,.5,.42,false)}};
 const world=new THREE.Group();S.add(world);if(mobile)world.scale.setScalar(.8);
 const BW=7.2,COLS=[-15,-5,5,15],ROWS=[-10,0,10],EX=21,EZ=16;
-const PLAN=[['fill','entreprise','seo','site-simple'],['maintenance','plaza','refonte','google-ads'],['park','boutique','social-ads','automatisation']];
+const PLAN=[['musee','entreprise','seo','site-simple'],['maintenance','plaza','refonte','google-ads'],['park','boutique','social-ads','automatisation']];
 const slab=new THREE.Mesh(B(EX*2,1.4,EZ*2),[M(C.side),M(C.side),M(0xE6E3EC),M(C.side),M(C.side),M(C.side)]);slab.position.y=-.7;slab.receiveShadow=true;world.add(slab);
 const blocks=[],HOME={},spots=[],anch=[];
 PLAN.forEach((row,r)=>row.forEach((type,c)=>{const g=new THREE.Group();g.position.set(COLS[c],0,ROWS[r]);world.add(g);blocks.push(g);const k=kit();
@@ -349,14 +379,15 @@ animLife(0);[carBody,carTop,carLight,pedBody,pedHead].forEach(m=>{m.boundingSphe
 /* la pièce : un sol, deux murs et des cadres qui montent autour du lieu choisi. Couleurs propres à chaque lieu. */
 const HALF=9,walls=new THREE.Group();world.add(walls);
 const FM=[0,1,2].map(()=>M(C.b,1).clone());
-const ROOMCOL={'site-simple':[C.b,C.c,C.d],'boutique':[C.c,C.b,C.d],'refonte':[C.c,C.d,C.b],'automatisation':[C.b,C.d,C.c],'google-ads':[C.b,C.c,C.b],'social-ads':[C.c,C.c,C.b],'seo':[C.d,C.b,C.c],'maintenance':[C.b,C.b,C.c],'entreprise':[C.b,C.d,C.b]};
+const ROOMCOL={'site-simple':[C.b,C.c,C.d],'boutique':[C.c,C.b,C.d],'refonte':[C.c,C.d,C.b],'automatisation':[C.b,C.d,C.c],'google-ads':[C.b,C.c,C.b],'social-ads':[C.c,C.c,C.b],'seo':[C.d,C.b,C.c],'maintenance':[C.b,C.b,C.c],'entreprise':[C.b,C.d,C.b],'musee':[C.c,C.b,C.d]};
 add(walls,B(HALF*2,.08,HALF*2),M(0xFFFFFF),0,.04,0).castShadow=false;
 add(walls,B(HALF*2,7.5,.4),M(0xFAF9FC),0,3.75,-HALF);add(walls,B(.4,7.5,HALF*2),M(0xF3F1F7),-HALF,3.75,0);
-[[-5,3.9,3.8,2.6,0],[1.4,4.6,2.9,3.4,1],[6,3.4,2.4,1.8,2]].forEach(([x,y,w,h,f])=>{add(walls,B(w+.3,h+.3,.1),M(0xFFFFFF),x,y,-HALF+.25);add(walls,B(w,h,.12),FM[f],x,y,-HALF+.27)});
-[[3.9,-3.8,2.9,1],[3.6,2.4,3.4,0]].forEach(([y,z,w,f])=>{add(walls,B(.1,2.6,w+.3),M(0xFFFFFF),-HALF+.25,y,z);add(walls,B(.12,2.3,w),FM[f],-HALF+.27,y,z)});
+const FRAMES=new THREE.Group();walls.add(FRAMES);
+[[-5,3.9,3.8,2.6,0],[1.4,4.6,2.9,3.4,1],[6,3.4,2.4,1.8,2]].forEach(([x,y,w,h,f])=>{add(FRAMES,B(w+.3,h+.3,.1),M(0xFFFFFF),x,y,-HALF+.25);add(FRAMES,B(w,h,.12),FM[f],x,y,-HALF+.27)});
+[[3.9,-3.8,2.9,1],[3.6,2.4,3.4,0]].forEach(([y,z,w,f])=>{add(FRAMES,B(.1,2.6,w+.3),M(0xFFFFFF),-HALF+.25,y,z);add(FRAMES,B(.12,2.3,w),FM[f],-HALF+.27,y,z)});
 add(walls,new THREE.CylinderGeometry(3.8,3.8,.05,48),M(0xE9E6F2),0,.1,0);
 /* les intérieurs : chaque lieu a son mobilier, posé dans la pièce. Il monte avec les murs. */
-const PROPS={},PANIM={};
+const PROPS={},PANIM={},MUSEE_MATS=[],PH=new THREE.DataTexture(new Uint8Array([240,240,244,255]),1,1);PH.colorSpace=THREE.SRGBColorSpace;PH.needsUpdate=true;
 const Pm=(g,k,m,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(GEO[k],m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;g.add(o);return o};
 const Pb=(g,m,x,y,z,w,h,d)=>Pm(g,'box',m,x,y+h/2,z,w,h,d); // y = pied de la boîte
 const grow=(o,base,h)=>{o.scale.y=Math.max(.001,h);o.position.y=base+h/2}; // une boîte qui pousse depuis son pied
@@ -400,6 +431,13 @@ const ROOMS={
   Pb(g,BLi,5.2,0,1.2,1.3,.55,.62);Pb(g,BLs,5.2,.55,1.2,1.34,.08,.66);Pm(g,'tor',WHITE,5.2,.82,1.2,.24,.24,.24);
   const sh=new THREE.Group();sh.position.set(-3,2.4,-7);g.add(sh);Pm(sh,'cyl',BLi,0,0,0,.85,.16,.85,Math.PI/2);Pb(sh,WHITE,0,-.45,.12,.18,.9,.05);Pb(sh,WHITE,0,-.09,.12,.9,.18,.05);
   return t=>{leds.forEach((o,i)=>o.visible=((t*2.3+i*.37*(i%5+1))%2)<1.3);sh.rotation.y=Math.sin(t*.8)*.6;sh.position.y=2.4+Math.sin(t*1.2)*.2}},
+ 'musee':g=>{const sc=[[-4.6,2.4,'tor',BLi],[-2.4,4.2,'sph',PKi],[-.6,2.2,'cone',MIi]].map(([x,z,k,m])=>{Pb(g,WHITE,x,0,z,.9,1.1,.9);return Pm(g,k,m,x,1.75,z,.42,.42,.42)});
+  Pb(g,WHITE,-3.4,0,6.3,2.6,.45,.7);[[-5.6,3.6],[-1.2,5.4]].forEach(([x,z])=>{Pm(g,'cyl',WHITE,x,.45,z,.06,.9,.06);Pm(g,'sph',PKi,x,.95,z,.1,.1,.1)});
+  const wall=new THREE.Group();wall.rotation.y=-Math.PI/2;wall.scale.setScalar(1/1.12);g.add(wall); // ce groupe annule le quart de tour : les cadres vont sur le vrai mur du fond
+  const shots=WORKS.flatMap(w=>w.items).slice(0,6);shots.forEach((it,i)=>{const back=i<4,x=back?-6+i*3.9:-8.72,z=back?-8.72:(i===4?-4.8:-.6),y=3.5;
+   const fr=Pb(wall,WHITE,x,y-1.13,z,back?3.6:.08,2.26,back?.08:3.6);const m=new THREE.MeshBasicMaterial({map:PH});MUSEE_MATS.push([m,it.k]);
+   const pic=new THREE.Mesh(GEO.box,m);pic.position.set(back?x:x+.06,y,back?z+.06:z);pic.scale.set(back?3.36:.02,2.1,back?.02:3.36);wall.add(pic)});
+  return t=>sc.forEach((o,i)=>{o.rotation.y=t*.6+i;o.position.y=1.75+Math.sin(t*1.3+i)*.08})},
  'entreprise':g=>{Pb(g,WHITE,-3,.9,3.3,3.8,.12,1.7);[-4.4,-1.6].forEach(x=>Pb(g,WHITE,x,0,3.3,.15,.9,1.2));
   [-4.2,-3,-1.8].forEach((x,i)=>[2.1,4.5].forEach((z,j)=>{const m=(i+j)%2?PKs:BLs;Pb(g,m,x,0,z,.6,.55,.6);Pb(g,m,x,.55,z+(j?.27:-.27),.6,.6,.08)}));
   const gl=Pm(g,'sph',MIi,-3,1.42,3.3,.36,.36,.36);Pm(g,'cyl',WHITE,-3,1.08,3.3,.12,.14,.12);
@@ -434,7 +472,7 @@ const TW=[],ez=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,cl=t=>t<0?0:t>1?1:t;
 const tween=(ms,fn)=>new Promise(r=>{if(still){fn(1);return r()}TW.push({t0:performance.now(),ms,fn,r})});
 /* ci = lieu choisi, -1 = la ville. Chaque objet part de là où il est : on peut interrompre à tout moment. */
 function layout(ci){TW.length=0;const into=ci>=0,c0=into?spots[ci].position.clone():new THREE.Vector3();
- if(into){const cc=ROOMCOL[NEEDS[ci].id];FM.forEach((m,i)=>m.color.setHex(cc[i]));for(const id in PROPS)PROPS[id].visible=id===NEEDS[ci].id}
+ if(into){const cc=ROOMCOL[NEEDS[ci].id];FM.forEach((m,i)=>m.color.setHex(cc[i]));for(const id in PROPS)PROPS[id].visible=id===NEEDS[ci].id;FRAMES.visible=!NEEDS[ci].musee}
  const from=spots.map(o=>({p:o.position.clone(),s:o.scale.x})),sf=sinkers.map(o=>o.scale.x),st=streets.scale.y,ws=walls.scale.y;
  const to=spots.map((o,k)=>({p:into&&k===ci?new THREE.Vector3():HOME[k].clone(),s:into?(k===ci?1.8:.001):1.3}));
  const far=o=>into?Math.min(1,o.position.distanceTo(c0)/28):0;const fS=spots.map(far),fK=sinkers.map(far);
@@ -450,35 +488,35 @@ function layout(ci){TW.length=0;const into=ci>=0,c0=into?spots[ci].position.clon
 
 /* ================= ÉTIQUETTES, CLAVIER, FEUILLE MOBILE ================= */
 const tagBox=document.getElementById('tags');
-const tags=NEEDS.map((n,i)=>{const a=document.createElement('a');a.href='#'+n.id;a.innerHTML=`<i>0${i+1}</i><span>${n.n}</span><b>${n.price}</b>`;tagBox.appendChild(a);a.onpointerenter=()=>sel(i);return a});
+const tags=NEEDS.map((n,i)=>{const a=document.createElement('a');a.href='#'+n.id;a.innerHTML=`<i>${String(i+1).padStart(2,'0')}</i><span>${n.n}</span><b>${n.price}</b>`;tagBox.appendChild(a);a.onpointerenter=()=>sel(i);return a});
 const signTag=document.createElement('a');signTag.href='#guide';signTag.innerHTML='<i>?</i><span>Je ne sais pas</span><b>le kiosque du guide</b>';tagBox.appendChild(signTag);
 signTag.onclick=e=>{e.preventDefault();openGuide()};
 document.getElementById('kbd').innerHTML=NEEDS.map(n=>`<a href="#${n.id}">${n.n}, ${n.price}</a>`).join('')+'<a href="#guide">Je ne sais pas : ouvrir le guide</a>';
 const sheet=document.getElementById('sheet');
-function drawSheet(){const n=NEEDS[cur];sheet.innerHTML=`<div class="cur"><i>0${cur+1}</i><b>${n.n}</b><small>${n.price}</small><a class="btn" href="#${n.id}">Entrer</a></div>
- <button class="all">${sheet.classList.contains('open')?'Masquer':'Voir les 9 lieux et « je ne sais pas »'}</button>
- <div class="grid">${NEEDS.map((m,i)=>`<button data-i="${i}">0${i+1} ${m.n}<small>${m.price}</small></button>`).join('')}<button data-g>? Je ne sais pas<small>le guide vous oriente</small></button></div>`;
+function drawSheet(){const n=NEEDS[cur];sheet.innerHTML=`<div class="cur"><i>${String(cur+1).padStart(2,'0')}</i><b>${n.n}</b><small>${n.price}</small><a class="btn" href="#${n.id}">Entrer</a></div>
+ <button class="all">${sheet.classList.contains('open')?'Masquer':'Voir tous les lieux et « je ne sais pas »'}</button>
+ <div class="grid">${NEEDS.map((m,i)=>`<button data-i="${i}">${String(i+1).padStart(2,'0')} ${m.n}<small>${m.price}</small></button>`).join('')}<button data-g>? Je ne sais pas<small>le guide vous oriente</small></button></div>`;
  sheet.querySelector('.all').onclick=()=>{sheet.classList.toggle('open');drawSheet()};
  sheet.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{if(b.dataset.g!==undefined)return openGuide();sel(+b.dataset.i);sheet.classList.remove('open');drawSheet()})}
 let cur=0;function sel(i){if(i!==cur&&typeof sfx!=='undefined')sfx.tick();cur=i;tags.forEach((t,k)=>t.classList.toggle('on',k===i));drawSheet()}
 sel(0);
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
 const toRay=(x,y)=>{v2.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(v2,cam)};
-function pick(x,y){toRay(x,y);const h=ray.intersectObjects([...spots,kiosk],true)[0];if(!h)return -1;let o=h.object;while(o.parent&&!spots.includes(o)&&o!==kiosk)o=o.parent;return o===kiosk?9:spots.indexOf(o)}
+function pick(x,y){toRay(x,y);const h=ray.intersectObjects([...spots,kiosk],true)[0];if(!h)return -1;let o=h.object;while(o.parent&&!spots.includes(o)&&o!==kiosk)o=o.parent;return o===kiosk?NS:spots.indexOf(o)}
 const ground=(x,y)=>{toRay(x,y);return ray.ray.intersectPlane(plane,new THREE.Vector3())||new THREE.Vector3()};
 /* navigation : glisser pour se déplacer, molette ou pincer pour zoomer. Un geste de plus de 6 px n'est pas un clic. */
 const ptr=new Map();let moved=0,pinch0=0,zoom0=1;
 cv.addEventListener('pointerdown',e=>{if(trip){skipTrip();return}if(inside)return;cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptr.size===1)moved=0;
  if(ptr.size===2){const [a,b]=[...ptr.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y)||1;zoom0=zoomT;moved=99}});
 cv.addEventListener('pointermove',e=>{if(inside||trip)return;const q=ptr.get(e.pointerId);
- if(!q){const i=pick(e.clientX,e.clientY);cv.style.cursor=i<0?'grab':'pointer';if(i>=0&&i<9)sel(i);return}
+ if(!q){const i=pick(e.clientX,e.clientY);cv.style.cursor=i<0?'grab':'pointer';if(i>=0&&i<NS)sel(i);return}
  const dx=e.clientX-q.x,dy=e.clientY-q.y;moved+=Math.hypot(dx,dy);
  if(ptr.size===2){q.x=e.clientX;q.y=e.clientY;const [a,b]=[...ptr.values()];zoomT=clampZ(zoom0*Math.hypot(a.x-b.x,a.y-b.y)/pinch0);return}
  if(moved<6)return;cv.style.cursor='grabbing';
  const d=ground(q.x,q.y).sub(ground(e.clientX,e.clientY));d.y=0;q.x=e.clientX;q.y=e.clientY; // caméra orthographique : le décalage écran → sol est le même partout
  pan.add(d);pan.x=Math.max(-PANX,Math.min(PANX,pan.x));pan.z=Math.max(-PANZ,Math.min(PANZ,pan.z));focus.copy(homeOff).add(pan)});
 const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);cv.style.cursor='';
- if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside){const i=pick(e.clientX,e.clientY);if(i===9)openGuide();else if(i>=0)location.hash=NEEDS[i].id;else poke(e.clientX,e.clientY)}};
+ if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside){const i=pick(e.clientX,e.clientY);if(i===NS)openGuide();else if(i>=0)location.hash=NEEDS[i].id;else poke(e.clientX,e.clientY)}};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{if(inside||trip)return;e.preventDefault();zoomT=clampZ(zoomT*Math.exp(-e.deltaY*.0015))},{passive:false});
 
@@ -504,6 +542,7 @@ addEventListener('hashchange',route);
 document.getElementById('back').onclick=()=>{location.hash=''};
 
 function renderRoom(n){document.getElementById('crumb-cur').textContent=n.n;
+ if(n.musee)return renderMusee(n);
  const box=(k,t,body)=>`<section class="board"><div class="t" data-n="${k}">${t}</div>${body}</section>`;
  let combien;
  if(n.tiers)combien=`<div class="tiers">${n.tiers.map((t,i)=>`<div class="tier${i===0?' top':''}"><b>${t[0]}</b><span>${t[1]}</span><em>${t[2]}</em></div>`).join('')}</div><p class="note">Délai : ${n.delai}. Tout ce qui dépasse le périmètre écrit devient une option, annoncée avant.</p>`;
@@ -537,9 +576,11 @@ const go=id=>{say('Je vous y emmène.');setTimeout(()=>{location.hash=id;ask('Li
 function start(){log.innerHTML='';gin.hidden=true;ask('Bonjour. Je vous pose deux questions et je vous emmène au bon endroit. Vous avez déjà un site ?',[
  ['Oui',()=>ask('Qu\'est-ce qui vous manque le plus aujourd\'hui ?',[['Il ne me ressemble plus',()=>go('refonte')],['Personne ne me trouve',()=>go('seo')],['Je veux plus d\'appels',()=>go('google-ads')],['Il faut l\'entretenir',()=>go('maintenance')]])],
  ['Non',()=>ask('Vous voulez surtout…',[['Être trouvé et contacté',()=>go('site-simple')],['Vendre en ligne',()=>go('boutique')],['Avoir des clients vite',()=>go('google-ads')],['Gagner du temps',()=>go('automatisation')]])],
- ['C\'est pour une entreprise de plus de 50 personnes',()=>go('entreprise')]])}
+ ['Il me faut un outil ou une application sur mesure',()=>go('entreprise')],['Voir ce que vous avez déjà fait',()=>{say('Je vous emmène au musée.');setTimeout(()=>{location.hash='musee';closeGuide()},500)}]])}
 /* ================= BRIEF : le guide pose les questions du lieu, le devis se prépare ================= */
 // [clé, question, choix | type de saisie]. Les réponses alimentent devis.html.
+// adresse du script Google qui reçoit les briefs (voir outils/BRIEFS.md), réglée dans .env
+const BRIEF_URL=import.meta.env.PUBLIC_BRIEF_URL||'';
 const Q_BRIEF={
  'site-simple':[['formule','Quelle formule vous parle ?',['Entrée, 490 €','Standard, 790 €','Premium, 1 290 €','Je ne sais pas encore']],['contenus','Vous avez déjà vos textes et vos photos ?',['Oui','Une partie','Non']]],
  'boutique':[['produits','Combien de produits au départ ?',['Moins de 20','20 à 100','Plus de 100']],['contenus','Vos photos produits sont prêtes ?',['Oui','Une partie','Non']]],
@@ -558,21 +599,31 @@ function input(t,type,cb,skip){say(t);ch.innerHTML='';gin.hidden=false;gtxt.type
  if(skip){const b=document.createElement('button');b.textContent=skip;b.onclick=()=>{gin.hidden=true;say(skip,1);cb('')};ch.appendChild(b)}
  gin.onsubmit=e=>{e.preventDefault();const v=gtxt.value.trim();if(!v||(type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)))return gtxt.focus();gin.hidden=true;say(v,1);cb(v)}}
 const choose=(t,opts,cb)=>ask(t,opts.map(o=>[o,()=>cb(o)]));
-function brief(id){openGuide();const n=NEEDS.find(x=>x.id===id),b={need:id,needName:n.n,price:n.price,answers:{},contact:{},date:new Date().toISOString()};
+function brief(id){openGuide();const t0=Date.now(),n=NEEDS.find(x=>x.id===id),b={need:id,needName:n.n,price:n.price,answers:{},contact:{},date:new Date().toISOString()};
  const qs=[...Q_BRIEF[id],['activite','Votre activité, en une phrase ?','text']];let k=0;
  say(`Brief « ${n.n} ». ${qs.length+3} questions courtes, environ deux minutes.`);
  const next=()=>{if(k<qs.length){const [key,t,o]=qs[k++],cb=v=>{b.answers[key]={q:t,v};next()};return Array.isArray(o)?choose(t,o,cb):input(t,o,cb)}contact()};
  const contact=()=>input('Merci. Comment vous appelez-vous ?','name',v=>{b.contact.nom=v;
   input('Votre e-mail, pour recevoir le devis ?','email',v=>{b.contact.email=v;
    input('Un téléphone, si vous préférez être appelé ?','tel',v=>{b.contact.tel=v;
-    ask('Vos réponses servent uniquement à préparer votre devis et à vous recontacter. Elles ne sont ni revendues ni partagées. Vous pouvez demander leur suppression à tout moment.',[
+    ask('Vos réponses me sont envoyées par e-mail et rangées dans mon tableau de suivi (Google Sheets). Elles servent uniquement à préparer votre devis et à vous recontacter. Elles ne sont ni revendues ni partagées. Vous pouvez demander leur suppression à tout moment.',[
      ['J\'accepte, envoyer mon brief',()=>done()],['Non merci',()=>{say('Pas de souci, rien n\'est enregistré. Vous pouvez aussi m\'écrire directement.');ch.innerHTML=''}]])},'Passer')})});
- const done=()=>{const all=JSON.parse(localStorage.getItem('sirven-briefs')||'[]');b.ref='B'+Date.now().toString(36).toUpperCase();all.push(b);localStorage.setItem('sirven-briefs',JSON.stringify(all));
-  ch.innerHTML='';say(`C\'est noté, ${b.contact.nom.split(' ')[0]}. Votre brief ${b.ref} est arrivé : je reviens vers vous avec un devis précis.`)}; // ponytail: stocké dans le navigateur, l'envoi réel (n8n, e-mail…) se branche ici dans done()
+ const done=async()=>{b.ref='B'+Date.now().toString(36).toUpperCase();try{const all=JSON.parse(localStorage.getItem('sirven-briefs')||'[]');all.push(b);localStorage.setItem('sirven-briefs',JSON.stringify(all))}catch(e){}
+  ch.innerHTML='';say('Envoi de votre brief…');let ok=false;
+  // text/plain : pas de requête préalable CORS, le script Google l'accepte directement
+  if(BRIEF_URL)try{const r=await fetch(BRIEF_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...b,ms:Date.now()-t0})});ok=(await r.json()).ok===true}catch(e){}
+  log.lastChild.remove();
+  if(ok)say(`C\'est noté, ${b.contact.nom.split(' ')[0]}. Votre brief ${b.ref} est arrivé : je reviens vers vous avec un devis précis.`);
+  else{say(`Votre brief n\'a pas pu partir. Écrivez-moi depuis la page contact, je vous réponds vite.`);ask('',[['Ouvrir la page contact',()=>location.href='/contact']]);log.lastChild.remove()}};
  next()}
 window.brief=brief;
 function guideSay(t,quiet){if(!document.body.classList.contains('guide-open')&&quiet)return;say(t)}
 function openGuide(){document.body.classList.add('guide-open');if(!log.children.length)start();if(location.hash==='#guide')history.replaceState(null,'',inside?'#'+inside:location.pathname+location.search)}
+function renderMusee(n){const card=w=>{const inner=`<img src="/musee/${w.k}.jpg" alt="Page d'accueil : ${w.name}" loading="lazy" width="1280" height="800"><div><small>${w.tag}</small><b>${w.name}</b><span>${w.angle}</span>${w.url?`<em>${w.url.replace(/^https?:\/\/(www\.)?|\/$/g,'')} ↗</em>`:''}</div>`;
+  return w.url?`<a class="work" href="${w.url}" target="_blank" rel="noopener">${inner}</a>`:`<div class="work">${inner}</div>`};
+ document.getElementById('inside').innerHTML=`<div class="room-head"><div class="k">${ICON[n.id]} · ${WORKN} réalisations</div><h2 class="d">${n.lieu}</h2><p>Des sites, une application et des outils internes. Cliquez sur une réalisation pour la voir en vrai.</p><div class="scroll">Faites défiler, la pièce tourne avec vous</div></div>
+ ${WORKS.map(w=>`<section class="wing"><h3 class="d">${w.cat}</h3><div class="works">${w.items.map(card).join('')}</div></section>`).join('')}
+ <div class="boards"><section class="board"><div class="t" data-n="→">Et le vôtre ?</div><h3 class="d">Un projet qui ressemble à l'un d'eux ?</h3><div class="cta"><button class="btn" onclick="document.getElementById('guide-btn').click()">En parler au guide →</button><button class="btn ghost" onclick="location.hash=''">Revenir dans la ville</button></div></section></div>`}
 function closeGuide(){document.body.classList.remove('guide-open')}
 document.getElementById('guide-btn').onclick=openGuide;document.getElementById('gclose').onclick=closeGuide;
 
@@ -658,17 +709,19 @@ function frame(now){now=now||performance.now();const dt=Math.min(.05,(now-last)/
  if(!still){spin.forEach((o,i)=>o.rotation.z=t*.8+i);if(life.visible)animLife(t);if(inside&&walls.visible)PANIM[inside]?.(t)}
  if(!fitted)fitHome();
  R.render(S,cam);
- if(!inside&&!TW.length&&!trip){[...spots,kiosk].forEach((o,i)=>{tmp.set(0,i<9?anch[i]:3,0);o.localToWorld(tmp);tmp.project(cam);const el=i<9?tags[i]:signTag,sx=(tmp.x*.5+.5)*innerWidth,sy=(-tmp.y*.5+.5)*innerHeight,off=Math.abs(tmp.x)>1.02||Math.abs(tmp.y)>1.02||(!mobile&&sx<640&&sy<640)||(mobile&&sy<250); // pas d'étiquette derrière le titre
+ if(!inside&&!TW.length&&!trip){[...spots,kiosk].forEach((o,i)=>{tmp.set(0,i<NS?anch[i]:3,0);o.localToWorld(tmp);tmp.project(cam);const el=i<NS?tags[i]:signTag,sx=(tmp.x*.5+.5)*innerWidth,sy=(-tmp.y*.5+.5)*innerHeight,off=Math.abs(tmp.x)>1.02||Math.abs(tmp.y)>1.02||(!mobile&&sx<640&&sy<640)||(mobile&&sy<250); // pas d'étiquette derrière le titre
   el.style.visibility=off?'hidden':'';if(!off)el.style.transform=`translate3d(${((tmp.x*.5+.5)*innerWidth).toFixed(1)}px,${((-tmp.y*.5+.5)*innerHeight-8).toFixed(1)}px,0) translate(-50%,-100%)`})}
  requestAnimationFrame(frame)}
-// mobile : on cadre la ville pour que les 9 lieux et le kiosque tiennent entre le titre et la feuille du bas
+// mobile : on cadre la ville pour que tous les lieux et le kiosque tiennent entre le titre et la feuille du bas
 let fitted=!mobile; // ordinateur : on garde le cadrage large, le 01 se rejoint en glissant
-function fitHome(){fitted=true;cam.updateMatrixWorld();const P=[...spots,kiosk].map((o,i)=>{const v=new THREE.Vector3(0,i<9?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
+function fitHome(){fitted=true;cam.updateMatrixWorld();const P=[...spots,kiosk].map((o,i)=>{const v=new THREE.Vector3(0,i<NS?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
  const xs=P.map(v=>v.x),ys=P.map(v=>v.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
  const top=mobile?1-2*(262+34)/innerHeight:1-2*150/innerHeight,bot=-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z=Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1);
  const hw=(cam.right-cam.left)/2/z,hh=(cam.top-cam.bottom)/2/z,r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);
  homeOff.addScaledVector(r,((x0+x1)/2*z-(L+Rr)/2)*hw).addScaledVector(u,((y0+y1)/2*z-(top+bot)/2)*hh);focus.copy(homeOff);focusT.copy(homeOff);zoom=zoomT=HOMEZ=z;cam.zoom=z;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(focus);cam.lookAt(focus)}
 frame();
+// les captures du musée arrivent après le chargement, et sont envoyées à la carte graphique tout de suite : l'entrée n'a rien à charger
+setTimeout(()=>{const L=new THREE.TextureLoader();MUSEE_MATS.forEach(([m,k])=>L.load(`/musee/${k}.jpg`,tx=>{tx.colorSpace=THREE.SRGBColorSpace;R.initTexture(tx);m.map=tx}))},1500);
 // les pièces utilisent des graisses et caractères absents de l'île : on les charge d'avance (latin + latin étendu), sinon la police arrive pendant l'entrée et tout le texte est recalculé
 document.fonts.ready.then(()=>setTimeout(()=>document.fonts.forEach(f=>f.status==='unloaded'&&f.load()),300));
 if(location.hash)route();canTrip=true;

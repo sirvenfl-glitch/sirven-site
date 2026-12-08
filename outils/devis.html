@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>sirven.dev · devis (interne)</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F2EE;--fg:#111;--acc:#2B3BFF;--mut:#6B6862}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:'Onest',sans-serif;font-size:14px;display:grid;grid-template-columns:300px 1fr;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.d{font-family:'Bricolage Grotesque';font-weight:800;letter-spacing:-.04em}
+aside{padding:24px 18px;border-right:1px solid #e3e0da;display:flex;flex-direction:column;gap:10px}
+aside h1{font-size:22px}aside h1 i{font-style:normal;color:var(--acc)}
+aside p{font-size:12px;color:var(--mut);line-height:1.4}
+.btn{display:block;width:100%;padding:11px 14px;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;text-align:center}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--fg)}
+#list{display:grid;gap:6px;margin-top:6px}
+#list button{text-align:left;padding:10px 12px;border-radius:12px;background:#fff;line-height:1.3}
+#list button.on{box-shadow:inset 0 0 0 2px var(--acc)}
+#list small{display:block;color:var(--mut);font-size:12px}
+main{padding:30px;overflow:auto}
+.page{width:210mm;min-height:297mm;margin:0 auto;background:#fff;padding:18mm 16mm;box-shadow:0 20px 50px -25px rgba(20,20,60,.35);display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;gap:20px}
+.logo{font-size:28px}.logo i{font-style:normal;color:var(--acc)}
+.small{font-size:11px;line-height:1.5;color:var(--mut)}
+.k{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+h2{font-size:40px;margin-top:14mm}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:8mm;margin-top:8mm}
+table{width:100%;border-collapse:collapse;margin-top:10mm}
+th{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:6px 6px;border-bottom:1.5px solid var(--fg)}
+td{padding:9px 6px;border-bottom:1px solid #eee;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+td small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+.tot{margin-left:auto;margin-top:6mm;width:70mm}
+.tot div{display:flex;justify-content:space-between;padding:5px 6px}
+.tot .big{border-top:1.5px solid var(--fg);font-weight:700;font-size:16px}
+.brief{margin-top:10mm;padding:5mm;border-radius:10px;background:#F6F6FB}
+.brief dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:12px;margin-top:6px}
+.brief dt{color:var(--mut)}
+.foot{margin-top:auto;padding-top:10mm}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:6mm}
+.sign div{height:26mm;border:1px dashed #ccc;border-radius:8px;padding:6px 8px}
+[contenteditable]{outline:none;border-radius:4px}
+[contenteditable]:hover{background:rgba(43,59,255,.06)}
+.todo{background:#FFF3C4}
+.del{opacity:.35;font-size:16px}.del:hover{opacity:1}
+#add{margin-top:6px;color:var(--acc);font-weight:600;font-size:12.5px}
+.empty{max-width:420px;margin:20vh auto;text-align:center;color:var(--mut)}
+@page{size:A4;margin:0}
+@media print{
+ body{display:block;background:#fff}aside,.del,#add{display:none!important}
+ main{padding:0}.page{box-shadow:none;margin:0}
+ .todo,[contenteditable]:hover{background:none}
+}
+</style>
+</head>
+<body>
+<aside>
+ <h1 class="d">Devis <i>·</i> interne</h1>
+ <p>Les briefs reçus depuis la ville. Choisissez-en un : le devis se remplit avec la grille. Tout le texte se modifie au clic. Les zones jaunes sont à compléter, elles ne s'impriment pas en jaune.</p>
+ <button class="btn" id="pdf">Générer le PDF</button>
+ <button class="btn ghost" id="sync">Charger les briefs reçus</button>
+ <button class="btn ghost" id="imp">Importer un brief (.json)</button>
+ <button class="btn ghost" id="exp">Exporter ce brief (.json)</button>
+ <button class="btn ghost" id="demo">Ajouter un brief d'exemple</button>
+ <input type="file" id="file" accept=".json,application/json" hidden>
+ <div id="list"></div>
+</aside>
+<main id="main"></main>
+<script>
+/* ===== Émetteur : à compléter une fois, mentions obligatoires d'un devis ===== */
+const ME={nom:'Sirven [NOM]',adresse:'[Adresse professionnelle]',siret:'SIRET [à compléter]',email:'[e-mail pro]',
+ tva:'[Mention TVA à confirmer : « TVA non applicable, art. 293 B du CGI » si micro-entreprise]',validite:30};
+/* ===== Grille : même source que l'île, à garder alignée ===== */
+const FORMULE={'Entrée, 490 €':['Site, formule Entrée','1 page, mobile, formulaire, mise en ligne',490],'Standard, 790 €':['Site, formule Standard','5 pages, SEO de base, fiche Google',790],'Premium, 1 290 €':['Site, formule Premium','8 pages, français et anglais, textes rédigés',1290]};
+function lines(b){const a=k=>b.answers[k]?.v||'';
+ switch(b.need){
+  case 'site-simple':return[FORMULE[a('formule')]||['Site, formule à choisir ensemble','Entrée 490 €, Standard 790 € ou Premium 1 290 €',490]];
+  case 'boutique':return[['Boutique en ligne',`Catalogue de départ (${a('produits')||'à préciser'}), paiement, livraison`,890]];
+  case 'refonte':return[['Refonte de site',`Diagnostic puis refonte de ${a('site')||'votre site'}`,590]];
+  case 'automatisation':return[['Automatisation',`${a('tache')||'Tâche à préciser'}, jusqu'à 3 outils reliés`,690]];
+  case 'google-ads':return[['Audit Google Ads','Compte ou marché, zone : '+(a('zone')||'à préciser'),190],
+   ['Gestion des campagnes, 1er mois','Offert. Objectif : 10 appels, avec au moins 400 € de budget publicitaire payé à Google.',0],
+   ['Budget publicitaire','Payé directement à Google, hors devis. Budget indiqué : '+(a('budget')||'à fixer'),0]];
+  case 'social-ads':return[['Gestion publicité réseaux sociaux, mensuelle',`${a('reseau')||'Réseau à choisir'} : création des publicités, audiences, suivi`,300],['Budget publicitaire','Payé directement à Meta, hors devis. Budget indiqué : '+(a('budget')||'à fixer'),0]];
+  case 'seo':return[['Référencement (SEO), mensuel',`${a('site')||'Site'}, zone : ${a('zone')||'à préciser'}`,450]];
+  case 'maintenance':return[['Maintenance mensuelle',`${a('site')||'Site'} (${a('techno')||'techno à préciser'}) : mises à jour, sauvegardes, surveillance`,60]];
+  default:return[['Audit du besoin','Offert',0]]}}
+const eur=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0})+' €';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let briefs=[],cur=-1;
+const load=()=>{briefs=JSON.parse(localStorage.getItem('sirven-briefs')||'[]')},save=()=>localStorage.setItem('sirven-briefs',JSON.stringify(briefs));
+function list(){document.getElementById('list').innerHTML=briefs.map((b,i)=>`<button class="${i===cur?'on':''}" data-i="${i}"><b>${esc(b.contact.nom||'Sans nom')}</b><small>${esc(b.needName)} · ${new Date(b.date).toLocaleDateString('fr-FR')} · ${esc(b.ref)}</small></button>`).reverse().join('')||'<p>Aucun brief pour l\'instant. Remplissez-en un sur l\'île, ou ajoutez un exemple.</p>';
+ document.querySelectorAll('#list button').forEach(x=>x.onclick=()=>show(+x.dataset.i))}
+function show(i){cur=i;list();const b=briefs[i];if(!b)return document.getElementById('main').innerHTML='<p class="empty">Choisissez un brief à gauche.</p>';
+ const d=new Date(),v=new Date(+d+ME.validite*864e5),f=x=>x.toLocaleDateString('fr-FR');
+ document.getElementById('main').innerHTML=`<div class="page">
+ <div class="top"><div><div class="logo d">sirven<i>.</i>dev</div><div class="small" contenteditable>${ME.nom}<br>${ME.adresse}<br>${ME.siret}<br>${ME.email}</div></div>
+  <div class="small" style="text-align:right"><div class="k">Pour</div><span contenteditable>${esc(b.contact.nom)}<br>${esc(b.contact.email)}${b.contact.tel?'<br>'+esc(b.contact.tel):''}</span></div></div>
+ <h2 class="d">Devis ${esc(b.ref)}</h2>
+ <div class="meta small"><div><div class="k">Date</div>${f(d)}<br>Valable jusqu'au ${f(v)} (${ME.validite} jours)</div><div><div class="k">Objet</div><span contenteditable>${esc(b.needName)}</span></div></div>
+ <table><thead><tr><th>Prestation</th><th class="n">Qté</th><th class="n">Prix unitaire</th><th class="n">Total</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+ <button id="add">+ Ajouter une ligne</button>
+ <div class="tot"><div class="big"><span>Total</span><span id="total"></span></div><div class="small"><span contenteditable class="todo">${ME.tva}</span></div></div>
+ <div class="brief"><div class="k">Ce que vous m'avez dit</div><dl>${Object.values(b.answers).map(x=>`<dt>${esc(x.q)}</dt><dd>${esc(x.v)}</dd>`).join('')}</dl></div>
+ <div class="foot small"><p contenteditable>Tout ce qui dépasse le périmètre écrit devient une option, annoncée et chiffrée avant. Conditions de paiement : <span class="todo">[acompte, échéances, à compléter]</span>.</p>
+  <div class="sign"><div>Bon pour accord, date et signature du client</div><div>${ME.nom}</div></div></div></div>`;
+ const rows=document.getElementById('rows');
+ const row=([t,s,p],q=1)=>{const tr=document.createElement('tr');tr.innerHTML=`<td><b contenteditable>${esc(t)}</b><small contenteditable>${esc(s)}</small></td><td class="n" contenteditable data-q>${q}</td><td class="n" contenteditable data-p>${p}</td><td class="n" data-t></td><td><button class="del" title="Supprimer">×</button></td>`;
+  tr.querySelector('.del').onclick=()=>{tr.remove();sum()};rows.appendChild(tr)};
+ lines(b).forEach(l=>row(l));
+ document.getElementById('add').onclick=()=>{row(['Nouvelle ligne','Détail',0]);sum()};
+ rows.addEventListener('input',sum);sum()}
+const num=el=>parseFloat(el.textContent.replace(/\s/g,'').replace(',','.'))||0;
+function sum(){let t=0;document.querySelectorAll('#rows tr').forEach(tr=>{const v=num(tr.querySelector('[data-q]'))*num(tr.querySelector('[data-p]'));tr.querySelector('[data-t]').textContent=v?eur(v):'inclus';t+=v});document.getElementById('total').textContent=eur(t)}
+// ponytail: PDF = impression du navigateur (Enregistrer en PDF). Génération serveur (n8n + Chrome headless) quand les briefs arriveront par le réseau.
+document.getElementById('pdf').onclick=()=>{if(cur<0)return;document.title=`Devis ${briefs[cur].ref} ${briefs[cur].contact.nom||''}`;print()};
+document.getElementById('exp').onclick=()=>{if(cur<0)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(briefs[cur],null,2)],{type:'application/json'}));a.download=briefs[cur].ref+'.json';a.click()};
+document.getElementById('imp').onclick=()=>document.getElementById('file').click();
+document.getElementById('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const b=JSON.parse(await f.text());if(!b.need||!b.answers)throw 0;briefs.push(b);save();show(briefs.length-1)}catch{alert('Ce fichier n\'est pas un brief.')}};
+document.getElementById('demo').onclick=()=>{briefs.push({ref:'B'+Date.now().toString(36).toUpperCase(),need:'google-ads',needName:'Google Ads',date:new Date().toISOString(),
+ answers:{compte:{q:'Vous avez déjà un compte Google Ads ?',v:'Non, c\'est nouveau'},budget:{q:'Quel budget publicitaire par mois ?',v:'400 €'},zone:{q:'Dans quelle zone voulez-vous des clients ?',v:'Lyon et 20 km autour'},activite:{q:'Votre activité, en une phrase ?',v:'Plombier chauffagiste, dépannage et installation'}},
+ contact:{nom:'Client Exemple',email:'client@exemple.fr',tel:''}});save();show(briefs.length-1)};
+addEventListener('storage',()=>{load();list()});
+// les briefs du site arrivent dans la feuille Google : l'adresse du script et la clé sont demandées une fois, gardées sur cet ordinateur seulement
+document.getElementById('sync').onclick=async()=>{let u=localStorage.getItem('sirven-script'),k=localStorage.getItem('sirven-cle');
+ if(!u||!k){u=prompt('Adresse du script Google (se termine par /exec) :');k=u&&prompt('Clé (la valeur CLE des propriétés du script) :');if(!u||!k)return;localStorage.setItem('sirven-script',u);localStorage.setItem('sirven-cle',k)}
+ try{const r=await (await fetch(u+'?cle='+encodeURIComponent(k))).json();if(!r.ok)throw 0;const have=new Set(briefs.map(b=>b.ref));let n=0;r.briefs.forEach(b=>{if(b&&!have.has(b.ref)){briefs.push(b);n++}});save();show(briefs.length-1);alert(n+' nouveau(x) brief(s).')}
+ catch{localStorage.removeItem('sirven-cle');alert('Impossible de lire la feuille. Vérifiez l\'adresse et la clé, puis réessayez.')}};
+load();show(briefs.length-1);
+</script>
+</body>
+</html>
