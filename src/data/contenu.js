@@ -1,4 +1,5 @@
 // Contenu du site : une seule source, lue par la ville (script) et par le HTML servi à Google (index.astro).
+import {NEEDS_EN,WORKS_EN,CATS_EN} from './en.js';
 export const NEEDS=[
  {id:'site-simple',court:'Site',fourchette:{min:490,max:1290,unite:'€',par:{formule:{'Entrée, 490 €':[490,490],'Standard, 790 €':[790,790],'Premium, 1 290 €':[1290,1290]}}},n:'Un site simple',line:'Une page claire pour être trouvé et contacté',price:'dès 490 €',
   lieu:'Ici, on construit la page qui vous fait trouver et contacter.',
@@ -89,9 +90,17 @@ export const WORKS=[
 ].filter(w=>w.items.length);
 
 // La fourchette affichée au visiteur. Seules les réponses listées dans « par » la resserrent ; null = pas de fourchette (audit ou musée).
-const eur=n=>n.toLocaleString('fr-FR').replace(/\u202f/g,'\u00a0')+'\u00a0€'; // l'espace fine manque dans la police des titres
-export function fourchette(id,answers={}){const n=NEEDS.find(x=>x.id===id),f=n&&n.fourchette;if(!f)return null;
- if(f.audit)return{min:f.audit,max:f.mois,unite:'€/mois',exact:false,texte:`audit ${eur(f.audit)}, puis ${eur(f.mois)} par mois`};
+// Les réponses restent les libellés français (la version anglaise envoie l'option française de même rang).
+const eurFr=n=>n.toLocaleString('fr-FR').replace(/\u202f/g,'\u00a0')+'\u00a0€'; // l'espace fine manque dans la police des titres
+const eurEn=n=>'€'+n.toLocaleString('en-US');
+export function fourchette(id,answers={},lang='fr'){const n=NEEDS.find(x=>x.id===id),f=n&&n.fourchette;if(!f)return null;
+ const en=lang==='en',eur=en?eurEn:eurFr;
+ if(f.audit)return{min:f.audit,max:f.mois,unite:'€/mois',exact:false,texte:en?`audit ${eur(f.audit)}, then ${eur(f.mois)} per month`:`audit ${eur(f.audit)}, puis ${eur(f.mois)} par mois`};
  let [min,max]=[f.min,f.max];for(const q in f.par||{}){const r=f.par[q][answers[q]];if(r)[min,max]=r}
- const exact=min===max,mois=f.unite==='€/mois'?' par mois':'';
- return{min,max,unite:f.unite,exact,texte:(exact?eur(min):`${eur(min)} à ${eur(max)}`)+mois}}
+ const exact=min===max,mois=f.unite==='€/mois'?(en?' per month':' par mois'):'';
+ return{min,max,unite:f.unite,exact,texte:(exact?eur(min):`${eur(min)} ${en?'to':'à'} ${eur(max)}`)+mois}}
+
+// Le contenu dans la langue de la page : l'anglais remplace seulement les textes.
+export function contenu(lang){if(lang!=='en')return{NEEDS,WORKS};
+ return{NEEDS:NEEDS.map(n=>({...n,...NEEDS_EN[n.id]})),
+  WORKS:WORKS.map(w=>({cat:CATS_EN[w.cat]||w.cat,items:w.items.map(i=>{const e=WORKS_EN[i.k];return e?{...i,tag:e[0],angle:e[1],name:e[2]||i.name}:i})}))}}

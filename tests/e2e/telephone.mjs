@@ -31,7 +31,9 @@ await check("ni étiquettes, ni zoom, ni titre flottant, ni boutons d'accueil", 
   assert.ok(!(await c.locator('.hero').isVisible())); assert.ok(!(await c.locator('#cta-sais').isVisible())) });
 const z0f = await c.evaluate(() => window.__homeZ);
 await check('la ville tient dans le bandeau', async () => assert.ok(z0f > .4));
-await check('pas de bouton de langue qui ne fait rien', async () => { await c.click('#plus'); assert.ok(!(await c.locator('.lang').isVisible())); await c.click('#plus') });
+await check('la langue : bas de page et menu ⋯ mènent à /en/', async () => {
+  assert.equal(await c.locator('#page a.lang').getAttribute('href'), '/en/');
+  await c.click('#plus'); const l = c.locator('.ctl a.lang'); assert.ok(await l.isVisible()); assert.equal(await l.getAttribute('href'), '/en/'); await c.click('#plus') });
 await check('⋯ ouvre Nuit / Son', async () => {
   assert.ok(!(await c.locator('#b-night').isVisible())); await c.click('#plus'); assert.ok(await c.locator('#b-night').isVisible()); await c.click('#plus') });
 await check('Me faire guider ouvre Ren', async () => {
