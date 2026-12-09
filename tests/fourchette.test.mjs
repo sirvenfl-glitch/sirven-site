@@ -37,3 +37,18 @@ test('sur-mesure et musée : pas de fourchette', () => {
 test('espace insécable devant €', () => {
   assert.match(fourchette('maintenance', {}).texte, /\d[  ]€/);
 });
+test('anglais : mêmes réponses françaises, texte anglais', () => {
+  const f = fourchette('boutique', { produits: '20 à 100' }, 'en');
+  assert.equal(f.texte, '€1,500 to €2,200');
+  assert.equal(fourchette('seo', {}, 'en').texte, '€450 to €900 per month');
+  assert.equal(fourchette('google-ads', {}, 'en').texte, 'audit €190, then €300 per month');
+});
+test('anglais : chaque besoin et chaque réalisation ont leur texte', async () => {
+  const { contenu, NEEDS, WORKS } = await import('../src/data/contenu.js');
+  const { NEEDS_EN, WORKS_EN, CATS_EN } = await import('../src/data/en.js');
+  NEEDS.forEach(n => assert.ok(NEEDS_EN[n.id], n.id));
+  WORKS.forEach(w => { assert.ok(CATS_EN[w.cat], w.cat); w.items.forEach(i => assert.ok(WORKS_EN[i.k], i.k)) });
+  const en = contenu('en');
+  assert.equal(en.NEEDS.find(n => n.id === 'boutique').n, 'An online shop');
+  assert.equal(en.NEEDS.find(n => n.id === 'boutique').fourchette.min, 890);
+});

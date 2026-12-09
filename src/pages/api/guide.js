@@ -30,7 +30,7 @@ export async function POST({ request, clientAddress }) {
     const r = await client.messages.create({
       model: 'claude-haiku-5-5', max_tokens: 300,
       thinking: { type: 'disabled' }, output_config: { effort: 'low' }, // réponses courtes et rapides
-      system: systemPrompt(typeof body.lieu === 'string' ? body.lieu : null),
+      system: systemPrompt(typeof body.lieu === 'string' ? body.lieu : null, body.lang === 'en' ? 'en' : 'fr'),
       tools: TOOLS, tool_choice: { type: 'auto', disable_parallel_tool_use: true },
       messages,
     });

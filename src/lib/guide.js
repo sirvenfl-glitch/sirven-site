@@ -3,7 +3,7 @@ import { NEEDS, WORKS, fourchette } from '../data/contenu.js';
 
 const IDS = NEEDS.map(n => n.id);
 
-export function systemPrompt(lieu) {
+export function systemPrompt(lieu, lang = 'fr') {
   const services = NEEDS.map(n => {
     const f = fourchette(n.id, {});
     return [`## ${n.n} (id : ${n.id})`, n.line + '.',
@@ -31,7 +31,7 @@ ${services}
 
 Réalisations (lieu « musee ») :
 ${works}
-${ici ? `\nLe visiteur est en ce moment dans le lieu : ${ici.n} (id : ${ici.id}).` : '\nLe visiteur est dans la ville, devant les lieux.'}`;
+${lang === 'en' ? '\nLe visiteur lit la version anglaise du site : réponds en anglais, prix en euros écrits à l\'anglaise (€490).' : ''}${ici ? `\nLe visiteur est en ce moment dans le lieu : ${ici.n} (id : ${ici.id}).` : '\nLe visiteur est dans la ville, devant les lieux.'}`;
 }
 
 const F_IDS = IDS.filter(id => id !== 'musee'); // le musée montre des réalisations : pas de fourchette

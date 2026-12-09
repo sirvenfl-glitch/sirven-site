@@ -1,0 +1,420 @@
+---
+// Page contact, au style de la ville (mêmes couleurs et polices que la ville). Anglais : les data-en remplacent le texte au chargement.
+const {lang='fr'}=Astro.props,EN=lang==='en',L=EN?'/en':'';
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact · sirven.dev</title>
+<meta name="description" content={EN?'Tell me about your project: five short questions, reply within 24 hours.':'Parlons de votre projet : cinq questions courtes, réponse sous 24 h.'}>
+<link rel="canonical" href={'https://www.sirven.dev'+L+'/contact'}>
+<link rel="alternate" hreflang="fr" href="https://www.sirven.dev/contact"><link rel="alternate" hreflang="en" href="https://www.sirven.dev/en/contact"><link rel="alternate" hreflang="x-default" href="https://www.sirven.dev/contact">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://www.sirven.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style is:global>
+:root{--bg:#F4F2EE;--fg:#111;--acc:#2B3BFF;--mut:#6B6862;--line:rgba(20,20,60,.13)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:16px/1.6 Onest,system-ui,sans-serif;color:var(--fg);background:var(--bg);min-height:100vh}
+a{color:inherit}
+.top{max-width:1180px;margin:0 auto;padding:24px 24px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500}
+.logo{font:800 24px 'Bricolage Grotesque';text-decoration:none;letter-spacing:-.03em}.logo span{color:var(--acc)}
+.page-wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px;display:grid;gap:36px}
+.left-panel{position:relative;padding-left:22px}
+.progress-track{position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px;background:rgba(17,17,17,.08)}
+.progress-fill{width:100%;height:20%;border-radius:3px;background:var(--acc);transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.left-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+.left-title{font:800 clamp(44px,7vw,78px)/.98 'Bricolage Grotesque';letter-spacing:-.045em;margin:14px 0 18px}
+.left-title em{font-style:normal;color:var(--acc)}
+.left-sub{font-size:18px;color:var(--mut);max-width:440px}
+.left-footer{margin-top:30px;display:grid;gap:10px;font-size:15px}
+.left-footer-item:before{content:'';display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--acc);margin-right:10px;vertical-align:middle}
+.right-panel{background:rgba(255,255,255,.93);border:1px solid rgba(20,20,60,.07);border-radius:22px;padding:28px 22px;box-shadow:0 2px 6px rgba(20,20,60,.06),0 24px 60px rgba(20,20,60,.06);align-self:start}
+.step,.success-step{display:none}.step.active,.success-step.active{display:block;animation:in .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.step-num{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--acc)}
+.step-title{font:800 30px/1.05 'Bricolage Grotesque';letter-spacing:-.03em;margin-top:8px}
+.fields{display:grid;gap:18px;margin-top:24px}
+.field-label{display:flex;gap:8px;font-size:13px;font-weight:600}
+.field-input,.field-textarea{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;color:var(--fg);background:#fff;transition:border-color .2s}
+.field-textarea{min-height:150px;resize:vertical}
+.field-input:focus,.field-textarea:focus{outline:none;border-color:var(--acc)}
+.field-error{display:none;margin-top:8px;font-size:13px;font-weight:500;color:#C8402B}.field-error.visible{display:block}
+.options-grid{display:grid;gap:10px;margin-top:24px}
+.option-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:500;transition:border-color .2s,background .2s,transform .2s}
+.option-item:hover{border-color:var(--acc);transform:translateY(-1px)}
+.option-item.selected{border-color:var(--acc);background:rgba(43,59,255,.06)}
+.option-check{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(20,20,60,.25);transition:.2s}
+.option-item.selected .option-check{border-color:var(--acc);background:var(--acc);box-shadow:inset 0 0 0 3px #fff}
+.step-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.btn-next{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:0;border-radius:12px;background:var(--acc);color:#fff;font:600 14.5px Onest,sans-serif;cursor:pointer;transition:transform .2s,opacity .2s}
+.btn-next:hover{transform:translateY(-1px)}.btn-next:disabled{opacity:.55;cursor:wait}
+.btn-back{display:inline-flex;align-items:center;gap:8px;padding:10px 0;border:0;background:none;color:var(--mut);font:600 14px Onest,sans-serif;cursor:pointer}
+.btn-back:hover{color:var(--fg)}
+.form-note{font-size:13px;line-height:1.6;color:var(--mut)}.form-note a{text-decoration:underline}
+.success-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(43,59,255,.08)}
+.success-title{font:800 44px/1 'Bricolage Grotesque';letter-spacing:-.04em;margin-top:20px}.success-title em{font-style:normal;color:var(--acc)}
+.success-sub{margin-top:12px;font-size:17px;color:var(--mut)}
+.success-step .btn-next{margin-top:26px;text-decoration:none}
+@media(min-width:600px){.options-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.top{padding:28px 44px 0}.page-wrap{grid-template-columns:.95fr 1.05fr;gap:64px;padding:70px 44px 100px}.left-panel{position:sticky;top:60px;align-self:start}.right-panel{padding:40px 38px}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href={L+'/'}>sirven<span>.</span>dev</a><a href={L+'/'} data-en="Back to the city">Revenir dans la ville</a></div>
+  <div class="page-wrap">
+    <div class="left-panel">
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="left-top">
+        <p class="left-label" data-fr="Contact" data-en="Contact">Contact</p>
+        <h1 class="left-title" data-fr="Parlons de votre <em>projet.</em>" data-en="Let's talk about your <em>project.</em>">
+          Parlons de votre <em>projet.</em>
+        </h1>
+        <p class="left-sub" data-fr="Cinq questions courtes, et je vous réponds sous 24 h." data-en="Five short questions, and I'll reply within 24 hours.">
+          Cinq questions courtes, et je vous réponds sous 24&nbsp;h.
+        </p>
+      </div>
+      <div class="left-footer">
+        <div class="left-footer-item" data-fr="Réponse sous 24 h" data-en="Reply within 24 hours">Réponse sous 24&nbsp;h</div>
+        <div class="left-footer-item" data-en="Websites, shops and ads">Sites, boutiques et publicité</div>
+        <div class="left-footer-item" data-en="Apps and automations">Applications et automatisations</div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+
+      <!-- STEP 1 -->
+      <div class="step active" id="step-1">
+        <div class="step-header">
+          <p class="step-num">01 / 05</p>
+          <h2 class="step-title" data-fr="Qui êtes-vous ?" data-en="Who are you?">Qui êtes-vous&nbsp;?</h2>
+        </div>
+        <div class="fields">
+          <div class="field-group">
+            <label class="field-label" data-fr="Prénom / Nom" data-en="First / Last name">Prénom / Nom</label>
+            <input class="field-input" type="text" id="field-name" placeholder="Jean Dupont" data-en-ph="Jane Smith" autocomplete="name" />
+            <span class="field-error" id="err-name" data-en="This field is required.">Ce champ est requis.</span>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Email</label>
+            <input class="field-input" type="email" id="field-email" placeholder="jean@exemple.fr" data-en-ph="jane@example.com" autocomplete="email" />
+            <span class="field-error" id="err-email" data-en="Enter a valid email.">Entrez un email valide.</span>
+          </div>
+        </div>
+        <div class="step-nav">
+          <div></div>
+          <button class="btn-next" onclick="nextStep(1)">
+            <span data-fr="Suivant" data-en="Next">Suivant</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="step" id="step-2">
+        <div class="step-header">
+          <p class="step-num">02 / 05</p>
+          <h2 class="step-title" data-fr="Quel est votre besoin ?" data-en="What do you need?">Quel est votre besoin&nbsp;?</h2>
+        </div>
+        <div class="options-grid">
+          <div class="option-item" onclick="selectOption('projectType', 'site', this)">
+            <span class="option-label">Un site web</span>
+            <span class="option-check"></span>
+          </div>
+          <div class="option-item" onclick="selectOption('projectType', 'boutique', this)">
+            <span class="option-label">Une boutique en ligne</span>
+            <span class="option-check"></span>
+          </div>
+          <div class="option-item" onclick="selectOption('projectType', 'pub', this)">
+            <span class="option-label">De la publicité (Google, réseaux sociaux)</span>
+            <span class="option-check"></span>
+          </div>
+          <div class="option-item" onclick="selectOption('projectType', 'app', this)">
+            <span class="option-label">Une application ou un logiciel sur mesure</span>
+            <span class="option-check"></span>
+          </div>
+          <div class="option-item" onclick="selectOption('projectType', 'automation', this)">
+            <span class="option-label">Une automatisation</span>
+            <span class="option-check"></span>
+          </div>
+          <div class="option-item" onclick="selectOption('projectType', 'both', this)">
+            <span class="option-label">Plusieurs de ces besoins</span>
+            <span class="option-check"></span>
+          </div>
+        </div>
+        <span class="field-error" id="err-projectType" data-en="Choose an option.">Sélectionnez une option.</span>
+        <div class="step-nav">
+          <button class="btn-back" onclick="prevStep(2)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-fr="Retour" data-en="Back">Retour</span>
+          </button>
+          <button class="btn-next" onclick="nextStep(2)">
+            <span data-fr="Suivant" data-en="Next">Suivant</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3 : budget selon le besoin -->
+      <div class="step" id="step-3">
+        <div class="step-header">
+          <p class="step-num">03 / 05</p>
+          <h2 class="step-title" data-fr="Quel est votre budget ?" data-en="What's your budget?">Quel est votre budget&nbsp;?</h2>
+        </div>
+        <div class="options-grid" id="budget-options"></div>
+        <span class="field-error" id="err-budget" data-en="Choose an option.">Sélectionnez une option.</span>
+        <div class="step-nav">
+          <button class="btn-back" onclick="prevStep(3)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-fr="Retour" data-en="Back">Retour</span>
+          </button>
+          <button class="btn-next" onclick="nextStep(3)">
+            <span data-fr="Suivant" data-en="Next">Suivant</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step" id="step-4">
+        <div class="step-header">
+          <p class="step-num">04 / 05</p>
+          <h2 class="step-title" data-fr="Quand souhaitez-vous démarrer ?" data-en="When do you want to start?">Quand souhaitez-vous démarrer&nbsp;?</h2>
+        </div>
+        <div class="options-grid">
+          <div class="option-item" onclick="selectOption('deadline', 'asap', this)">
+            <span class="option-label" data-fr="Dans les 2 semaines" data-en="Within 2 weeks">Dans les 2 semaines</span>
+            <span class="option-check"></span>
+          </div>
+          <div class="option-item" onclick="selectOption('deadline', 'month', this)">
+            <span class="option-label" data-fr="Dans le mois" data-en="Within the month">Dans le mois</span>
+            <span class="option-check"></span>
+          </div>
+          <div class="option-item" onclick="selectOption('deadline', 'quarter', this)">
+            <span class="option-label" data-fr="Dans 1 à 3 mois" data-en="In 1 to 3 months">Dans 1 à 3 mois</span>
+            <span class="option-check"></span>
+          </div>
+          <div class="option-item" onclick="selectOption('deadline', 'undefined', this)">
+            <span class="option-label" data-fr="Pas encore défini" data-en="Not yet defined">Pas encore défini</span>
+            <span class="option-check"></span>
+          </div>
+        </div>
+        <span class="field-error" id="err-deadline" data-en="Choose an option.">Sélectionnez une option.</span>
+        <div class="step-nav">
+          <button class="btn-back" onclick="prevStep(4)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-fr="Retour" data-en="Back">Retour</span>
+          </button>
+          <button class="btn-next" onclick="nextStep(4)">
+            <span data-fr="Suivant" data-en="Next">Suivant</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step" id="step-5">
+        <div class="step-header">
+          <p class="step-num">05 / 05</p>
+          <h2 class="step-title" data-fr="Parlez-moi de votre projet." data-en="Tell me about your project.">Parlez-moi de votre projet.</h2>
+        </div>
+        <div class="fields">
+          <div class="field-group">
+            <label class="field-label" data-fr="Description" data-en="Description">Description</label>
+            <textarea class="field-textarea" id="field-desc" placeholder="Votre activité, ce que vous voulez accomplir, ce que vous avez déjà ou pas encore…" data-en-ph="Your business, what you want to achieve, what you already have or not yet…"></textarea>
+            <span class="field-error" id="err-desc" data-en="Describe your project.">Décrivez votre projet.</span>
+          </div>
+          <p class="form-note" data-en="Files to show me (logo, inspiration)? Attach them when you reply to my email.<br>Your answers are sent to me by email and stored in my tracking spreadsheet (Google Sheets), only to reply to you. <a href=&quot;/confidentialite&quot; hreflang=&quot;fr&quot; target=&quot;_blank&quot;>Privacy policy (in French)</a>">Des fichiers à me montrer (logo, inspirations)&nbsp;? Joignez-les en répondant à mon e-mail.<br>Vos réponses me sont envoyées par e-mail et rangées dans mon tableau de suivi (Google Sheets), pour vous répondre uniquement. <a href="/confidentialite" target="_blank">Confidentialité</a></p>
+          <span class="field-error" id="err-send" data-en="Sending failed. Try again in a moment, or write to me at contact@sirven.dev.">L'envoi n'a pas marché. Réessayez dans un instant, ou écrivez-moi à contact@sirven.dev.</span>
+        </div>
+        <div class="step-nav">
+          <button class="btn-back" onclick="prevStep(5)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-fr="Retour" data-en="Back">Retour</span>
+          </button>
+          <button class="btn-next" onclick="submitForm()">
+            <span data-fr="Envoyer" data-en="Send">Envoyer</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- SUCCESS -->
+      <div class="success-step" id="success-step">
+        <div class="success-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 10l5 5 7-8" stroke="var(--acc)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h2 class="success-title" data-fr="C'est <em>reçu.</em>" data-en="<em>Received.</em>">C'est <em>reçu.</em></h2>
+        <p class="success-sub" data-en="I will reply within 24 hours by email.">Je vous réponds sous 24&nbsp;h par e-mail.</p>
+        <a class="btn-next" href={L+'/'} data-en="Back to the city">Revenir dans la ville</a>
+      </div>
+
+    </div>
+  </div>
+{EN&&<script is:inline>/* version anglaise : avant l'affichage, les textes data-en remplacent le français */
+document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset.en});document.querySelectorAll('[data-en-ph]').forEach(e=>{e.placeholder=e.dataset.enPh})</script>}
+<script>
+  const state = {
+    currentStep: 1,
+    totalSteps: 5,
+    name: '', email: '', projectType: '', budget: '', deadline: '', description: ''
+  };
+  // même script Google que les briefs (outils/brief-google.gs), réglé dans .env
+  const BRIEF_URL = import.meta.env.PUBLIC_BRIEF_URL || '';
+  const t0 = Date.now();
+  const labels: Record<string, string> = {};
+
+  // fourchettes posées au visiteur, pas des prix annoncés
+  const budgetOptions: Record<string, {value: string; label: string}[]> = {
+    site: [
+      { value: 'under500', label: 'Moins de 500 €' },
+      { value: '500-1500', label: '500 € à 1 500 €' },
+      { value: '1500-3000', label: '1 500 € à 3 000 €' },
+      { value: '3000+', label: '3 000 € et plus' },
+      { value: 'unknown', label: 'Je ne sais pas encore' }
+    ],
+    boutique: [
+      { value: 'under1500', label: 'Moins de 1 500 €' },
+      { value: '1500-3000', label: '1 500 € à 3 000 €' },
+      { value: '3000+', label: '3 000 € et plus' },
+      { value: 'unknown', label: 'Je ne sais pas encore' }
+    ],
+    pub: [
+      { value: 'under400', label: 'Moins de 400 € par mois' },
+      { value: '400-1000', label: '400 € à 1 000 € par mois' },
+      { value: '1000+', label: 'Plus de 1 000 € par mois' },
+      { value: 'unknown', label: 'Je ne sais pas encore' }
+    ],
+    app: [
+      { value: 'under3000', label: 'Moins de 3 000 €' },
+      { value: '3000-10000', label: '3 000 € à 10 000 €' },
+      { value: '10000+', label: '10 000 € et plus' },
+      { value: 'unknown', label: 'Je ne sais pas encore' }
+    ],
+    automation: [
+      { value: 'under500', label: 'Moins de 500 €' },
+      { value: '500-1500', label: '500 € à 1 500 €' },
+      { value: '1500+', label: '1 500 € et plus' },
+      { value: 'unknown', label: 'Je ne sais pas encore' }
+    ],
+    both: [
+      { value: '500-1500', label: '500 € à 1 500 €' },
+      { value: '1500-3000', label: '1 500 € à 3 000 €' },
+      { value: '3000+', label: '3 000 € et plus' },
+      { value: 'unknown', label: 'Je ne sais pas encore' }
+    ]
+  };
+
+  // anglais : libellé tiré de la valeur (under500, 500-1500, 3000+, unknown)
+  const EN = document.documentElement.lang === 'en';
+  const eurEn = (n: string) => '€' + Number(n).toLocaleString('en-US');
+  function enLabel(v: string, type: string) {
+    const mois = type === 'pub' ? ' per month' : '';
+    let m;
+    if (v === 'unknown') return 'Not sure yet';
+    if ((m = /^under(\d+)$/.exec(v))) return 'Less than ' + eurEn(m[1]) + mois;
+    if ((m = /^(\d+)-(\d+)$/.exec(v))) return eurEn(m[1]) + ' to ' + eurEn(m[2]) + mois;
+    if ((m = /^(\d+)\+$/.exec(v))) return (type === 'pub' ? 'More than ' + eurEn(m[1]) : eurEn(m[1]) + ' and up') + mois;
+    return v;
+  }
+  function renderBudgetOptions(type: string) {
+    const container = document.getElementById('budget-options')!;
+    state.budget = '';
+    container.innerHTML = '';
+    (budgetOptions[type] || budgetOptions.site).forEach(opt => {
+      const div = document.createElement('div');
+      div.className = 'option-item';
+      div.innerHTML = `<span class="option-label">${EN ? enLabel(opt.value, type) : opt.label}</span><span class="option-check"></span>`;
+      div.onclick = () => (window as any).selectOption('budget', opt.value, div);
+      container.appendChild(div);
+    });
+  }
+
+  function selectOption(key: string, value: string, el: HTMLElement) {
+    const grid = el.closest('.options-grid');
+    grid?.querySelectorAll('.option-item').forEach(i => i.classList.remove('selected'));
+    el.classList.add('selected');
+    (state as any)[key] = value;
+    labels[key] = el.textContent!.trim();
+    if (key === 'projectType') renderBudgetOptions(value);
+    const errEl = document.getElementById('err-' + key);
+    if (errEl) errEl.classList.remove('visible');
+  }
+  (window as any).selectOption = selectOption;
+
+  function updateProgress() {
+    const pct = ((state.currentStep - 1) / state.totalSteps) * 100;
+    const fill = document.getElementById('progress-fill');
+    if (fill) fill.style.height = pct + '%';
+  }
+
+  function showStep(n: number) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step-' + n)?.classList.add('active');
+    state.currentStep = n;
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextStep(from: number) {
+    if (from === 1) {
+      const name = (document.getElementById('field-name') as HTMLInputElement).value.trim();
+      const email = (document.getElementById('field-email') as HTMLInputElement).value.trim();
+      let valid = true;
+      if (!name) { document.getElementById('err-name')?.classList.add('visible'); valid = false; }
+      else document.getElementById('err-name')?.classList.remove('visible');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('err-email')?.classList.add('visible'); valid = false;
+      } else document.getElementById('err-email')?.classList.remove('visible');
+      if (!valid) return;
+      state.name = name; state.email = email;
+      showStep(2);
+    } else if (from === 2) {
+      if (!state.projectType) { document.getElementById('err-projectType')?.classList.add('visible'); return; }
+      renderBudgetOptions(state.projectType);
+      showStep(3);
+    } else if (from === 3) {
+      if (!state.budget) { document.getElementById('err-budget')?.classList.add('visible'); return; }
+      document.getElementById('err-budget')?.classList.remove('visible');
+      showStep(4);
+    } else if (from === 4) {
+      if (!state.deadline) { document.getElementById('err-deadline')?.classList.add('visible'); return; }
+      document.getElementById('err-deadline')?.classList.remove('visible');
+      showStep(5);
+    }
+  }
+  (window as any).nextStep = nextStep;
+
+  function prevStep(from: number) { showStep(from - 1); }
+  (window as any).prevStep = prevStep;
+
+  async function submitForm() {
+    const desc = (document.getElementById('field-desc') as HTMLTextAreaElement).value.trim();
+    if (!desc) { document.getElementById('err-desc')?.classList.add('visible'); return; }
+    state.description = desc;
+    const err = document.getElementById('err-send')!, btn = document.querySelector('#step-5 .btn-next') as HTMLButtonElement;
+    err.classList.remove('visible'); btn.disabled = true;
+    let ok = false;
+    // text/plain : pas de requête préalable CORS, le script Google l'accepte directement
+    if (BRIEF_URL) try {
+      const { currentStep, totalSteps, ...data } = state;
+      const r = await fetch(BRIEF_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'contact', lang: EN ? 'en' : 'fr', ...data, ...labels, ms: Date.now() - t0 }) });
+      ok = (await r.json()).ok === true;
+    } catch (e) {}
+    btn.disabled = false;
+    if (!ok) { err.classList.add('visible'); return; }
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('success-step')?.classList.add('active');
+    const fill = document.getElementById('progress-fill');
+    if (fill) fill.style.height = '100%';
+  }
+  (window as any).submitForm = submitForm;
+</script>
+</body>
+</html>
