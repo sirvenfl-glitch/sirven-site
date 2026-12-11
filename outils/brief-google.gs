@@ -22,7 +22,7 @@ function doPost(e) {
       to: Session.getEffectiveUser().getEmail(),
       replyTo: c.email,
       subject: 'Nouveau brief ' + b.ref + ' · ' + b.needName + ' · ' + c.nom,
-      body: c.nom + '\n' + c.email + (c.tel ? '\n' + c.tel : '') + '\n\n' + b.needName + ' (' + (b.price || '') + ')' + (b.fourchette ? '\nFourchette affichée : ' + b.fourchette : '') + '\n\n' + rep +
+      body: c.nom + '\n' + c.email + (c.tel ? '\n' + c.tel : '') + (b.source ? '\nVient de : ' + String(b.source).slice(0, 60) : '') + '\n\n' + b.needName + ' (' + (b.price || '') + ')' + (b.fourchette ? '\nFourchette affichée : ' + b.fourchette : '') + '\n\n' + rep +
         '\n\nOuvrez outils/devis.html puis « Charger les briefs reçus » pour préparer le devis.'
     }); } catch (x) {}
     return out({ok: true});
@@ -107,7 +107,7 @@ function contact(b) {
   const cache = CacheService.getScriptCache(), n = +(cache.get('n') || 0);
   if (n >= 30) return out({ok: false});
   cache.put('n', String(n + 1), 600);
-  const projet = [txt(b.projectType, 60), txt(b.budget, 60), txt(b.deadline, 60)].join(' · ');
+  const projet = [txt(b.projectType, 60), txt(b.budget, 60), txt(b.deadline, 60)].join(' · ') + (b.source ? ' · vient de ' + txt(b.source, 60) : '');
   feuilleContacts().appendRow([new Date(), nom, email, projet, desc].map(sur));
   try { MailApp.sendEmail({to: Session.getEffectiveUser().getEmail(), replyTo: email, subject: 'Nouveau message · ' + nom,
     body: nom + '\n' + email + '\n\n' + projet + '\n\n' + desc}); } catch (x) {}

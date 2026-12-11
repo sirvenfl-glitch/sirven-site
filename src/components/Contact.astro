@@ -63,6 +63,7 @@ a{color:inherit}
 @media(min-width:600px){.options-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.top{padding:28px 44px 0}.page-wrap{grid-template-columns:.95fr 1.05fr;gap:64px;padding:70px 44px 100px}.left-panel{position:sticky;top:60px;align-self:start}.right-panel{padding:40px 38px}}
 </style>
+<script is:inline defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="top"><a class="logo" href={L+'/'}>sirven<span>.</span>dev</a><a href={L+'/'} data-en="Back to the city">Revenir dans la ville</a></div>
@@ -262,6 +263,8 @@ a{color:inherit}
 {EN&&<script is:inline>/* version anglaise : avant l'affichage, les textes data-en remplacent le français */
 document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset.en});document.querySelectorAll('[data-en-ph]').forEach(e=>{e.placeholder=e.dataset.enPh})</script>}
 <script>
+  import { source } from '../lib/source.js';
+  const SRC = source(location.search, document.referrer, location.hostname);
   const state = {
     currentStep: 1,
     totalSteps: 5,
@@ -407,7 +410,7 @@ document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset.en});do
     // text/plain : pas de requête préalable CORS, le script Google l'accepte directement
     if (BRIEF_URL) try {
       const { currentStep, totalSteps, ...data } = state;
-      const r = await fetch(BRIEF_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'contact', lang: EN ? 'en' : 'fr', ...data, ...labels, ms: Date.now() - t0 }) });
+      const r = await fetch(BRIEF_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'contact', source: SRC, lang: EN ? 'en' : 'fr', ...data, ...labels, ms: Date.now() - t0 }) });
       ok = (await r.json()).ok === true;
     } catch (e) {}
     btn.disabled = false;

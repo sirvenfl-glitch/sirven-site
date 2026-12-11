@@ -34,6 +34,7 @@ const jsonld={'@context':'https://schema.org','@type':'ProfessionalService',name
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>
 <link rel="stylesheet" href="/fonts/fonts.css">
+<script is:inline defer src="/_vercel/insights/script.js"></script>
 <style is:global>
 :root{--bg:#F4F2EE;--fg:#111;--acc:#2B3BFF;--pink:#E9A4D6;--card:rgba(255,255,255,.82);--mut:#6B6862}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -344,8 +345,12 @@ import * as THREE from 'three';
 /* ================= CONTENU : contenu.js (FR) + en.js (EN), langue lue sur <html lang> ================= */
 const GUIDE='Ren'; // autres pistes : Feen, Joe, Lou
 import {contenu,fourchette as F} from '../data/contenu.js';
+import {source} from '../lib/source.js';
 const LG=document.documentElement.lang==='en'?'en':'fr',EN=LG==='en',L=EN?'/en':'',tr=(fr,en)=>EN?en:fr,LOC=EN?'en-US':'fr-FR';
 const {NEEDS,WORKS}=contenu(LG),fourchette=(id,a)=>F(id,a,LG);
+// d'où vient le visiteur : joint à sa demande, et transmis à la page contact au moment du clic
+const SRC=source(location.search,document.referrer,location.hostname),CONTACT=L+'/contact'+(SRC?'?src='+SRC:'');
+if(SRC)addEventListener('click',e=>{const a=e.target.closest?.('a[href$="/contact"]');if(a)a.href=a.getAttribute('href')+'?src='+SRC},true);
 // exemples montrés dans chaque pièce (clés de WORKS) ; le reste est au musée
 const EXEMPLES={'site-simple':['metier-restaurant','metier-coiffeur','secours-pare-brise'],'boutique':['ozk-shop','blondelice'],
  'refonte':['agencelinky','emon','compose-paris'],'automatisation':['devis-auto'],'google-ads':['metier-page-ads','nexity'],
@@ -639,7 +644,7 @@ cv.addEventListener('pointermove',e=>{if(inside||trip)return;const q=ptr.get(e.p
  pan.add(d);clampPan();focus.copy(homeOff).add(pan)});
 const up=e=>{if(!ptr.has(e.pointerId))return;const q=ptr.get(e.pointerId);ptr.delete(e.pointerId);cv.style.cursor='';
  if(e.type==='pointerup'&&!ptr.size&&moved<6&&!inside)touche(e.clientX,e.clientY)};
-function touche(x,y){const i=pick(x,y);if(i===NS)openGuide();else if(i===NS+1)location.href=L+'/contact';else if(i>=0)location.hash=NEEDS[i].id;else poke(x,y)}
+function touche(x,y){const i=pick(x,y);if(i===NS)openGuide();else if(i===NS+1)location.href=CONTACT;else if(i>=0)location.hash=NEEDS[i].id;else poke(x,y)}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 // molette sur la ville, ou pincement au trackpad (ctrl + molette) n'importe où : on zoome la ville, jamais la page
 addEventListener('wheel',e=>{if(e.target!==cv&&!e.ctrlKey)return;e.preventDefault();if(inside||trip)return;zoomT=clampZ(zoomT*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)));clampPan()},{passive:false});
@@ -728,7 +733,7 @@ function openFourchette(id){const n=NEEDS.find(x=>x.id===id);if(!n)return;if(!Q_
   if(!document.getElementById('f-ok').checked)return msg.textContent=tr("Cochez la case pour accepter l'envoi de vos réponses.",'Tick the box to agree to sending your answers.');
   if(Date.now()-t0<5000)return msg.textContent=tr('Prenez quelques secondes pour relire vos réponses, puis renvoyez.','Take a few seconds to check your answers, then send again.');
   const f=fourchette(id,ans),b={need:id,needName:n.n,price:n.price,answers:Object.fromEntries(Object.entries(ans).filter(([,x])=>x).map(([k,x])=>[k,{q:qs.find(q=>q[0]===k)[1],v:x}])),
-   contact:{nom:v('f-nom'),email,tel:v('f-tel')},date:new Date().toISOString(),ref:'B'+Date.now().toString(36).toUpperCase(),fourchette:f?F(id,ans).texte:'',lang:LG,
+   contact:{nom:v('f-nom'),email,tel:v('f-tel')},source:SRC,date:new Date().toISOString(),ref:'B'+Date.now().toString(36).toUpperCase(),fourchette:f?F(id,ans).texte:'',lang:LG,
    shown:Object.entries(ans).filter(([,x])=>x).map(([k,x])=>{const j=qs.findIndex(q=>q[0]===k),o=qs[j][2];return{q:qd[j][1],v:Array.isArray(o)?qd[j][2][o.indexOf(x)]:x}})}; // shown : le PDF, dans la langue du visiteur
   msg.textContent='';e.submitter&&(e.submitter.disabled=true);let ok=false;
   // text/plain : pas de requête préalable CORS, le script Google l'accepte directement
@@ -837,7 +842,7 @@ function bindDevis(){dvT0=Date.now();const p=document.getElementById('dv-p'),up=
   w.document.write(pdfHTML(d));w.document.close()};
  document.getElementById('dv-mail').onclick=()=>{f.hidden=false;document.getElementById('dv-x').focus()};
  f.onsubmit=async ev=>{ev.preventDefault();const d=devisDoc(),email=document.getElementById('dv-x').value.trim();st.textContent=tr('Envoi…','Sending…');let ok=false;
-  if(BRIEF_URL)try{const r=await fetch(BRIEF_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'simulation',lang:LG,metier:d.m,entreprise:d.e,num:d.num,email,ms:Date.now()-dvT0})});ok=(await r.json()).ok===true}catch(e){}
+  if(BRIEF_URL)try{const r=await fetch(BRIEF_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'simulation',source:SRC,lang:LG,metier:d.m,entreprise:d.e,num:d.num,email,ms:Date.now()-dvT0})});ok=(await r.json()).ok===true}catch(e){}
   st.textContent=ok?tr(`Envoyé à ${email}. Regardez aussi vos indésirables.`,`Sent to ${email}. Check your spam folder too.`):tr("L'envoi n'a pas marché. Téléchargez le PDF, il contient le même devis.",'Sending failed. Download the PDF, it has the same quote.');if(ok)f.hidden=true}}
 function tilt(){if(still||mobile)return;document.querySelectorAll('.board').forEach(c=>{c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateX(${-y*5}deg) rotateY(${x*6}deg) translateZ(8px)`};c.onpointerleave=()=>{c.style.transform=''}})}
 
@@ -907,7 +912,7 @@ async function envoyer(t){if(iaOff||busy)return;ch.innerHTML='';say(t,1);gtxt.va
  const a=r.action;if(!a)return;
  if(a.type==='lieu')setTimeout(()=>{location.hash=a.id;if(mobile)closeGuide()},700);
  else if(a.type==='fourchette')setTimeout(()=>{closeGuide();openFourchette(a.id)},700);
- else if(a.type==='contact')setTimeout(()=>{location.href=L+'/contact'},900)}
+ else if(a.type==='contact')setTimeout(()=>{location.href=CONTACT},900)}
 function openGuide(){document.body.classList.add('guide-open');if(!log.children.length)iaOff?start():ia();if(location.hash==='#guide')history.replaceState(null,'',inside?'#'+inside:location.pathname+location.search)}
 const card=w=>{const inner=`<img src="/musee/${w.k}.jpg" alt="${tr("Page d'accueil : ",'Home page: ')}${w.name}" loading="lazy" width="1280" height="800"><div><small>${w.tag}</small><b>${w.name}</b><span>${w.angle}</span>${w.url?`<em>${w.url.replace(/^https?:\/\/(www\.)?|\/$/g,'')} ↗</em>`:''}</div>`;
   return w.url?`<a class="work" href="${w.url}" target="_blank" rel="noopener">${inner}</a>`:`<div class="work">${inner}</div>`};
