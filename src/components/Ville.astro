@@ -213,7 +213,10 @@ header .logo{cursor:pointer}
 #page .l a b{font-size:16px}#page .l a span{grid-column:1;font-size:13.5px;color:var(--mut);line-height:1.35}
 #page .l a small{grid-column:1;font-size:13.5px;font-weight:700;color:var(--acc)}
 #page .l a:after{content:'›';grid-column:2;grid-row:1/4;font-size:24px;color:var(--acc)}
-#page .pied{margin-top:30px;font-size:13px;color:var(--mut)}#page .pied a{color:inherit}
+#page .pied{margin-top:30px;font-size:13px;color:var(--mut)}#page .pied a{color:inherit;padding:14px 0} /* en ligne : la zone tactile grandit, la mise en page ne bouge pas */
+.tel #plus{position:relative}.tel #plus:after,#explorer:after{content:'';position:absolute;inset:-7px -2px}
+.tel.ctl-open .ctl button,.tel.ctl-open .ctl .lang{min-height:44px;display:flex;align-items:center;justify-content:center}
+.tel .crumb button{padding:14px 0;margin:-14px 0}
 .night #page .l a{background:rgba(255,255,255,.07)}.night #page .l a small{color:#A3ACFF}
 .tel #plus{display:block;font-size:22px;line-height:1;padding:4px 10px}.tel .ctl{display:none}
 .tel.ctl-open .ctl{display:flex;position:fixed;top:58px;right:14px;flex-direction:column;align-items:stretch;gap:8px;background:var(--card);padding:10px;border-radius:14px;box-shadow:0 20px 40px -20px rgba(20,20,60,.35)}
