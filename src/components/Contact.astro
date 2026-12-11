@@ -22,6 +22,7 @@ a{color:inherit}
 .top{max-width:1180px;margin:0 auto;padding:24px 24px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500}
 .top a:not(.logo){padding:12px 0;margin:-12px 0}
 :focus-visible{outline:3px solid #2B3BFF;outline-offset:2px}
+.legal{max-width:1180px;margin:0 auto;padding:0 24px 32px;font-size:13px;color:var(--mut)}.legal a{padding:14px 0}
 .logo{font:800 24px 'Bricolage Grotesque';text-decoration:none;letter-spacing:-.03em}.logo span{color:var(--acc)}
 .page-wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px;display:grid;gap:36px}
 .left-panel{position:relative;padding-left:22px}
@@ -260,6 +261,7 @@ a{color:inherit}
 
     </div>
   </div>
+<footer class="legal"><a href={EN?'/en/legal-notice':'/mentions-legales'}>{EN?'Legal notice':'Mentions légales'}</a> · <a href="/confidentialite">{EN?'Privacy policy (in French)':'Confidentialité'}</a></footer>
 {EN&&<script is:inline>/* version anglaise : avant l'affichage, les textes data-en remplacent le français */
 document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset.en});document.querySelectorAll('[data-en-ph]').forEach(e=>{e.placeholder=e.dataset.enPh})</script>}
 <script>

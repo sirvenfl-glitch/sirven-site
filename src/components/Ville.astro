@@ -87,6 +87,9 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 #tags a:after{content:'';position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
 #tags a.on{background:var(--acc);color:#fff}#tags a.on b{color:#fff}
 .hint{position:fixed;z-index:3;left:44px;bottom:34px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mut);display:flex;gap:10px;align-items:center}
+.inside #pied,.trip #pied{opacity:0;pointer-events:none}
+#pied{position:fixed;z-index:3;left:44px;bottom:6px;font-size:12px;color:var(--mut)}#pied a{color:inherit;padding:6px 0}
+#sheet .legal{grid-column:1/-1;text-align:center;font-size:12px;color:var(--mut)}#sheet .grid .legal a{display:inline-block;background:none;padding:6px 0;color:inherit;font-weight:500;text-decoration:underline}
 .hint:before{content:'';width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px rgba(43,59,255,.18)}
 /* mobile sheet: the selected need + all needs on demand */
 #sheet{display:none}
@@ -177,7 +180,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 #kbd a{color:#111;padding:6px 10px;font-weight:600;font-size:14px}#inside:focus{outline:none}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}.night :focus-visible{outline-color:#A3ACFF}
 @media(max-width:999px){
-  .hint{display:none}
+  .hint,#pied{display:none}
   #tags a{padding:5px 8px;border-radius:999px;font-size:12px}#tags a i{display:block;font-weight:700}
   #zoom{right:auto;left:14px;bottom:150px;flex-direction:row}#tags a span,#tags a b{display:none}
   #tags a:after{bottom:-4px;width:8px;height:8px}
@@ -316,6 +319,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
 </section>
 <div id="tags"></div>
 <div class="hint">{tr('Glissez pour explorer la ville, cliquez sur un lieu pour y entrer','Drag to explore the city, click a place to step inside')}</div>
+<footer id="pied"><a href={tr('/mentions-legales','/en/legal-notice')}>{tr('Mentions légales','Legal notice')}</a> · <a href="/confidentialite" hreflang="fr">{tr('Confidentialité','Privacy policy (in French)')}</a></footer>
 <div id="sheet"></div>
 <div id="page"></div>
 <div id="zoom" aria-label="Zoom"><button id="zoom-in" aria-label={tr('Zoomer','Zoom in')}>+</button><button id="zoom-out" aria-label={tr('Dézoomer','Zoom out')}>&minus;</button><button id="zoom-home" aria-label={tr('Recentrer la ville','Recenter the city')}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
@@ -331,7 +335,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
  </article>)}
  <h2>{tr('Réalisations','Work')}</h2>
  <ul>{works.map(w=><li>{w.url?<a href={w.url} tabindex="-1">{w.name}</a>:w.name} ({w.cat}, {w.tag}) : {w.angle}</li>)}</ul>
- <p><a href={L+'/contact'} tabindex="-1">{tr('Me contacter','Contact me')}</a> · <a href="/confidentialite" hreflang="fr" tabindex="-1">{tr('Confidentialité','Privacy policy (in French)')}</a></p>
+ <p><a href={L+'/contact'} tabindex="-1">{tr('Me contacter','Contact me')}</a> · <a href={tr('/mentions-legales','/en/legal-notice')} tabindex="-1">{tr('Mentions légales','Legal notice')}</a> · <a href="/confidentialite" hreflang="fr" tabindex="-1">{tr('Confidentialité','Privacy policy (in French)')}</a></p>
 </section>
 <main id="inside" aria-live="polite" tabindex="-1"></main>
 <button id="guide-btn" aria-label={tr('Ouvrir le guide','Open the guide')}><i></i><span>{tr('Une question ? Demandez au guide','A question? Ask the guide')}</span></button>
@@ -600,7 +604,7 @@ pageEl.innerHTML=`<div class="band"><button id="explorer">${tr('Explorer la vill
 <h2>${tr('Ce que je construis pour vous','What I build for you')}</h2><div class="l">${NEEDS.filter(n=>!n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
 <h2>${tr('Déjà en ligne','Already live')}</h2><div class="l">${NEEDS.filter(n=>n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
 <h2>${tr('On en parle ?','Shall we talk?')}</h2><div class="l"><a href="${L}/contact"><b>${tr('Parlons de votre projet','Tell me about your project')}</b><span>${tr('Cinq questions courtes, réponse sous 24 h','Five short questions, reply within 24 hours')}</span></a></div>
-<p class="pied"><a href="/confidentialite" hreflang="fr">${tr('Confidentialité','Privacy policy (in French)')}</a> · <a class="lang" href="${EN?'/':'/en/'}" hreflang="${EN?'fr':'en'}" lang="${EN?'fr':'en'}">${EN?'Version française':'English version'}</a></p></div>`;
+<p class="pied"><a href="${tr('/mentions-legales','/en/legal-notice')}">${tr('Mentions légales','Legal notice')}</a> · <a href="/confidentialite" hreflang="fr">${tr('Confidentialité','Privacy policy (in French)')}</a> · <a class="lang" href="${EN?'/':'/en/'}" hreflang="${EN?'fr':'en'}" lang="${EN?'fr':'en'}">${EN?'Version française':'English version'}</a></p></div>`;
 document.getElementById('p-guide').onclick=()=>openGuide();
 // lien d'évitement : le router lit location.hash, on déplace le focus sans le changer
 document.getElementById('skip').onclick=e=>{e.preventDefault();(inside?insideEl.querySelector('a,button,input'):tel()?pageEl.querySelector('.l a'):document.querySelector('#kbd a'))?.focus()};
@@ -617,7 +621,7 @@ const plus=document.getElementById('plus');plus.onclick=()=>plus.setAttribute('a
 function drawSheet(){
  const n=NEEDS[cur];sheet.innerHTML=`<div class="cur"><i>${String(cur+1).padStart(2,'0')}</i><b>${n.n}</b><small>${n.price}</small><a class="btn" href="#${n.id}">${tr('Entrer','Enter')}</a></div>
  <button class="all">${sheet.classList.contains('open')?tr('Masquer','Hide'):tr('Voir tous les lieux et « je ne sais pas »',"See all places and \"I'm not sure\"")}</button>
- <div class="grid">${NEEDS.map(m=>`<a href="#${m.id}">${m.n}<small>${m.price}</small></a>`).join('')}${LIENS}</div>`;
+ <div class="grid">${NEEDS.map(m=>`<a href="#${m.id}">${m.n}<small>${m.price}</small></a>`).join('')}${LIENS}<p class="legal"><a href="${tr('/mentions-legales','/en/legal-notice')}">${tr('Mentions légales','Legal notice')}</a> · <a href="/confidentialite" hreflang="fr">${tr('Confidentialité','Privacy policy')}</a></p></div>`;
  sheet.querySelector('.all').onclick=()=>{sheet.classList.toggle('open');drawSheet()};
  }
 const liste=document.getElementById('liste');
