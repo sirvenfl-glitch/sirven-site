@@ -290,7 +290,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
 </style>
 </head>
 <body>
-<canvas id="gl"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
 <header>
  <div class="logo d">sirven<i>.</i>dev</div>
  <nav class="crumb" aria-label={tr("Fil d'Ariane","Breadcrumb")}><button id="back">{tr('La ville','The city')}</button><span>›</span><button id="crumb-cur"></button><span class="cf">›</span><span id="crumb-f"></span></nav>
@@ -330,7 +330,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
 <aside id="guide" aria-label="Guide">
  <div class="top"><i></i><div><b id="gname">{tr('Le guide','The guide')}</b><em class="ia" hidden>{tr('IA','AI')}</em><small>{tr('Je vous oriente, sans engagement','I point you the right way, no commitment')}</small></div><button id="gclose" aria-label={tr('Fermer','Close')}>×</button></div>
  <div id="log"></div><div id="choices"></div>
- <form id="gin" hidden><input id="gtxt" autocomplete="on"><button class="btn" aria-label={tr('Valider','Send')}>→</button></form>
+ <form id="gin" hidden><input id="gtxt" autocomplete="on" aria-label={tr('Votre message','Your message')}><button class="btn" aria-label={tr('Valider','Send')}>→</button></form>
 </aside>
 
 <script>
