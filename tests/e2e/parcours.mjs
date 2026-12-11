@@ -12,7 +12,7 @@ for (const [nom, dev] of [['iPhone 13', devices['iPhone 13']], ['iPhone SE', dev
     assert.ok(await p.getByRole('button', { name: "Je sais ce qu'il me faut" }).isVisible());
     assert.ok(await p.getByRole('button', { name: 'Aidez-moi à choisir' }).isVisible()) });
   await check(`${nom} : le titre tient dans 32 % de la hauteur`, async () => {
-    const h = await p.locator(tel ? '#page h1' : '.hero').boundingBox(); const vh = p.viewportSize().height;
+    const h = await p.locator(tel ? '#page .titre' : '.hero').boundingBox(); const vh = p.viewportSize().height;
     if (tel) assert.ok(h.y + h.height <= vh, `titre hors du premier écran : ${h.y + h.height} > ${vh}`); // téléphone : la ville en bandeau, le titre juste dessous
     else if (nom !== 'ordinateur') assert.ok(h.y + h.height <= vh * .32 + 62, `${h.y + h.height} > ${vh * .32 + 62}`) });
   await check(`${nom} : l'en-tête tient sur une ligne`, async () => {

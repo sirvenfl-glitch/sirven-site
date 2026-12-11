@@ -22,7 +22,7 @@ function doPost(e) {
       to: Session.getEffectiveUser().getEmail(),
       replyTo: c.email,
       subject: 'Nouveau brief ' + b.ref + ' · ' + b.needName + ' · ' + c.nom,
-      body: c.nom + '\n' + c.email + (c.tel ? '\n' + c.tel : '') + '\n\n' + b.needName + ' (' + (b.price || '') + ')' + (b.fourchette ? '\nFourchette affichée : ' + b.fourchette : '') + '\n\n' + rep +
+      body: c.nom + '\n' + c.email + (c.tel ? '\n' + c.tel : '') + (b.source ? '\nVient de : ' + String(b.source).slice(0, 60) : '') + '\n\n' + b.needName + ' (' + (b.price || '') + ')' + (b.fourchette ? '\nFourchette affichée : ' + b.fourchette : '') + '\n\n' + rep +
         '\n\nOuvrez outils/devis.html puis « Charger les briefs reçus » pour préparer le devis.'
     }); } catch (x) {}
     return out({ok: true});
@@ -88,13 +88,13 @@ function simulation(b) {
     '<tr><td colspan="3"><b>Total TTC</b></td><td style="text-align:right"><b>' + eur(ht * 1.2) + '</b></td></tr></table>' +
     '<p style="color:#6b6f7b;font-size:12px">Prix fictifs, pour l\'exemple. Vous voulez le même système pour votre activité ? Répondez simplement à cet e-mail.</p><p>Sirven</p></div>';
   MailApp.sendEmail({to: email, subject: 'Votre devis simulé n° ' + num, htmlBody: html, name: 'Sirven', replyTo: Session.getEffectiveUser().getEmail()});
-  feuilleSim().appendRow([new Date(), email, m, ent, num].map(sur));
+  feuilleSim().appendRow([new Date(), email, m, ent, num, txt(b.source, 60)].map(sur));
   return out({ok: true});
 }
 function feuilleSim() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let s = ss.getSheetByName('Simulations');
-  if (!s) { s = ss.insertSheet('Simulations'); s.appendRow(['Date', 'E-mail', 'Métier', 'Entreprise', 'Numéro']); }
+  if (!s) { s = ss.insertSheet('Simulations'); s.appendRow(['Date', 'E-mail', 'Métier', 'Entreprise', 'Numéro', 'Vient de']); }
   return s;
 }
 
@@ -107,7 +107,7 @@ function contact(b) {
   const cache = CacheService.getScriptCache(), n = +(cache.get('n') || 0);
   if (n >= 30) return out({ok: false});
   cache.put('n', String(n + 1), 600);
-  const projet = [txt(b.projectType, 60), txt(b.budget, 60), txt(b.deadline, 60)].join(' · ');
+  const projet = [txt(b.projectType, 60), txt(b.budget, 60), txt(b.deadline, 60)].join(' · ') + (b.source ? ' · vient de ' + txt(b.source, 60) : '');
   feuilleContacts().appendRow([new Date(), nom, email, projet, desc].map(sur));
   try { MailApp.sendEmail({to: Session.getEffectiveUser().getEmail(), replyTo: email, subject: 'Nouveau message · ' + nom,
     body: nom + '\n' + email + '\n\n' + projet + '\n\n' + desc}); } catch (x) {}

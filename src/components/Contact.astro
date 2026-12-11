@@ -20,6 +20,9 @@ const {lang='fr'}=Astro.props,EN=lang==='en',L=EN?'/en':'';
 body{font:16px/1.6 Onest,system-ui,sans-serif;color:var(--fg);background:var(--bg);min-height:100vh}
 a{color:inherit}
 .top{max-width:1180px;margin:0 auto;padding:24px 24px 0;display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:500}
+.top a:not(.logo){padding:12px 0;margin:-12px 0}
+:focus-visible{outline:3px solid #2B3BFF;outline-offset:2px}
+.legal{max-width:1180px;margin:0 auto;padding:0 24px 32px;font-size:13px;color:var(--mut)}.legal a{padding:14px 0}
 .logo{font:800 24px 'Bricolage Grotesque';text-decoration:none;letter-spacing:-.03em}.logo span{color:var(--acc)}
 .page-wrap{max-width:1180px;margin:0 auto;padding:40px 24px 80px;display:grid;gap:36px}
 .left-panel{position:relative;padding-left:22px}
@@ -43,7 +46,7 @@ a{color:inherit}
 .field-input:focus,.field-textarea:focus{outline:none;border-color:var(--acc)}
 .field-error{display:none;margin-top:8px;font-size:13px;font-weight:500;color:#C8402B}.field-error.visible{display:block}
 .options-grid{display:grid;gap:10px;margin-top:24px}
-.option-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:500;transition:border-color .2s,background .2s,transform .2s}
+.option-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font:500 16px/1.6 Onest,system-ui,sans-serif;color:var(--fg);text-align:left;transition:border-color .2s,background .2s,transform .2s}
 .option-item:hover{border-color:var(--acc);transform:translateY(-1px)}
 .option-item.selected{border-color:var(--acc);background:rgba(43,59,255,.06)}
 .option-check{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(20,20,60,.25);transition:.2s}
@@ -61,6 +64,7 @@ a{color:inherit}
 @media(min-width:600px){.options-grid{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.top{padding:28px 44px 0}.page-wrap{grid-template-columns:.95fr 1.05fr;gap:64px;padding:70px 44px 100px}.left-panel{position:sticky;top:60px;align-self:start}.right-panel{padding:40px 38px}}
 </style>
+<script is:inline defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <div class="top"><a class="logo" href={L+'/'}>sirven<span>.</span>dev</a><a href={L+'/'} data-en="Back to the city">Revenir dans la ville</a></div>
@@ -95,12 +99,12 @@ a{color:inherit}
         </div>
         <div class="fields">
           <div class="field-group">
-            <label class="field-label" data-fr="Prénom / Nom" data-en="First / Last name">Prénom / Nom</label>
+            <label class="field-label" for="field-name" data-fr="Prénom / Nom" data-en="First / Last name">Prénom / Nom</label>
             <input class="field-input" type="text" id="field-name" placeholder="Jean Dupont" data-en-ph="Jane Smith" autocomplete="name" />
             <span class="field-error" id="err-name" data-en="This field is required.">Ce champ est requis.</span>
           </div>
           <div class="field-group">
-            <label class="field-label">Email</label>
+            <label class="field-label" for="field-email">Email</label>
             <input class="field-input" type="email" id="field-email" placeholder="jean@exemple.fr" data-en-ph="jane@example.com" autocomplete="email" />
             <span class="field-error" id="err-email" data-en="Enter a valid email.">Entrez un email valide.</span>
           </div>
@@ -121,30 +125,30 @@ a{color:inherit}
           <h2 class="step-title" data-fr="Quel est votre besoin ?" data-en="What do you need?">Quel est votre besoin&nbsp;?</h2>
         </div>
         <div class="options-grid">
-          <div class="option-item" onclick="selectOption('projectType', 'site', this)">
-            <span class="option-label">Un site web</span>
+          <button type="button" class="option-item" onclick="selectOption('projectType', 'site', this)">
+            <span class="option-label" data-en="A website">Un site web</span>
             <span class="option-check"></span>
-          </div>
-          <div class="option-item" onclick="selectOption('projectType', 'boutique', this)">
-            <span class="option-label">Une boutique en ligne</span>
+          </button>
+          <button type="button" class="option-item" onclick="selectOption('projectType', 'boutique', this)">
+            <span class="option-label" data-en="An online shop">Une boutique en ligne</span>
             <span class="option-check"></span>
-          </div>
-          <div class="option-item" onclick="selectOption('projectType', 'pub', this)">
-            <span class="option-label">De la publicité (Google, réseaux sociaux)</span>
+          </button>
+          <button type="button" class="option-item" onclick="selectOption('projectType', 'pub', this)">
+            <span class="option-label" data-en="Advertising (Google, social media)">De la publicité (Google, réseaux sociaux)</span>
             <span class="option-check"></span>
-          </div>
-          <div class="option-item" onclick="selectOption('projectType', 'app', this)">
-            <span class="option-label">Une application ou un logiciel sur mesure</span>
+          </button>
+          <button type="button" class="option-item" onclick="selectOption('projectType', 'app', this)">
+            <span class="option-label" data-en="A custom app or software">Une application ou un logiciel sur mesure</span>
             <span class="option-check"></span>
-          </div>
-          <div class="option-item" onclick="selectOption('projectType', 'automation', this)">
-            <span class="option-label">Une automatisation</span>
+          </button>
+          <button type="button" class="option-item" onclick="selectOption('projectType', 'automation', this)">
+            <span class="option-label" data-en="An automation">Une automatisation</span>
             <span class="option-check"></span>
-          </div>
-          <div class="option-item" onclick="selectOption('projectType', 'both', this)">
-            <span class="option-label">Plusieurs de ces besoins</span>
+          </button>
+          <button type="button" class="option-item" onclick="selectOption('projectType', 'both', this)">
+            <span class="option-label" data-en="Several of these">Plusieurs de ces besoins</span>
             <span class="option-check"></span>
-          </div>
+          </button>
         </div>
         <span class="field-error" id="err-projectType" data-en="Choose an option.">Sélectionnez une option.</span>
         <div class="step-nav">
@@ -186,22 +190,22 @@ a{color:inherit}
           <h2 class="step-title" data-fr="Quand souhaitez-vous démarrer ?" data-en="When do you want to start?">Quand souhaitez-vous démarrer&nbsp;?</h2>
         </div>
         <div class="options-grid">
-          <div class="option-item" onclick="selectOption('deadline', 'asap', this)">
+          <button type="button" class="option-item" onclick="selectOption('deadline', 'asap', this)">
             <span class="option-label" data-fr="Dans les 2 semaines" data-en="Within 2 weeks">Dans les 2 semaines</span>
             <span class="option-check"></span>
-          </div>
-          <div class="option-item" onclick="selectOption('deadline', 'month', this)">
+          </button>
+          <button type="button" class="option-item" onclick="selectOption('deadline', 'month', this)">
             <span class="option-label" data-fr="Dans le mois" data-en="Within the month">Dans le mois</span>
             <span class="option-check"></span>
-          </div>
-          <div class="option-item" onclick="selectOption('deadline', 'quarter', this)">
+          </button>
+          <button type="button" class="option-item" onclick="selectOption('deadline', 'quarter', this)">
             <span class="option-label" data-fr="Dans 1 à 3 mois" data-en="In 1 to 3 months">Dans 1 à 3 mois</span>
             <span class="option-check"></span>
-          </div>
-          <div class="option-item" onclick="selectOption('deadline', 'undefined', this)">
+          </button>
+          <button type="button" class="option-item" onclick="selectOption('deadline', 'undefined', this)">
             <span class="option-label" data-fr="Pas encore défini" data-en="Not yet defined">Pas encore défini</span>
             <span class="option-check"></span>
-          </div>
+          </button>
         </div>
         <span class="field-error" id="err-deadline" data-en="Choose an option.">Sélectionnez une option.</span>
         <div class="step-nav">
@@ -224,7 +228,7 @@ a{color:inherit}
         </div>
         <div class="fields">
           <div class="field-group">
-            <label class="field-label" data-fr="Description" data-en="Description">Description</label>
+            <label class="field-label" for="field-desc" data-fr="Description" data-en="Description">Description</label>
             <textarea class="field-textarea" id="field-desc" placeholder="Votre activité, ce que vous voulez accomplir, ce que vous avez déjà ou pas encore…" data-en-ph="Your business, what you want to achieve, what you already have or not yet…"></textarea>
             <span class="field-error" id="err-desc" data-en="Describe your project.">Décrivez votre projet.</span>
           </div>
@@ -257,9 +261,12 @@ a{color:inherit}
 
     </div>
   </div>
+<footer class="legal"><a href={EN?'/en/legal-notice':'/mentions-legales'}>{EN?'Legal notice':'Mentions légales'}</a> · <a href="/confidentialite">{EN?'Privacy policy (in French)':'Confidentialité'}</a></footer>
 {EN&&<script is:inline>/* version anglaise : avant l'affichage, les textes data-en remplacent le français */
 document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset.en});document.querySelectorAll('[data-en-ph]').forEach(e=>{e.placeholder=e.dataset.enPh})</script>}
 <script>
+  import { source } from '../lib/source.js';
+  const SRC = source(location.search, document.referrer, location.hostname);
   const state = {
     currentStep: 1,
     totalSteps: 5,
@@ -328,7 +335,8 @@ document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset.en});do
     state.budget = '';
     container.innerHTML = '';
     (budgetOptions[type] || budgetOptions.site).forEach(opt => {
-      const div = document.createElement('div');
+      const div = document.createElement('button');
+      div.type = 'button';
       div.className = 'option-item';
       div.innerHTML = `<span class="option-label">${EN ? enLabel(opt.value, type) : opt.label}</span><span class="option-check"></span>`;
       div.onclick = () => (window as any).selectOption('budget', opt.value, div);
@@ -404,7 +412,7 @@ document.querySelectorAll('[data-en]').forEach(e=>{e.innerHTML=e.dataset.en});do
     // text/plain : pas de requête préalable CORS, le script Google l'accepte directement
     if (BRIEF_URL) try {
       const { currentStep, totalSteps, ...data } = state;
-      const r = await fetch(BRIEF_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'contact', lang: EN ? 'en' : 'fr', ...data, ...labels, ms: Date.now() - t0 }) });
+      const r = await fetch(BRIEF_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ type: 'contact', source: SRC, lang: EN ? 'en' : 'fr', ...data, ...labels, ms: Date.now() - t0 }) });
       ok = (await r.json()).ok === true;
     } catch (e) {}
     btn.disabled = false;

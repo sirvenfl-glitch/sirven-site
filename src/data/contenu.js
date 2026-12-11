@@ -25,7 +25,7 @@ export const NEEDS=[
  {id:'google-ads',court:'Google Ads',fourchette:{audit:190,mois:300},n:'Google Ads',line:'Des appels de clients qui vous cherchent',price:'audit 190 €',sim:'google',
   lieu:'Ici, on fait sonner votre téléphone avec des clients qui cherchent déjà ce que vous faites.',
   ensemble:['Un audit de votre compte ou de votre marché : 190 €','Création et réglage des campagnes','Suivi des appels obtenus'],
-  garantie:'Premier mois de gestion offert : je gère votre compte un mois pour obtenir 10 appels, avec au moins 400 € de budget publicitaire payé à Google.',
+  garantie:'Premier mois de gestion offert : je gère votre compte un mois avec un objectif de 10 appels, pour au moins 400 € de budget publicitaire payé à Google. Si les 10 appels ne sont pas atteints, vous ne payez pas mon travail. Le budget versé à Google, lui, reste dépensé.',
   credit:'Un appel compte s\'il dure plus de 30 secondes et passe par le numéro suivi dans Google Ads. Google offre aussi un crédit aux nouveaux annonceurs, par exemple 400 € offerts pour 400 € dépensés : le montant exact s\'affiche à la création de votre compte.',
   ensuite:['Audit','On fixe ensemble le budget et la zone','Lancement des campagnes','Bilan des appels à la fin du mois']},
  {id:'social-ads',court:'Réseaux',fourchette:{min:300,max:800,unite:'€/mois'},n:'Publicité réseaux sociaux',line:'Instagram et Facebook',price:'dès 300 €/mois',sim:'social',
@@ -70,7 +70,7 @@ export const WORKS=[
   {k:'emoi-agency',name:'Emoi Agency',url:'https://emoi-agency.fr/',tag:'Agence digitale',angle:'Identité forte pour une agence en lancement'},
   {k:'inspi-officiel',name:'Inspi Officiel',url:'https://inspiofficiel.fr/',tag:'École de cinéma',angle:'Présence digitale qui reflète l\'univers créatif'},
   {k:'secours-pare-brise',name:'Secours Pare-Brise',url:'https://www.secoursparebrise.fr/',tag:'Services auto',angle:'Site vitrine avec devis en ligne, pensé pour le référencement local'}]},
- {cat:'Maquettes par métier',items:[
+ {cat:'Maquettes par métier',maquettes:true,items:[
   {k:'metier-restaurant',name:'La Craie',url:'https://4dayvelopment.fr/exemples/restaurant',tag:'Restaurant',angle:'Bistrot parisien : l\'ardoise du jour mise en avant, réservation en un clic'},
   {k:'metier-coiffeur',name:'Trois Fauteuils',url:'https://4dayvelopment.fr/exemples/coiffeur',tag:'Coiffeur et barbier',angle:'Chaque coiffeur avec ses dispos du jour, réservation directe'},
   {k:'metier-institut',name:'Lunule',url:'https://4dayvelopment.fr/exemples/institut',tag:'Onglerie',angle:'On essaie sa couleur de vernis à l\'écran avant de réserver'},
@@ -103,4 +103,4 @@ export function fourchette(id,answers={},lang='fr'){const n=NEEDS.find(x=>x.id==
 // Le contenu dans la langue de la page : l'anglais remplace seulement les textes.
 export function contenu(lang){if(lang!=='en')return{NEEDS,WORKS};
  return{NEEDS:NEEDS.map(n=>({...n,...NEEDS_EN[n.id]})),
-  WORKS:WORKS.map(w=>({cat:CATS_EN[w.cat]||w.cat,items:w.items.map(i=>{const e=WORKS_EN[i.k];return e?{...i,tag:e[0],angle:e[1],name:e[2]||i.name}:i})}))}}
+  WORKS:WORKS.map(w=>({...w,cat:CATS_EN[w.cat]||w.cat,items:w.items.map(i=>{const e=WORKS_EN[i.k];return e?{...i,tag:e[0],angle:e[1],name:e[2]||i.name}:i})}))}}

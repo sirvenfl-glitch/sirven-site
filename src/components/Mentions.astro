@@ -1,0 +1,55 @@
+---
+// Mentions légales. Valeurs du registre des entreprises, relevées le 11/12/2026.
+// L'adresse du siège n'est pas publiée ici (choix du 11/12/2026).
+const {lang='fr'}=Astro.props,EN=lang==='en',L=EN?'/en':'',tr=(fr,en)=>EN?en:fr;
+const TEL=EN?'+33 6 85 42 55 19':'06 85 42 55 19';
+const URL='https://www.sirven.dev'+(EN?'/en/legal-notice':'/mentions-legales');
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{tr('Mentions légales','Legal notice')} · sirven.dev</title>
+<meta name="description" content={tr("Qui édite sirven.dev et qui l'héberge.",'Who publishes sirven.dev and who hosts it.')}>
+<link rel="canonical" href={URL}>
+<link rel="alternate" hreflang="fr" href="https://www.sirven.dev/mentions-legales"><link rel="alternate" hreflang="en" href="https://www.sirven.dev/en/legal-notice"><link rel="alternate" hreflang="x-default" href="https://www.sirven.dev/mentions-legales">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style is:global>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16.5px/1.65 Onest,system-ui,sans-serif;color:#15172a;background:#f4f2ee;padding:28px 22px 60px}
+a{color:#2b3bff}
+:focus-visible{outline:3px solid #2b3bff;outline-offset:2px}
+.top{max-width:760px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.top a:not(.logo){padding:12px 0;margin:-12px 0}
+.logo{font:800 22px 'Bricolage Grotesque';color:#15172a;text-decoration:none;letter-spacing:-.03em}.logo span{color:#2b3bff}
+main,footer{max-width:760px;margin:56px auto 0}
+h1{font:800 clamp(40px,7vw,64px)/1 'Bricolage Grotesque';letter-spacing:-.04em;margin-bottom:18px}
+h2{font:800 26px/1.1 'Bricolage Grotesque';letter-spacing:-.02em;margin:44px 0 14px}
+footer{font-size:14px}footer a{padding:14px 0}
+</style>
+<script is:inline defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="top"><a class="logo" href={L+'/'}>sirven<span>.</span>dev</a><a href={L+'/'}>{tr('Revenir dans la ville','Back to the city')}</a></div>
+<main>
+ <h1>{tr('Mentions légales','Legal notice')}</h1>
+
+ <h2>{tr('Éditeur du site','Publisher')}</h2>
+ <p>FLAYNN, {tr('société par actions simplifiée (SAS) au capital de 100 €','a French simplified joint-stock company (SAS) with a share capital of €100')}<br>
+ RCS Paris 104 577 812<br>
+ E-mail : <a href="mailto:contact@sirven.dev">contact@sirven.dev</a><br>
+ {tr('Téléphone','Phone')} : <a href="tel:+33685425519">{TEL}</a></p>
+
+ <h2>{tr('Directeur de la publication','Publication director')}</h2>
+ <p>Sirven Ouamba, {tr('président','president')}</p>
+
+ <h2>{tr('Hébergeur','Hosting provider')}</h2>
+ <p>Vercel Inc.<br>440 N Barranca Avenue #4133, Covina, CA 91723, {tr('États-Unis','United States')}<br><a href="https://vercel.com" rel="noopener">vercel.com</a></p>
+
+ <h2>{tr('Vos données','Your data')}</h2>
+ <p><a href="/confidentialite" hreflang="fr">{tr('Politique de confidentialité','Privacy policy (in French)')}</a></p>
+</main>
+<footer><a href={L+'/contact'}>{tr('Me contacter','Contact me')}</a></footer>
+</body>
+</html>
