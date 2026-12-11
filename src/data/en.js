@@ -24,7 +24,7 @@ export const NEEDS_EN={
  'google-ads':{court:'Google Ads',n:'Google Ads',line:'Calls from customers already looking for you',price:'audit €190',
   lieu:'This is where we make your phone ring with customers already searching for what you do.',
   ensemble:['An audit of your account or your market: €190','Campaign setup and tuning','Tracking of the calls you get'],
-  garantie:'First month of management free: I run your account for one month to get 10 calls, with at least €400 of ad budget paid to Google.',
+  garantie:'First month of management free: I run your account for one month with a target of 10 calls, with at least €400 of ad budget paid to Google. If the 10 calls are not reached, you do not pay for my work. The budget paid to Google is still spent.',
   credit:'A call counts if it lasts more than 30 seconds and goes through the tracked number in Google Ads. Google also gives credit to new advertisers, for example €400 back for €400 spent: the exact amount shows when you create your account.',
   ensuite:['Audit','We set the budget and the area together','Campaign launch','Call report at the end of the month']},
  'social-ads':{court:'Social',n:'Social media ads',line:'Instagram and Facebook',price:'from €300/month',

@@ -25,7 +25,7 @@ export const NEEDS=[
  {id:'google-ads',court:'Google Ads',fourchette:{audit:190,mois:300},n:'Google Ads',line:'Des appels de clients qui vous cherchent',price:'audit 190 €',sim:'google',
   lieu:'Ici, on fait sonner votre téléphone avec des clients qui cherchent déjà ce que vous faites.',
   ensemble:['Un audit de votre compte ou de votre marché : 190 €','Création et réglage des campagnes','Suivi des appels obtenus'],
-  garantie:'Premier mois de gestion offert : je gère votre compte un mois pour obtenir 10 appels, avec au moins 400 € de budget publicitaire payé à Google.',
+  garantie:'Premier mois de gestion offert : je gère votre compte un mois avec un objectif de 10 appels, pour au moins 400 € de budget publicitaire payé à Google. Si les 10 appels ne sont pas atteints, vous ne payez pas mon travail. Le budget versé à Google, lui, reste dépensé.',
   credit:'Un appel compte s\'il dure plus de 30 secondes et passe par le numéro suivi dans Google Ads. Google offre aussi un crédit aux nouveaux annonceurs, par exemple 400 € offerts pour 400 € dépensés : le montant exact s\'affiche à la création de votre compte.',
   ensuite:['Audit','On fixe ensemble le budget et la zone','Lancement des campagnes','Bilan des appels à la fin du mois']},
  {id:'social-ads',court:'Réseaux',fourchette:{min:300,max:800,unite:'€/mois'},n:'Publicité réseaux sociaux',line:'Instagram et Facebook',price:'dès 300 €/mois',sim:'social',

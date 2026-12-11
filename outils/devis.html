@@ -83,7 +83,7 @@ function lines(b){const a=k=>b.answers[k]?.v||'';
   case 'refonte':return[['Refonte de site',`Diagnostic puis refonte de ${a('site')||'votre site'}`,590]];
   case 'automatisation':return[['Automatisation',`${a('tache')||'Tâche à préciser'}, jusqu'à 3 outils reliés`,690]];
   case 'google-ads':return[['Audit Google Ads','Compte ou marché, zone : '+(a('zone')||'à préciser'),190],
-   ['Gestion des campagnes, 1er mois','Offert. Objectif : 10 appels, avec au moins 400 € de budget publicitaire payé à Google.',0],
+   ['Gestion des campagnes, 1er mois','Offert. Objectif : 10 appels, avec au moins 400 € de budget publicitaire payé à Google. Objectif non atteint : mon travail ne vous est pas facturé.',0],
    ['Budget publicitaire','Payé directement à Google, hors devis. Budget indiqué : '+(a('budget')||'à fixer'),0]];
   case 'social-ads':return[['Gestion publicité réseaux sociaux, mensuelle',`${a('reseau')||'Réseau à choisir'} : création des publicités, audiences, suivi`,300],['Budget publicitaire','Payé directement à Meta, hors devis. Budget indiqué : '+(a('budget')||'à fixer'),0]];
   case 'seo':return[['Référencement (SEO), mensuel',`${a('site')||'Site'}, zone : ${a('zone')||'à préciser'}`,450]];
