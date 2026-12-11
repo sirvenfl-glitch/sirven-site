@@ -10,6 +10,8 @@ const euros=p=>{const m=/€(\d[\d,]*)|(\d[\d\s]*)\s*€/.exec(p);return m?+(m[1
 const jsonld={'@context':'https://schema.org','@type':'ProfessionalService',name:'Sirven',url:SITE+L+'/',image:SITE+'/og.png',logo:SITE+'/favicon.svg',
  description:tr('Sites internet, boutiques en ligne, Google Ads, publicité réseaux sociaux, référencement, maintenance, automatisations et logiciels sur mesure.','Websites, online shops, Google Ads, social media ads, SEO, maintenance, automations and custom software.'),inLanguage:lang,
  parentOrganization:{'@type':'Organization',name:'Flaynn Intelligence',legalName:'Flaynn Intelligence'},
+ address:{'@type':'PostalAddress',addressLocality:'Paris',addressCountry:'FR'},areaServed:{'@type':'Country',name:'France'},
+ founder:{'@type':'Person',name:'Sirven Ouamba'},
  hasOfferCatalog:{'@type':'OfferCatalog',name:'Services',itemListElement:services.map(n=>({'@type':'Offer',itemOffered:{'@type':'Service',name:n.n,description:n.line},
   ...(euros(n.price)?{priceSpecification:{'@type':'PriceSpecification',minPrice:euros(n.price),priceCurrency:'EUR'}}:{})}))}};
 ---
