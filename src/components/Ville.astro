@@ -9,7 +9,7 @@ const works=WORKS.flatMap(w=>w.items.map(i=>({...i,cat:w.cat})));
 const euros=p=>{const m=/€(\d[\d,]*)|(\d[\d\s]*)\s*€/.exec(p);return m?+(m[1]||m[2]).replace(/[\s,]/g,''):null};
 const jsonld={'@context':'https://schema.org','@type':'ProfessionalService',name:'Sirven',url:SITE+L+'/',image:SITE+'/og.png',logo:SITE+'/favicon.svg',
  description:tr('Sites internet, boutiques en ligne, Google Ads, publicité réseaux sociaux, référencement, maintenance, automatisations et logiciels sur mesure.','Websites, online shops, Google Ads, social media ads, SEO, maintenance, automations and custom software.'),inLanguage:lang,
- parentOrganization:{'@type':'Organization',name:'Flaynn',legalName:'Flaynn SAS'},
+ parentOrganization:{'@type':'Organization',name:'Flaynn Intelligence',legalName:'Flaynn Intelligence'},
  hasOfferCatalog:{'@type':'OfferCatalog',name:'Services',itemListElement:services.map(n=>({'@type':'Offer',itemOffered:{'@type':'Service',name:n.n,description:n.line},
   ...(euros(n.price)?{priceSpecification:{'@type':'PriceSpecification',minPrice:euros(n.price),priceCurrency:'EUR'}}:{})}))}};
 ---
@@ -804,7 +804,7 @@ function estimHTML(n,b,f){const now=new Date(),fr=x=>x.toLocaleDateString(LOC);
 ${b.shown.map((a,i)=>`<tr><td class="n">${String(i+1).padStart(2,'0')}</td><td>${esc(a.q)}</td><td class="r" style="white-space:normal">${esc(a.v)}</td></tr>`).join('')}</table>
 <div class="sum"><div class="ttc"><span>${tr('Fourchette','Estimate')}</span><b>${esc(f.texte)}</b></div></div>
 <div class="foot"><div class="cond"><b>${tr('Estimation, devis précis sous 24 h.','An estimate, precise quote within 24 hours.')}</b><br>${tr("Cette fourchette vient de vos réponses et de la grille de prix de sirven.dev. Le devis précis la confirme ou l'ajuste avant tout engagement.",'This range comes from your answers and the sirven.dev price grid. The precise quote confirms or adjusts it before any commitment.')}</div><div></div></div>
-<div class="ex">sirven.dev · Flaynn SAS</div></div>
+<div class="ex">sirven.dev · Flaynn Intelligence SASU</div></div>
 <script>document.fonts.ready.then(()=>setTimeout(print,150))<\/script></html>`}
 function pdfHTML(d){const ini=(d.e.match(/[A-Za-zÀ-ÿ0-9]+/g)||['V']).slice(0,2).map(x=>x[0]).join('').toUpperCase(),now=new Date(),val=new Date(now.getTime()+30*864e5),fr=x=>x.toLocaleDateString(LOC);
  return `<!doctype html><html lang="${LG}"><meta charset="utf-8"><title>${tr('Devis','Quote')} ${esc(d.num)} · ${esc(d.e)}</title>
