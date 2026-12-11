@@ -204,7 +204,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 header .logo{cursor:pointer}
 #page .ct{background:var(--bg);border-radius:24px 24px 0 0;padding:26px 20px 90px;box-shadow:0 -20px 40px -24px rgba(20,20,60,.3);min-height:60dvh}
 #page .qui{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-#page h1{font-size:31px;line-height:1;margin-top:10px}
+#page .titre{font-size:31px;line-height:1;margin-top:10px}
 #page .ct>p{margin-top:12px;font-size:15.5px;line-height:1.45;color:var(--mut)}
 #page .ct>.btn{margin-top:18px;width:100%;justify-content:center}
 #page h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:34px 0 10px}
@@ -580,7 +580,7 @@ const LIENS=tr('<a href="#guide">Je ne sais pas<small>le guide vous oriente</sma
 const tel=()=>form==='phone';
 const pageEl=document.getElementById('page');
 pageEl.innerHTML=`<div class="band"><button id="explorer">${tr('Explorer la ville','Explore the city')}</button></div><div class="ct"><div class="qui">${tr('Dev full stack · Ads · Automatisation IA','Full stack dev · Ads · AI automation')}</div>
-<h1 class="d">${tr('Des sites et des pubs qui vous ramènent des clients.','Websites and ads that bring you customers.')}</h1><p>${tr('Sites, boutiques, publicité et automatisations. Je vous dis quoi faire, combien, et en combien de temps.','Websites, shops, ads and automations. I tell you what to do, how much it costs, and how long it takes.')}</p>
+<div class="d titre" role="heading" aria-level="1">${tr('Des sites et des pubs qui vous ramènent des clients.','Websites and ads that bring you customers.')}</div><p>${tr('Sites, boutiques, publicité et automatisations. Je vous dis quoi faire, combien, et en combien de temps.','Websites, shops, ads and automations. I tell you what to do, how much it costs, and how long it takes.')}</p>
 <button class="btn" id="p-guide">${tr('Me faire guider','Guide me')}</button>
 <h2>${tr('Ce que je construis pour vous','What I build for you')}</h2><div class="l">${NEEDS.filter(n=>!n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
 <h2>${tr('Déjà en ligne','Already live')}</h2><div class="l">${NEEDS.filter(n=>n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
