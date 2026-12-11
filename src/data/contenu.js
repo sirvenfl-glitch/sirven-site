@@ -70,7 +70,7 @@ export const WORKS=[
   {k:'emoi-agency',name:'Emoi Agency',url:'https://emoi-agency.fr/',tag:'Agence digitale',angle:'Identité forte pour une agence en lancement'},
   {k:'inspi-officiel',name:'Inspi Officiel',url:'https://inspiofficiel.fr/',tag:'École de cinéma',angle:'Présence digitale qui reflète l\'univers créatif'},
   {k:'secours-pare-brise',name:'Secours Pare-Brise',url:'https://www.secoursparebrise.fr/',tag:'Services auto',angle:'Site vitrine avec devis en ligne, pensé pour le référencement local'}]},
- {cat:'Maquettes par métier',items:[
+ {cat:'Maquettes par métier',maquettes:true,items:[
   {k:'metier-restaurant',name:'La Craie',url:'https://4dayvelopment.fr/exemples/restaurant',tag:'Restaurant',angle:'Bistrot parisien : l\'ardoise du jour mise en avant, réservation en un clic'},
   {k:'metier-coiffeur',name:'Trois Fauteuils',url:'https://4dayvelopment.fr/exemples/coiffeur',tag:'Coiffeur et barbier',angle:'Chaque coiffeur avec ses dispos du jour, réservation directe'},
   {k:'metier-institut',name:'Lunule',url:'https://4dayvelopment.fr/exemples/institut',tag:'Onglerie',angle:'On essaie sa couleur de vernis à l\'écran avant de réserver'},
@@ -103,4 +103,4 @@ export function fourchette(id,answers={},lang='fr'){const n=NEEDS.find(x=>x.id==
 // Le contenu dans la langue de la page : l'anglais remplace seulement les textes.
 export function contenu(lang){if(lang!=='en')return{NEEDS,WORKS};
  return{NEEDS:NEEDS.map(n=>({...n,...NEEDS_EN[n.id]})),
-  WORKS:WORKS.map(w=>({cat:CATS_EN[w.cat]||w.cat,items:w.items.map(i=>{const e=WORKS_EN[i.k];return e?{...i,tag:e[0],angle:e[1],name:e[2]||i.name}:i})}))}}
+  WORKS:WORKS.map(w=>({...w,cat:CATS_EN[w.cat]||w.cat,items:w.items.map(i=>{const e=WORKS_EN[i.k];return e?{...i,tag:e[0],angle:e[1],name:e[2]||i.name}:i})}))}}

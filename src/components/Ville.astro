@@ -343,7 +343,8 @@ const EXEMPLES={'site-simple':['metier-restaurant','metier-coiffeur','secours-pa
  'refonte':['agencelinky','emon','compose-paris'],'automatisation':['devis-auto'],'google-ads':['metier-page-ads','nexity'],
  'social-ads':['nexity'],'seo':['secours-pare-brise'],'entreprise':['flaynn','nakama','okeat']};
 const WK=Object.fromEntries(WORKS.flatMap(w=>w.items).map(x=>[x.k,x]));
-const WORKN=WORKS.reduce((a,w)=>a+w.items.length,0);NEEDS.find(n=>n.musee).price=tr(`${WORKN} réalisations`,`${WORKN} projects`);
+const compte=m=>WORKS.reduce((a,w)=>a+(!!w.maquettes===m?w.items.length:0),0);
+NEEDS.find(n=>n.musee).price=tr(`${compte(false)} projets, ${compte(true)} maquettes`,`${compte(false)} projects, ${compte(true)} mockups`);
 const NS=NEEDS.length;
 const ICON=EN?{'site-simple':'house','boutique':'market stall','refonte':'scaffolding','automatisation':'gears','google-ads':'billboard','social-ads':'phone','seo':'lighthouse','maintenance':'toolbox','entreprise':'tower','musee':'museum'}
  :{'site-simple':'maison','boutique':'étal','refonte':'échafaudage','automatisation':'engrenage','google-ads':'panneau','social-ads':'téléphone','seo':'phare','maintenance':'caisse à outils','entreprise':'tour','musee':'musée'};
@@ -680,7 +681,7 @@ function renderRoom(n){setStep('lieu');crumbCur(n);
   ${box('Combien',combien,n.sim==='devis'?'wide':'')}
   ${box(tr('En combien de temps','How long it takes'),`<p><b>${n.delai||tr('Donné avec le devis','Given with the quote')}.</b></p><ol class="steps">${n.ensuite.map(x=>`<li>${x}</li>`).join('')}</ol>`)}
  </div>
- ${ex.length?`<section class="wing"><h3 class="d">${tr('Déjà réalisé','Already built')}</h3><div class="works">${ex.map(card).join('')}</div><a class="btn ghost more" href="#musee">${tr('Voir toutes les réalisations','See all projects')} (${WORKN}) →</a></section>`:''}
+ ${ex.length?`<section class="wing"><h3 class="d">${tr('Déjà réalisé','Already built')}</h3><div class="works">${ex.map(card).join('')}</div><a class="btn ghost more" href="#musee">${tr('Voir toutes les réalisations','See all projects')} →</a></section>`:''}
  <div class="go"><button class="btn" id="go-f">${f?tr('Voir ma fourchette','See my estimate'):tr("Demander l'audit offert",'Ask for the free audit')}</button></div>`;
  document.getElementById('go-f').onclick=()=>openFourchette(n.id);
  if(n.sim==='devis')bindDevis();else if(n.sim)bindSim(n.sim);tilt()}
