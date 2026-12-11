@@ -88,13 +88,13 @@ function simulation(b) {
     '<tr><td colspan="3"><b>Total TTC</b></td><td style="text-align:right"><b>' + eur(ht * 1.2) + '</b></td></tr></table>' +
     '<p style="color:#6b6f7b;font-size:12px">Prix fictifs, pour l\'exemple. Vous voulez le même système pour votre activité ? Répondez simplement à cet e-mail.</p><p>Sirven</p></div>';
   MailApp.sendEmail({to: email, subject: 'Votre devis simulé n° ' + num, htmlBody: html, name: 'Sirven', replyTo: Session.getEffectiveUser().getEmail()});
-  feuilleSim().appendRow([new Date(), email, m, ent, num].map(sur));
+  feuilleSim().appendRow([new Date(), email, m, ent, num, txt(b.source, 60)].map(sur));
   return out({ok: true});
 }
 function feuilleSim() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let s = ss.getSheetByName('Simulations');
-  if (!s) { s = ss.insertSheet('Simulations'); s.appendRow(['Date', 'E-mail', 'Métier', 'Entreprise', 'Numéro']); }
+  if (!s) { s = ss.insertSheet('Simulations'); s.appendRow(['Date', 'E-mail', 'Métier', 'Entreprise', 'Numéro', 'Vient de']); }
   return s;
 }
 
