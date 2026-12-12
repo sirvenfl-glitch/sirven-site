@@ -1,0 +1,9 @@
+---
+import Service from '../components/Service.astro';
+import {SERVICES_SEO} from '../data/services-seo.js';
+export function getStaticPaths() {
+  return SERVICES_SEO.map(s => ({params: {slug: s.slug}}));
+}
+const {slug} = Astro.params;
+---
+<Service slug={slug}/>
