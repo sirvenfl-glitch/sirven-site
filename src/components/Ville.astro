@@ -1,6 +1,7 @@
 ---
 // Page d'accueil : la ville. Le contenu (besoins, prix, réalisations) vit dans src/data/contenu.js.
 import {contenu} from '../data/contenu.js';
+import {SLUG_PAR_ID} from '../data/services-seo.js';
 const {lang='fr'}=Astro.props,EN=lang==='en',L=EN?'/en':'',tr=(fr,en)=>EN?en:fr;
 const {NEEDS,WORKS}=contenu(lang);
 const SITE='https://www.sirven.dev';
@@ -327,7 +328,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
 <section class="sr" aria-label={tr('Services, prix et réalisations','Services, prices and work')}><!-- le contenu de la ville en texte, pour Google, les assistants IA et les lecteurs d'écran -->
  <h2>{tr('Services et prix','Services and prices')}</h2>
  {services.map(n=><article id={'texte-'+n.id}>
-  <h3>{n.n} : {n.price}</h3><p>{n.line}. {n.lieu}</p>
+  <h3>{n.n} : {n.price}</h3><p>{n.line}. {n.lieu}{!EN&&SLUG_PAR_ID[n.id]&&<> <a href={'/'+SLUG_PAR_ID[n.id]} tabindex="-1">Voir le détail</a></>}</p>
   {n.ensemble&&<ul>{n.ensemble.map(e=><li>{e}</li>)}</ul>}
   {n.tiers&&<ul>{n.tiers.map(([t,pr,d])=><li>{t} : {pr}, {d}</li>)}</ul>}
   {n.garantie&&<p>{n.garantie}</p>}
