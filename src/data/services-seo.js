@@ -4,14 +4,14 @@
 export const SERVICES_SEO = [
  {slug:'google-ads', id:'google-ads',
   title:'Google Ads à Paris : des appels de clients · Sirven',
-  description:'Audit Google Ads à 190 €, campagnes et suivi des appels. Premier mois de gestion offert si les 10 appels ne sont pas atteints.',
+  description:'Google Ads : le premier mois, vous ne payez mon travail que si vous obtenez 10 appels, avec au moins 400 € de publicité. Audit à 190 €.',
   h1:'Google Ads : des clients qui vous appellent',
   intro:['Quand un client cherche ce que vous faites, il tape sa demande dans Google et appelle l\'un des premiers résultats. Google Ads vous place à cet endroit, et vous ne payez que lorsqu\'on clique sur votre annonce.','Je commence par un audit, je règle les campagnes pour votre métier et votre zone, puis je compte les appels réellement obtenus. Le but n\'est pas d\'afficher des clics, c\'est de faire sonner votre téléphone.'],
   pour:'Pour les artisans, les commerces de proximité et les indépendants dont les clients cherchent un service précis dans une zone précise : rénovation, dépannage, installation, soins, restauration.',
   faq:[
-   ['Combien coûte la gestion de mon compte Google Ads ?','L\'audit de votre compte ou de votre marché coûte 190 €. La gestion des campagnes démarre ensuite à 300 € par mois. Le budget publicitaire est en plus : il est payé directement à Google.'],
-   ['Que se passe-t-il si je n\'obtiens pas d\'appels ?','Le premier mois de gestion est offert avec un objectif de 10 appels, pour au moins 400 € de budget publicitaire payé à Google. Si les 10 appels ne sont pas atteints, vous ne payez pas mon travail. Le budget versé à Google, lui, reste dépensé.'],
-   ['Comment un appel est-il compté ?','Un appel compte s\'il dure plus de 30 secondes et passe par le numéro suivi dans Google Ads.'],
+   ['Combien coûte la gestion de mon compte Google Ads ?','L\'audit de votre compte ou de votre marché coûte 190 €. La gestion des campagnes démarre ensuite à 300 € par mois. Le premier mois, vous ne payez l\'audit et la gestion que si vous obtenez 10 appels. Le budget publicitaire est en plus : il est payé directement à Google.'],
+   ['Que se passe-t-il si je n\'obtiens pas d\'appels ?','Le premier mois, il faut au moins 400 € de publicité, payés directement à Google. Si vous obtenez moins de 10 appels, vous ne payez ni l\'audit de 190 € ni ce mois de gestion. Le budget versé à Google, lui, reste dépensé. Une exception : si vous arrêtez avant la fin du mois ou mettez moins de 400 €, les 190 € d\'audit restent dus.'],
+   ['Quels appels comptent ?','Un appel compte s\'il dure plus de 30 secondes. Un appel que vous ne décrochez pas compte aussi. Dans les deux cas, il passe par le numéro suivi dans Google Ads.'],
    ['Y a-t-il un crédit offert par Google ?','Google offre un crédit aux nouveaux annonceurs, par exemple 400 € offerts pour 400 € dépensés. Le montant exact s\'affiche à la création de votre compte.']]},
 
  {slug:'creation-site-internet', id:'site-simple',
