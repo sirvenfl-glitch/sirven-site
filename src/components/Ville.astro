@@ -353,6 +353,7 @@ import * as THREE from 'three';
 const GUIDE='Ren'; // autres pistes : Feen, Joe, Lou
 import {contenu,fourchette as F} from '../data/contenu.js';
 import {source} from '../lib/source.js';
+import {SLUG_PAR_ID} from '../data/services-seo.js';
 const LG=document.documentElement.lang==='en'?'en':'fr',EN=LG==='en',L=EN?'/en':'',tr=(fr,en)=>EN?en:fr,LOC=EN?'en-US':'fr-FR';
 const {NEEDS,WORKS}=contenu(LG),fourchette=(id,a)=>F(id,a,LG);
 // d'où vient le visiteur : joint à sa demande, et transmis à la page contact au moment du clic
@@ -705,6 +706,7 @@ function renderRoom(n){setStep('lieu');crumbCur(n);
   ${box('Combien',combien,n.sim==='devis'?'wide':'')}
   ${box(tr('En combien de temps','How long it takes'),`<p><b>${n.delai||tr('Donné avec le devis','Given with the quote')}.</b></p><ol class="steps">${n.ensuite.map(x=>`<li>${x}</li>`).join('')}</ol>`)}
  </div>
+ ${!EN&&SLUG_PAR_ID[n.id]?`<p style="margin-top:18px"><a class="btn ghost" href="/${SLUG_PAR_ID[n.id]}">Prix et questions fréquentes →</a></p>`:''}
  ${ex.length?`<section class="wing"><h3 class="d">${tr('Déjà réalisé','Already built')}</h3><div class="works">${ex.map(card).join('')}</div><a class="btn ghost more" href="#musee">${tr('Voir toutes les réalisations','See all projects')} →</a></section>`:''}
  <div class="go"><button class="btn" id="go-f">${f?tr('Voir ma fourchette','See my estimate'):tr("Demander l'audit offert",'Ask for the free audit')}</button></div>`;
  document.getElementById('go-f').onclick=()=>openFourchette(n.id);
