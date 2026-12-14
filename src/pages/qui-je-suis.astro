@@ -1,0 +1,44 @@
+---
+import Gabarit from '../components/Gabarit.astro';
+const url = 'https://www.sirven.dev/qui-je-suis';
+const LINKEDIN = 'https://www.linkedin.com/in/sirven-ouamba';
+const titre = 'Qui je suis : Sirven Ouamba, sites et publicité · Sirven';
+const description = 'Sirven Ouamba, à Paris : sites, publicité en ligne et automatisation. Passé par Nexity de 2022 à 2024, sur Google, Meta et TikTok.';
+const jsonld = [{'@context':'https://schema.org','@type':'AboutPage',name:titre,url,inLanguage:'fr',
+ mainEntity:{'@type':'Person',name:'Sirven Ouamba',jobTitle:'Développeur full stack',url,sameAs:[LINKEDIN],knowsLanguage:['fr','en'],
+  address:{'@type':'PostalAddress',addressLocality:'Paris',addressCountry:'FR'},
+  worksFor:{'@type':'Organization',name:'FLAYNN'}}}];
+---
+<Gabarit titre={titre} description={description} url={url} jsonld={jsonld}>
+ <div class="k">Qui je suis</div>
+ <h1>Je m'appelle Sirven Ouamba</h1>
+ <p class="lead">Je construis des sites, je gère des publicités en ligne et j'automatise des tâches, depuis Paris.</p>
+ <p class="lead">Quand vous m'écrivez, c'est moi qui vous réponds et c'est moi qui fais le travail.</p>
+
+ <h2>La publicité en ligne chez Nexity</h2>
+ <p>De 2022 à 2024, j'ai travaillé chez Nexity, comme assistant chef de projet SEA/SMA (publicité sur Google et sur les réseaux sociaux), puis comme chef de projet digital.</p>
+ <p>Je mettais en place des campagnes nationales pour l'immobilier neuf sur Google, Meta, LinkedIn, TikTok, Snapchat et Pinterest.</p>
+ <p>Aujourd'hui, je propose la gestion <a href="/google-ads">Google Ads</a> et la <a href="/publicite-reseaux-sociaux">publicité sur Instagram et Facebook</a>.</p>
+
+ <h2>Le marketing digital chez SoLimpio</h2>
+ <p>En 2021 et 2022, j'étais responsable marketing digital chez SoLimpio, une entreprise de nettoyage industriel écologique.</p>
+ <p>Je m'occupais du site, des réseaux sociaux et de la prospection par téléphone auprès d'autres entreprises.</p>
+
+ <h2>Le code, appris seul</h2>
+ <p>Depuis 2023, j'apprends par moi-même le développement web et l'automatisation : HTML, CSS, JavaScript, Node.js, les API et n8n.</p>
+ <p>J'ai conçu et développé seul <a href="https://flaynn.io/">Flaynn</a>, une plateforme qui note les startups à leurs débuts et explique son verdict. Je préside FLAYNN, la société qui édite aussi sirven.dev.</p>
+
+ <h2>Formation</h2>
+ <ul>
+  <li>Master 2 Startup Management et E-commerce, 2024</li>
+  <li>DUT Gestion des entreprises et des administrations, Sorbonne Paris Nord, 2021</li>
+ </ul>
+ <p style="margin-top:12px">Je travaille en français et en anglais.</p>
+
+ <p style="margin-top:28px;font-size:14px;color:#6b6f7b">Pour les projets plus conséquents, je travaille avec <a href="https://4dayvelopment.fr/">4Dayvelopment</a> et <a href="https://agencelinky.fr/">Linky</a>.<br><a href={LINKEDIN} rel="me">Mon profil LinkedIn</a></p>
+
+ <div class="cta">
+  <a class="btn" href="/contact">Me contacter</a>
+  <a class="btn alt" href="/#musee">Voir les réalisations</a>
+ </div>
+</Gabarit>
