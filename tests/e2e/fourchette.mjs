@@ -45,6 +45,7 @@ await check('sur-mesure : pas de fourchette, audit offert', async () => {
   await q.getByRole('button', { name: "Demander l'audit offert" }).click(); await q.waitForTimeout(300);
   assert.equal(await q.locator('#f-prix').count(), 0); assert.ok(await q.locator('#f-mail').isVisible()) });
 const g = await page(devices['iPhone 13'], 'google-ads');
+await check('Google Ads : lien visible vers la page du service', async () => assert.ok(await g.locator('#inside a[href="/google-ads"]').isVisible()));
 await check('Google Ads : audit puis mensuel', async () => {
   await g.getByRole('button', { name: 'Voir ma fourchette' }).click(); await g.waitForTimeout(300);
   assert.equal(plain(await g.locator('#f-prix').innerText()), 'audit 190 €, puis 300 € par mois') });
