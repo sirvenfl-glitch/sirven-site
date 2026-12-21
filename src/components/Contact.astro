@@ -11,6 +11,8 @@ const {lang='fr'}=Astro.props,EN=lang==='en',L=EN?'/en':'';
 <link rel="canonical" href={'https://www.sirven.dev'+L+'/contact'}>
 <link rel="alternate" hreflang="fr" href="https://www.sirven.dev/contact"><link rel="alternate" hreflang="en" href="https://www.sirven.dev/en/contact"><link rel="alternate" hreflang="x-default" href="https://www.sirven.dev/contact">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="sirven.dev"><meta property="og:locale" content={EN?'en_US':'fr_FR'}>
+<meta property="og:url" content={'https://www.sirven.dev'+L+'/contact'}><meta property="og:title" content="Contact · sirven.dev"><meta property="og:description" content={EN?'Tell me about your project: five short questions, reply within 24 hours.':'Parlons de votre projet : cinq questions courtes, réponse sous 24 h.'}>
 <meta property="og:image" content="https://www.sirven.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/fonts/fonts.css">
