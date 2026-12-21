@@ -208,7 +208,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 .tel #page{display:block;position:fixed;inset:0;z-index:3;overflow-y:auto;overscroll-behavior:contain;transition:opacity .35s var(--ease)}
 .tel.inside #page{opacity:0;pointer-events:none}
 #page .band{height:40vh;height:40dvh;position:relative}
-#explorer{position:absolute;left:20px;bottom:18px;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--fg);font-weight:600;font-size:13px;box-shadow:0 8px 20px -10px rgba(20,20,60,.4)}
+#explorer{position:absolute;left:20px;bottom:18px;min-height:44px;padding:11px 18px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:700;font-size:14px;box-shadow:0 14px 30px -10px rgba(20,20,60,.55)}
 #explorer-fin{display:none}.tel.explore:not(.inside):not(.trip) #explorer-fin{display:block;position:fixed;z-index:6;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 20px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:600;font-size:14px}
 .tel.trip #page,.tel.explore #page{opacity:0;pointer-events:none}
 .tel.explore:not(.inside) #zoom{display:flex!important;bottom:90px}
@@ -279,7 +279,7 @@ a.work:hover{transform:translateY(-4px)}
 .trip .hero,.trip #tags,.trip #sheet,.trip .hint,.trip .veil{opacity:0;pointer-events:none}
 /* la nuit */
 body{transition:background .6s var(--ease)}
-body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,32,62,.88)}
+body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#4A58F0;--card:rgba(30,32,62,.88)}
 .night .ctl button{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
 .night .veil{background:linear-gradient(180deg,rgba(21,23,46,.96) 0,rgba(21,23,46,.88) 62%,rgba(21,23,46,0))}
 .night #inside{background:linear-gradient(180deg,rgba(21,23,46,.94) 0,rgba(21,23,46,.82) 340px,rgba(21,23,46,.25) 620px,rgba(21,23,46,0) 100%)}
@@ -291,6 +291,18 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#5D6BFF;--card:rgba(30,
 .night #gin input{background:#15172E;color:var(--fg);border-color:#3A3D6A}
 .night #guide-btn{background:#fff;color:#111}
 .night #sheet .grid a{background:rgba(255,255,255,.08)}.night #sheet .all{background:rgba(255,255,255,.08)}
+/* nuit : aucun fond blanc codé en dur ne garde le texte blanc de --fg (chips fourchette et audit, champs, liste des lieux) */
+.night .fq .opts button{background:#2C2F58;color:var(--fg);border-color:rgba(255,255,255,.18)}
+.night .fq .opts button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.night .fq input[type=text],.night .fq input[type=email],.night .fq input[type=tel]{background:#1E2040;color:var(--fg);border-color:rgba(255,255,255,.18)}
+.night .fq input::placeholder{color:#A3A5C2;opacity:1}
+.night #liste a{background:rgba(255,255,255,.08);color:var(--fg)}
+.night .cta button{background:#2C2F58;color:#fff}.night .cta #cta-sais{background:var(--acc)}
+.night #f-msg{color:#FF8FA8}
+/* nuit : l'accent en petit texte passe en clair, --acc reste le fond des boutons (blanc dessus lisible) */
+.night .logo i,.night .hero h1 em,.night #liste a small,.night #tags a b,.night .room-head .k,.night .board .t:before,.night .tier span,.night #sheet .cur i,.night #sheet .cur small,.night #sheet .grid a small,.night #page .qui,.night #page .l a:after,.night .work small{color:#A3ACFF}
+.night #tags a.on b,.night .tier.top span{color:#fff}
+.night #choices button{color:#A3ACFF;box-shadow:inset 0 0 0 1.5px #A3ACFF}
 @media(min-width:1000px){
   .night .veil{background:linear-gradient(90deg,rgba(21,23,46,.97) 0,rgba(21,23,46,.9) 58%,rgba(21,23,46,0))}
   .night #inside{background:linear-gradient(90deg,rgba(21,23,46,.96) 0,rgba(21,23,46,.85) 45%,rgba(21,23,46,.2) 75%,rgba(21,23,46,0) 100%)}
@@ -609,7 +621,7 @@ const LIENS=tr('<a href="#guide">Je ne sais pas<small>le guide vous oriente</sma
 // téléphone : une page de site qu'on fait défiler ; la ville reste en bandeau, toucher une offre entre dans sa pièce
 const tel=()=>form==='phone';
 const pageEl=document.getElementById('page');
-pageEl.innerHTML=`<div class="band"><button id="explorer">${tr('Explorer la ville','Explore the city')}</button></div><div class="ct"><div class="qui">${tr('Dev full stack · Ads · Automatisation IA','Full stack dev · Ads · AI automation')}</div>
+pageEl.innerHTML=`<div class="band"><button id="explorer">${tr('Explorer la ville, touchez un lieu','Explore the city, tap a place')}</button></div><div class="ct"><div class="qui">${tr('Dev full stack · Ads · Automatisation IA','Full stack dev · Ads · AI automation')}</div>
 <div class="d titre" role="heading" aria-level="1">${tr('Des sites et des pubs qui vous ramènent des clients.','Websites and ads that bring you customers.')}</div><p>${tr('Sites, boutiques, publicité et automatisations. Je vous dis quoi faire, combien, et en combien de temps.','Websites, shops, ads and automations. I tell you what to do, how much it costs, and how long it takes.')}</p>
 <button class="btn" id="p-guide">${tr('Me faire guider','Guide me')}</button>
 <h2>${tr('Ce que je construis pour vous','What I build for you')}</h2><div class="l">${NEEDS.filter(n=>!n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
@@ -1047,9 +1059,10 @@ let fitted=!mobile; // ordinateur : on garde le cadrage large, le 01 se rejoint 
 function fitHome(){if(inside||trip||TW.length)return; // refait au retour en ville, lieux posés
  fitted=true;cam.zoom=1;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(homeOff);cam.lookAt(homeOff);cam.updateMatrixWorld();const P=[...spots,...EXTRA].map((o,i)=>{const v=new THREE.Vector3(0,i<NS?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
  const xs=P.map(v=>v.x),ys=P.map(v=>v.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
- const tb=explore?innerHeight-96:tel()?pageEl.querySelector('.band').offsetHeight:0,top=tel()?1-2*64/innerHeight:mobile?1-2*(document.querySelector('.hero').getBoundingClientRect().bottom+24)/innerHeight:1-2*150/innerHeight,bot=tel()?1-2*(tb-6)/innerHeight:-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z=Math.max(.3,Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1));
+ const tb=explore?innerHeight-96:tel()?pageEl.querySelector('.band').offsetHeight:0,top=tel()?1-2*58/innerHeight:mobile?1-2*(document.querySelector('.hero').getBoundingClientRect().bottom+24)/innerHeight:1-2*150/innerHeight,bot=tel()?1-2*(tb-14)/innerHeight:-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z0=Math.max(.3,Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1)),z=tel()&&!explore?Math.min(1.3,z0*1.35):z0;/* téléphone : on ne cadre pas toute la ville au loin, on arrive zoomé sur le début de la carte, ville ramenée dans le bandeau */
  const hw=(cam.right-cam.left)/2/z,hh=(cam.top-cam.bottom)/2/z,r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);
  homeOff.addScaledVector(r,((x0+x1)/2*z-(L+Rr)/2)*hw).addScaledVector(u,((y0+y1)/2*z-(top+bot)/2)*hh);focus.copy(homeOff);focusT.copy(homeOff);zoom=zoomT=HOMEZ=z;cam.zoom=z;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(focus);cam.lookAt(focus)}
+if(mobile)fitHome();/* premier rendu déjà cadré : la ville ne démarre plus tout en haut */
 frame();
 // les captures du musée arrivent après le chargement, et sont envoyées à la carte graphique tout de suite : l'entrée n'a rien à charger
 function chargeMusee(){const L=new THREE.TextureLoader();MUSEE_MATS.splice(0).forEach(([m,k])=>L.load(`/musee/${k}.jpg`,tx=>{tx.colorSpace=THREE.SRGBColorSpace;R.initTexture(tx);m.map=tx}))} // à la première entrée au musée, pas au chargement
