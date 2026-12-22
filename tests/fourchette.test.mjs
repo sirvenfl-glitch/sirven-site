@@ -27,7 +27,7 @@ test('SEO au mois', () => {
   assert.equal(plain(f.texte), '450 € à 900 € par mois');
 });
 test('Google Ads : audit puis mensuel', () => {
-  assert.equal(plain(fourchette('google-ads', {}).texte), 'audit 190 €, mise en place 490 €, puis 490 € par mois');
+  assert.equal(plain(fourchette('google-ads', {}).texte), 'audit 190 €, mise en place 490 €, puis 290 € par mois');
 });
 test('sur-mesure et musée : pas de fourchette', () => {
   assert.equal(fourchette('entreprise', {}), null);
@@ -41,7 +41,7 @@ test('anglais : mêmes réponses françaises, texte anglais', () => {
   const f = fourchette('boutique', { produits: '20 à 100' }, 'en');
   assert.equal(f.texte, '€1,500 to €2,200');
   assert.equal(fourchette('seo', {}, 'en').texte, '€450 to €900 per month');
-  assert.equal(fourchette('google-ads', {}, 'en').texte, 'audit €190, setup €490, then €490 per month');
+  assert.equal(fourchette('google-ads', {}, 'en').texte, 'audit €190, setup €490, then €290 per month');
 });
 test('anglais : chaque besoin et chaque réalisation ont leur texte', async () => {
   const { contenu, NEEDS, WORKS } = await import('../src/data/contenu.js');

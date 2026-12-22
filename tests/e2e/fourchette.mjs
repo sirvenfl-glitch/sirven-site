@@ -48,6 +48,6 @@ const g = await page(devices['iPhone 13'], 'google-ads');
 await check('Google Ads : lien visible vers la page du service', async () => assert.ok(await g.locator('#inside a[href="/google-ads"]').isVisible()));
 await check('Google Ads : audit puis mensuel', async () => {
   await g.getByRole('button', { name: 'Voir ma fourchette' }).click(); await g.waitForTimeout(300);
-  assert.equal(plain(await g.locator('#f-prix').innerText()), 'audit 190 €, mise en place 490 €, puis 490 € par mois') });
+  assert.equal(plain(await g.locator('#f-prix').innerText()), 'audit 190 €, mise en place 490 €, puis 290 € par mois') });
 await check('aucune erreur JS', async () => assert.deepEqual(errs, []));
 await b.close(); console.log(fails ? `${fails} échec(s)` : 'tout passe'); process.exit(fails ? 1 : 0);
