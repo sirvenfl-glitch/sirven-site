@@ -34,6 +34,7 @@ const jsonld = [
  <h2>Ce que vous obtenez</h2>
  <ul>{n.ensemble.map(e => <li>{e}</li>)}</ul>
  {n.tiers && <div class="box"><ul>{n.tiers.map(([t,pr,d]) => <li><b>{t}</b> : {pr}, {d}</li>)}</ul></div>}
+ {n.precision && <div class="box"><p>{n.precision}</p></div>}
  {n.options && <p>Options : {n.options.join(', ')}.</p>}
  {n.garantie && <div class="box"><p>{n.garantie}</p></div>}
  {n.credit && <p style="margin-top:12px">{n.credit}</p>}
