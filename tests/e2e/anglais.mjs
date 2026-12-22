@@ -29,7 +29,7 @@ await check('fourchette boutique : anglais à l\'écran, prix resserré', async 
   await d.evaluate(() => { location.hash = 'boutique' }); await d.waitForTimeout(1200);
   await d.locator('#go-f').click(); await d.waitForTimeout(800);
   await d.locator('.opts button', { hasText: 'Fewer than 20' }).click();
-  assert.equal(await d.locator('#f-prix').innerText(), '€890 to €1,500');
+  assert.equal(await d.locator('#f-prix').innerText(), '€1,290 to €1,500');
   propre('fourchette', await d.locator('#inside').innerText()) });
 await check('guide sans IA (script) en anglais', async () => {
   await d.evaluate(() => { location.hash = '' }); await d.waitForTimeout(800);

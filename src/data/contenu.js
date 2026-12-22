@@ -1,18 +1,18 @@
 // Contenu du site : une seule source, lue par la ville (script) et par le HTML servi à Google (index.astro).
 import {NEEDS_EN,WORKS_EN,CATS_EN} from './en.js';
 export const NEEDS=[
- {id:'site-simple',court:'Site',fourchette:{min:490,max:1290,unite:'€',par:{formule:{'Entrée, 490 €':[490,490],'Standard, 790 €':[790,790],'Premium, 1 290 €':[1290,1290]}}},n:'Un site simple',line:'Une page claire pour être trouvé et contacté',price:'dès 490 €',
+ {id:'site-simple',court:'Site',fourchette:{min:490,max:1290,unite:'€',par:{formule:{'Entrée, 490 €':[490,490],'Standard, 890 €':[890,890],'Premium, 1 290 €':[1290,1290]}}},n:'Un site simple',line:'Une page claire pour être trouvé et contacté',price:'dès 490 €',
   lieu:'Ici, on construit la page qui vous fait trouver et contacter.',
   ensemble:['Une page claire, pensée pour le téléphone','Un formulaire de contact qui arrive dans votre boîte','La mise en ligne, en français','Vous relisez, je corrige, on publie'],
-  tiers:[['Premium','1 290 €','8 pages, français et anglais, textes rédigés'],['Standard','790 €','5 pages, SEO de base, fiche Google'],['Entrée','490 €','1 page, mobile, formulaire, mise en ligne']],
-  delai:'5 jours pour l\'entrée',
+  tiers:[['Premium','1 290 €','8 pages, français et anglais, textes rédigés'],['Standard','890 €','3 pages, référencement et balises de suivi'],['Entrée','490 €','1 page, mobile, formulaire, mise en ligne']],
+  options:['Fiche Google : 190 €','Page supplémentaire sur devis'],delai:'5 jours pour l\'entrée',
   ensuite:['Vous remplissez le brief (5 questions)','On échange 20 minutes','Je vous montre une première version','Mise en ligne']},
- {id:'boutique',court:'Boutique',fourchette:{min:890,max:3000,unite:'€',par:{produits:{'Moins de 20':[890,1500],'20 à 100':[1500,2200],'Plus de 100':[2200,3000]}}},n:'Une boutique en ligne',line:'Vendre vos produits en ligne',price:'dès 890 €',
+ {id:'boutique',court:'Boutique',fourchette:{min:1290,max:3000,unite:'€',par:{produits:{'Moins de 20':[1290,1500],'20 à 100':[1500,2200],'Plus de 100':[2200,3000]}}},n:'Une boutique en ligne',line:'Vendre vos produits en ligne',price:'dès 1 290 €',
   lieu:'Ici, on installe votre comptoir en ligne : produits, paiement, livraison.',
   ensemble:['Le catalogue de départ, prêt à vendre','Le paiement en ligne','Les modes de livraison','Le nombre de produits et le thème, fixés ensemble avant de commencer'],
   options:['Fiches produits par lot','Email de panier abandonné','Version anglaise'],delai:'Selon le périmètre, donné avec le devis',
   ensuite:['Brief : vos produits, votre paiement, votre livraison','Je vous propose un rendez-vous','Périmètre écrit et devis','Construction et mise en ligne']},
- {id:'refonte',court:'Refonte',fourchette:{min:590,max:2500,unite:'€'},n:'Refaire mon site',line:'Un site qui ne vous ressemble plus',price:'dès 590 €',
+ {id:'refonte',court:'Refonte',fourchette:{min:1090,max:2500,unite:'€'},n:'Refaire mon site',line:'Un site qui ne vous ressemble plus',price:'dès 1 090 €',
   lieu:'Ici, on regarde votre site actuel avant de toucher à quoi que ce soit.',
   ensemble:['Un diagnostic de votre site actuel','Ce qu\'on garde, ce qu\'on change, ce qu\'on supprime','Le niveau de refonte adapté, pas plus'],
   options:['Référencement (SEO)','Version anglaise','Maintenance après la refonte'],delai:'Après le diagnostic',
@@ -22,10 +22,10 @@ export const NEEDS=[
   ensemble:['1 automatisation, jusqu\'à 3 outils reliés','Exemples : répondre aux avis, prendre les rendez-vous, relancer les prospects, envoyer un devis automatique','Une documentation simple pour vous','Un suivi après la mise en route'],
   options:['Pack de 3 automatisations','Forfait mensuel'],delai:'Selon les outils, donné au rendez-vous',
   ensuite:['Vous décrivez la tâche qui vous coûte du temps','Rendez-vous','Mise en place et tests','Vous la regardez tourner']},
- {id:'google-ads',court:'Google Ads',fourchette:{audit:190,mois:300},n:'Google Ads',line:'Des appels de clients qui vous cherchent',price:'audit 190 €',sim:'google',
+ {id:'google-ads',court:'Google Ads',fourchette:{audit:190,mise:490,mois:490},n:'Google Ads',line:'Des appels de clients qui vous cherchent',price:'audit 190 €',sim:'google',
   lieu:'Ici, on fait sonner votre téléphone avec des clients qui cherchent déjà ce que vous faites.',
-  ensemble:['Un audit de votre compte ou de votre marché : 190 €','Création et réglage des campagnes','Suivi des appels obtenus'],
-  garantie:'Premier mois : vous ne me payez que si vous obtenez 10 appels. Il faut au moins 400 € de publicité, payés directement à Google. 10 appels ou plus : vous payez l\'audit (190 €) et le mois de gestion. Moins de 10 : vous ne me payez rien. Le budget versé à Google, lui, reste dépensé. Une exception : si vous arrêtez avant la fin du mois ou mettez moins de 400 €, les 190 € d\'audit restent dus.',
+  ensemble:['Un audit de votre compte ou de votre marché : 190 €','Création du compte et de la première campagne : 490 €','Gestion des campagnes : 490 € par mois','Suivi des appels obtenus'],
+  garantie:'Premier mois : vous ne me payez que si vous obtenez 10 appels. Il faut au moins 400 € de publicité, payés directement à Google. 10 appels ou plus : vous payez l\'audit (190 €), la mise en place (490 €) et le mois de gestion (490 €). Moins de 10 : vous ne me payez rien. Le budget versé à Google, lui, reste dépensé. Une exception : si vous arrêtez avant la fin du mois ou mettez moins de 400 €, les 190 € d\'audit restent dus.',
   credit:'Un appel compte s\'il dure plus de 30 secondes. Un appel que vous ne décrochez pas compte aussi. Dans les deux cas, il passe par le numéro suivi dans Google Ads. Google offre aussi un crédit aux nouveaux annonceurs, par exemple 400 € offerts pour 400 € dépensés : le montant exact s\'affiche à la création de votre compte.',
   ensuite:['Audit','On fixe ensemble le budget et la zone','Lancement des campagnes','Bilan des appels à la fin du mois']},
  {id:'social-ads',court:'Réseaux',fourchette:{min:300,max:800,unite:'€/mois'},n:'Publicité réseaux sociaux',line:'Instagram et Facebook',price:'dès 300 €/mois',sim:'social',
@@ -38,7 +38,7 @@ export const NEEDS=[
   ensemble:['Un état des lieux de votre visibilité','Les pages et les mots qui comptent pour vous','Votre fiche Google'],
   delai:'Le référencement se construit sur plusieurs mois',
   ensuite:['Brief','État des lieux','Plan d\'action et devis','Suivi']},
- {id:'maintenance',court:'Maintenance',fourchette:{min:60,max:150,unite:'€/mois'},n:'Maintenance',line:'Votre site entretenu chaque mois',price:'dès 60 €/mois',
+ {id:'maintenance',court:'Maintenance',fourchette:{min:90,max:150,unite:'€/mois'},n:'Maintenance',line:'Votre site entretenu chaque mois',price:'dès 90 €/mois',
   lieu:'Ici, on garde votre site en forme, sans que vous ayez à y penser.',
   ensemble:['Mises à jour et sauvegardes','Petites modifications','Surveillance que le site répond','Premier mois offert après une création'],
   delai:'Chaque mois, sans engagement long',
@@ -95,7 +95,7 @@ const eurFr=n=>n.toLocaleString('fr-FR').replace(/\u202f/g,'\u00a0')+'\u00a0€'
 const eurEn=n=>'€'+n.toLocaleString('en-US');
 export function fourchette(id,answers={},lang='fr'){const n=NEEDS.find(x=>x.id===id),f=n&&n.fourchette;if(!f)return null;
  const en=lang==='en',eur=en?eurEn:eurFr;
- if(f.audit)return{min:f.audit,max:f.mois,unite:'€/mois',exact:false,texte:en?`audit ${eur(f.audit)}, then ${eur(f.mois)} per month`:`audit ${eur(f.audit)}, puis ${eur(f.mois)} par mois`};
+ if(f.audit)return{min:f.audit,max:f.mois,unite:'€/mois',exact:false,texte:en?`audit ${eur(f.audit)}, setup ${eur(f.mise)}, then ${eur(f.mois)} per month`:`audit ${eur(f.audit)}, mise en place ${eur(f.mise)}, puis ${eur(f.mois)} par mois`};
  let [min,max]=[f.min,f.max];for(const q in f.par||{}){const r=f.par[q][answers[q]];if(r)[min,max]=r}
  const exact=min===max,mois=f.unite==='€/mois'?(en?' per month':' par mois'):'';
  return{min,max,unite:f.unite,exact,texte:(exact?eur(min):`${eur(min)} ${en?'to':'à'} ${eur(max)}`)+mois}}

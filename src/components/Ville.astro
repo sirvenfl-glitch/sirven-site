@@ -891,7 +891,7 @@ function start(){log.innerHTML='';gin.hidden=true;ask(tr('Bonjour. Je vous pose 
 // adresse du script Google qui reçoit les briefs (voir outils/BRIEFS.md), réglée dans .env
 const BRIEF_URL=import.meta.env.PUBLIC_BRIEF_URL||'';
 const Q_BRIEF={
- 'site-simple':[['formule','Quelle formule vous parle ?',['Entrée, 490 €','Standard, 790 €','Premium, 1 290 €','Je ne sais pas encore']],['contenus','Vous avez déjà vos textes et vos photos ?',['Oui','Une partie','Non']]],
+ 'site-simple':[['formule','Quelle formule vous parle ?',['Entrée, 490 €','Standard, 890 €','Premium, 1 290 €','Je ne sais pas encore']],['contenus','Vous avez déjà vos textes et vos photos ?',['Oui','Une partie','Non']]],
  'boutique':[['produits','Combien de produits au départ ?',['Moins de 20','20 à 100','Plus de 100']],['contenus','Vos photos produits sont prêtes ?',['Oui','Une partie','Non']]],
  'refonte':[['site','Quelle est l\'adresse de votre site actuel ?','url'],['probleme','Qu\'est-ce qui vous gêne le plus ?',['Il fait daté','Il ne m\'apporte pas de clients','Je ne peux pas le modifier','Tout ça']]],
  'automatisation':[['tache','Quelle tâche vous prend le plus de temps ?','text'],['outils','Avec quels outils ? (Gmail, agenda, tableur…)','text']],
@@ -903,7 +903,7 @@ const Q_BRIEF={
 };
 // version anglaise : mêmes clés, même ordre des choix ; on affiche l'anglais et on enregistre l'option française de même rang
 const Q_EN={
- 'site-simple':[['formule','Which package sounds right?',['Starter, €490','Standard, €790','Premium, €1,290','Not sure yet']],['contenus','Do you already have your text and photos?',['Yes','Some of them','No']]],
+ 'site-simple':[['formule','Which package sounds right?',['Starter, €490','Standard, €890','Premium, €1,290','Not sure yet']],['contenus','Do you already have your text and photos?',['Yes','Some of them','No']]],
  'boutique':[['produits','How many products to start with?',['Fewer than 20','20 to 100','More than 100']],['contenus','Are your product photos ready?',['Yes','Some of them','No']]],
  'refonte':[['site','What is the address of your current site?','url'],['probleme','What bothers you most?',['It looks dated','It does not bring me customers','I cannot edit it','All of the above']]],
  'automatisation':[['tache','Which task takes up most of your time?','text'],['outils','With which tools? (Gmail, calendar, spreadsheet…)','text']],

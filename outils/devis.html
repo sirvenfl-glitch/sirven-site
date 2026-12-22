@@ -75,19 +75,20 @@ td small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
 const ME={nom:'Sirven [NOM]',adresse:'[Adresse professionnelle]',siret:'SIRET [à compléter]',email:'[e-mail pro]',
  tva:'[Mention TVA à confirmer : « TVA non applicable, art. 293 B du CGI » si micro-entreprise]',validite:30};
 /* ===== Grille : même source que l'île, à garder alignée ===== */
-const FORMULE={'Entrée, 490 €':['Site, formule Entrée','1 page, mobile, formulaire, mise en ligne',490],'Standard, 790 €':['Site, formule Standard','5 pages, SEO de base, fiche Google',790],'Premium, 1 290 €':['Site, formule Premium','8 pages, français et anglais, textes rédigés',1290]};
+const FORMULE={'Entrée, 490 €':['Site, formule Entrée','1 page, mobile, formulaire, mise en ligne',490],'Standard, 890 €':['Site, formule Standard','3 pages, référencement et balises de suivi',890],'Premium, 1 290 €':['Site, formule Premium','8 pages, français et anglais, textes rédigés',1290]};
 function lines(b){const a=k=>b.answers[k]?.v||'';
  switch(b.need){
-  case 'site-simple':return[FORMULE[a('formule')]||['Site, formule à choisir ensemble','Entrée 490 €, Standard 790 € ou Premium 1 290 €',490]];
-  case 'boutique':return[['Boutique en ligne',`Catalogue de départ (${a('produits')||'à préciser'}), paiement, livraison`,890]];
-  case 'refonte':return[['Refonte de site',`Diagnostic puis refonte de ${a('site')||'votre site'}`,590]];
+  case 'site-simple':return[FORMULE[a('formule')]||['Site, formule à choisir ensemble','Entrée 490 €, Standard 890 € ou Premium 1 290 €',490]];
+  case 'boutique':return[['Boutique en ligne',`Catalogue de départ (${a('produits')||'à préciser'}), paiement, livraison`,1290]];
+  case 'refonte':return[['Refonte de site',`Diagnostic puis refonte de ${a('site')||'votre site'}`,1090]];
   case 'automatisation':return[['Automatisation',`${a('tache')||'Tâche à préciser'}, jusqu'à 3 outils reliés`,690]];
   case 'google-ads':return[['Audit Google Ads','Compte ou marché, zone : '+(a('zone')||'à préciser')+'. Non facturé si moins de 10 appels le premier mois, sauf arrêt avant la fin du mois ou budget inférieur à 400 €.',190],
-   ['Gestion des campagnes, 1er mois','Au moins 400 € de publicité payés à Google. Moins de 10 appels : ni ce mois ni l’audit ne sont facturés. Comptent les appels de plus de 30 secondes et les appels non décrochés, sur le numéro suivi.',300],
+   ['Création du compte et de la première campagne','Annonces, zone, recherches à écarter, suivi des appels. Non facturé si moins de 10 appels le premier mois.',490],
+   ['Gestion des campagnes, 1er mois','Au moins 400 € de publicité payés à Google. Moins de 10 appels : ni ce mois ni l’audit ne sont facturés. Comptent les appels de plus de 30 secondes et les appels non décrochés, sur le numéro suivi.',490],
    ['Budget publicitaire','Payé directement à Google, hors devis. Budget indiqué : '+(a('budget')||'à fixer'),0]];
   case 'social-ads':return[['Gestion publicité réseaux sociaux, mensuelle',`${a('reseau')||'Réseau à choisir'} : création des publicités, audiences, suivi`,300],['Budget publicitaire','Payé directement à Meta, hors devis. Budget indiqué : '+(a('budget')||'à fixer'),0]];
   case 'seo':return[['Référencement (SEO), mensuel',`${a('site')||'Site'}, zone : ${a('zone')||'à préciser'}`,450]];
-  case 'maintenance':return[['Maintenance mensuelle',`${a('site')||'Site'} (${a('techno')||'techno à préciser'}) : mises à jour, sauvegardes, surveillance`,60]];
+  case 'maintenance':return[['Maintenance mensuelle',`${a('site')||'Site'} (${a('techno')||'techno à préciser'}) : mises à jour, sauvegardes, surveillance`,90]];
   default:return[['Audit du besoin','Offert',0]]}}
 const eur=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:n%1?2:0})+' €';
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
