@@ -16,7 +16,8 @@ await check('?fps affiche un compteur', async () => {
 const p = await page(phone);
 await check('sans ?fps, pas de compteur', async () => assert.equal(await p.locator('#fps').count(), 0));
 await check('téléphone : rendu allégé', async () => {
-  assert.ok(await p.evaluate(() => window.__pr) <= 1.25); assert.equal(await p.evaluate(() => window.__shadow), 512) });
+  // le bandeau est plus fin (1,6), mais lui seul est dessiné : pas plus de pixels que le plein écran à 1,25
+  const [pr, part] = await p.evaluate(() => [window.__pr, (document.querySelector('.band').offsetHeight + 24) / innerHeight]); assert.ok(pr * pr * part <= 1.25 ** 2, `budget ${pr * pr * part}`); assert.equal(await p.evaluate(() => window.__shadow), 512) });
 const d = await page(desk);
 await check('ordinateur : rendu inchangé', async () => assert.equal(await d.evaluate(() => window.__shadow), 2048));
 
@@ -26,8 +27,10 @@ await check("une page de site : qui, quoi, offres, réalisations, contact", asyn
   const t = await c.locator('#page').innerText();
   assert.match(t, /Dev full stack · Ads · Automatisation IA/i); assert.match(t, /Ce que je construis pour vous/i); assert.match(t, /Déjà en ligne/i); assert.match(t, /On en parle/i);
   assert.equal(await c.locator('#page .l a[href^="#"]').count(), 10); assert.equal(await c.locator('#page a[href="/contact"]').count(), 1) });
-await check("ni étiquettes, ni zoom, ni titre flottant, ni boutons d'accueil", async () => {
-  assert.equal(await c.locator('#tags a:visible').count(), 0); assert.ok(!(await c.locator('#zoom').isVisible()));
+await check("deux lieux nommés avec leur prix ; ni zoom, ni titre flottant, ni boutons d'accueil", async () => {
+  await c.waitForFunction(() => document.body.classList.contains('pose')); await c.waitForTimeout(600);
+  const t = await c.locator('#tags a:visible').allInnerTexts(); assert.equal(t.length, 2, t.join(' | ')); assert.match(t.join(' '), /Un site simple\s+dès 490 €/); assert.match(t.join(' '), /Google Ads\s+audit 190 €/);
+  assert.ok(!(await c.locator('#zoom').isVisible()));
   assert.ok(!(await c.locator('.hero').isVisible())); assert.ok(!(await c.locator('#cta-sais').isVisible())) });
 const z0f = await c.evaluate(() => window.__homeZ);
 await check('la ville tient dans le bandeau', async () => assert.ok(z0f > .4));
@@ -61,9 +64,19 @@ await check('le logo ramène à l\'accueil, en haut de la page', async () => {
   assert.ok(await k.locator('#page').isVisible()); assert.equal(await k.evaluate(() => window.__page), 0) });
 const v = await page(phone);
 await check('toucher un bâtiment dans le bandeau y emmène en voiture', async () => {
-  const [x, y] = await v.evaluate(() => window.__xy(2)); await v.mouse.click(x, y);
+  const [x, y] = await v.evaluate(() => window.__xy(4)); await v.mouse.click(x, y + 30);
   await v.waitForFunction(() => document.body.classList.contains('trip'), null, { timeout: 5000 });
-  assert.equal(await v.evaluate(() => location.hash.slice(1)), await v.evaluate(() => window.__ids[2])) });
+  assert.equal(await v.evaluate(() => location.hash.slice(1)), 'google-ads') });
+const w = await page(phone);
+await check("toucher l'étiquette d'un lieu dans le bandeau y emmène aussi", async () => {
+  const q = await w.locator('#tags a', { hasText: 'Un site simple' }).boundingBox(); assert.ok(q.height >= 44, 'zone tactile'); await w.mouse.click(q.x + q.width / 2, q.y + q.height / 2);
+  await w.waitForFunction(() => document.body.classList.contains('trip'), null, { timeout: 5000 }); assert.equal(await w.evaluate(() => location.hash), '#site-simple') });
+const s = await page(phone);
+await check("entrer pendant l'arrivée : les étiquettes et les lumières ne restent pas éteintes", async () => {
+  await s.reload(); await s.waitForSelector('#page a[href="#seo"]'); await s.evaluate(() => document.querySelector('#page a[href="#seo"]').click()); await s.waitForFunction(() => document.getElementById('inside').classList.contains('show'), null, { timeout: 9000 });
+  await s.click('#back'); await s.waitForTimeout(3000); assert.ok(await s.evaluate(() => document.body.classList.contains('pose'))); assert.equal(await s.locator('#tags a:visible').count(), 2) });
+await check("« Me faire guider » à l'écran : le bouton rond de Ren s'efface, puis revient en défilant", async () => {
+  assert.ok(!(await s.locator('#guide-btn').isVisible())); await s.evaluate(() => document.getElementById('page').scrollTop = 900); await s.waitForTimeout(300); assert.ok(await s.locator('#guide-btn').isVisible()) });
 const x = await page(phone);
 await check('Explorer la ville : plein écran, glisser déplace la ville, étiquettes visibles', async () => {
   await x.click('#explorer'); await x.waitForTimeout(900);

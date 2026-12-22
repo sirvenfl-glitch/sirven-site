@@ -202,21 +202,34 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 }
 /* téléphone : une page qu'on fait défiler, la ville en bandeau au-dessus */
 #page,#plus{display:none}
-.tel .hero,.tel:not(.explore) #tags,.tel:not(.explore) #zoom,.tel #sheet,.tel .hint{display:none!important}
-.tel .veil{height:110px}.tel:not(.inside) #guide-btn{bottom:16px}
+.tel .hero,.tel:not(.explore) #zoom,.tel #sheet,.tel .hint{display:none!important}
+.tel .veil{height:84px}.tel:not(.inside) #guide-btn{bottom:16px}
 .tel header{background:linear-gradient(var(--bg) 72%,rgba(244,242,238,0))}.night.tel header{background:linear-gradient(#15172e 72%,rgba(21,23,46,0))}
 .tel #page{display:block;position:fixed;inset:0;z-index:3;overflow-y:auto;overscroll-behavior:contain;transition:opacity .35s var(--ease)}
 .tel.inside #page{opacity:0;pointer-events:none}
-#page .band{height:40vh;height:40dvh;position:relative}
-#explorer{position:absolute;left:20px;bottom:18px;min-height:44px;padding:11px 18px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:700;font-size:14px;box-shadow:0 14px 30px -10px rgba(20,20,60,.55)}
+#page .band{height:54vh;height:54dvh;position:relative}
+#explorer{position:fixed;right:16px;top:calc(54vh - 60px);top:calc(54dvh - 60px);/* fixe comme les étiquettes : la page passe par-dessus les deux, l'un ne recouvre jamais l'autre */min-height:44px;padding:11px 18px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:700;font-size:14px;box-shadow:0 14px 30px -10px rgba(20,20,60,.55)}
 #explorer-fin{display:none}.tel.explore:not(.inside):not(.trip) #explorer-fin{display:block;position:fixed;z-index:6;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 20px;border-radius:14px;background:var(--fg);color:var(--bg);font-weight:600;font-size:14px}
 .tel.trip #page,.tel.explore #page{opacity:0;pointer-events:none}
 .tel.explore:not(.inside) #zoom{display:flex!important;bottom:90px}
 header .logo{cursor:pointer}
-#page .ct{background:var(--bg);border-radius:24px 24px 0 0;padding:26px 20px 90px;box-shadow:0 -20px 40px -24px rgba(20,20,60,.3);min-height:60dvh}
+/* téléphone : l'étiquette est l'invitation. Carte de papier posée sur le lieu, nom, prix en bleu, flèche. La même de jour et de nuit : la nuit, c'est elle qui éclaire. */
+.tel #tags a,.night.tel #tags a,.tel #tags a.on,.night.tel #tags a.on{background:#fff;color:#111;padding:9px 46px 9px 14px;min-height:48px;border-radius:18px;font-size:14px;box-shadow:0 12px 26px -8px rgba(20,20,60,.45)}
+.tel #tags a b,.night.tel #tags a b,.tel #tags a.on b,.night.tel #tags a.on b{display:block;color:#2B3BFF;font-size:13px}
+.tel #tags a:before{content:'→';content:'→' / '';position:absolute;right:9px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#2B3BFF;color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700}
+.tel:not(.explore) #tags a i{display:none}.tel:not(.explore) #tags a span{display:block}
+.tel:not(.explore) #tags a:not(.phare){display:none}
+.tel #tags a:after{left:calc(50% + var(--dx,0px))}
+.tel:not(.pose) #tags a{opacity:0}
+.tel #tags a.phare~a.phare{transition-delay:.14s}
+.tel.explore #tags a,.night.tel.explore #tags a{padding:7px 12px;min-height:44px;font-size:13px}.tel.explore #tags a b{font-size:12px!important}.tel.explore #tags a:before{content:'';inset:-7px -4px;width:auto;height:auto;margin:0;background:none}/* zone tactile */
+.tel.explore #tags a.mini{min-height:0;padding:6px 11px}.tel.explore #tags a.mini b{display:none!important}
+.night.tel #zoom button{background:#fff;color:#111}
+.tel.cta-vu:not(.explore):not(.inside):not(.trip) #guide-btn{visibility:hidden}/* « Me faire guider » est à l'écran : le bouton rond ferait doublon et mordrait dessus */
+#page .ct{position:relative;z-index:1;background:var(--bg);border-radius:24px 24px 0 0;padding:26px 20px 90px;box-shadow:0 -20px 40px -24px rgba(20,20,60,.3);min-height:60dvh}
 #page .qui{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-#page .titre{font-size:31px;line-height:1;margin-top:10px}
-#page .ct>p{margin-top:12px;font-size:15.5px;line-height:1.45;color:var(--mut)}
+#page .titre{font-size:31px;line-height:1;margin-top:10px}@media(max-width:359px){#page .titre{font-size:27px}}
+#page .ct>p{text-wrap:pretty;margin-top:12px;font-size:15.5px;line-height:1.45;color:var(--mut)}
 #page .ct>.btn{margin-top:18px;width:100%;justify-content:center}
 #page h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:34px 0 10px}
 #page .l{display:grid;gap:8px}
@@ -230,7 +243,7 @@ header .logo{cursor:pointer}
 .tel .crumb button{padding:14px 0;margin:-14px 0}
 .night #page .l a{background:rgba(255,255,255,.07)}.night #page .l a small{color:#A3ACFF}
 .tel #plus{display:block;font-size:22px;line-height:1;padding:4px 10px}.tel .ctl{display:none}
-.tel.ctl-open .ctl{display:flex;position:fixed;top:58px;right:14px;flex-direction:column;align-items:stretch;gap:8px;background:var(--card);padding:10px;border-radius:14px;box-shadow:0 20px 40px -20px rgba(20,20,60,.35)}
+.tel.ctl-open .ctl{display:flex;position:fixed;top:58px;right:14px;flex-direction:column;align-items:stretch;gap:8px;background:var(--bg);padding:10px;border-radius:14px;box-shadow:0 20px 40px -20px rgba(20,20,60,.35)}
 .tel.inside #plus,.tel.inside .ctl{display:none}
 /* pièce sur téléphone : le panneau part du bas de la pièce et remonte par-dessus en défilant, toucher le haut fait défiler aussi */
 .tel #inside{top:0;padding-top:calc(38dvh + 22px);background:linear-gradient(rgba(244,242,238,0) 38dvh,rgba(244,242,238,.97) 38dvh);border-radius:0;box-shadow:none}
@@ -398,7 +411,7 @@ const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // mobile = mise en page compacte (sous 1000 px, comme le CSS) ; form sert aux réglages fins. Recalculés à chaque redimensionnement ou rotation.
 let mobile,form;function setForm(){const w=innerWidth;mobile=w<1000;form=w<700?'phone':w<1100?'tablet':'desktop';document.body.dataset.form=form}setForm();
-R.setPixelRatio(Math.min(devicePixelRatio,form==='phone'?1.25:mobile?1.5:1.75));R.shadowMap.enabled=true;R.shadowMap.type=form==='phone'?THREE.PCFShadowMap:THREE.PCFSoftShadowMap; // ponytail: réglé au chargement, une rotation ne le change pas
+const PR0=Math.min(devicePixelRatio,form==='phone'?1.25:mobile?1.5:1.75);R.setPixelRatio(PR0);R.shadowMap.enabled=true;R.shadowMap.type=form==='phone'?THREE.PCFShadowMap:THREE.PCFSoftShadowMap; // ponytail: réglé au chargement, une rotation ne le change pas
 R.toneMapping=THREE.ACESFilmicToneMapping;R.outputColorSpace=THREE.SRGBColorSpace;
 if(Q.has('debug'))window.__R=R;
 const S=new THREE.Scene();S.background=new THREE.Color(0xF4F2EE);S.fog=new THREE.Fog(0xF4F2EE,38,78);
@@ -407,21 +420,27 @@ let H0;
 const fit=()=>{H0=mobile?19:13.6;const a=innerWidth/innerHeight;cam.left=-H0*a;cam.right=H0*a;cam.top=H0;cam.bottom=-H0;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight,false)};
 fit();
 const hemi=new THREE.HemisphereLight(0xffffff,0xE4E1EA,1.1);S.add(hemi);
-const sun=new THREE.DirectionalLight(0xffffff,2.0),SUN=new THREE.Vector3(-8,17,10);sun.castShadow=true;sun.shadow.mapSize.setScalar(form==='phone'?512:mobile?1024:2048);sun.shadow.bias=-.0004;
+const sun=new THREE.DirectionalLight(0xffffff,2.0),SUN=new THREE.Vector3(-8,17,10);sun.castShadow=true;sun.shadow.mapSize.setScalar(form==='phone'?512:mobile?1024:2048);sun.shadow.bias=-.0004;if(form==='phone')sun.shadow.normalBias=.04;
 Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,far:80});S.add(sun,sun.target); // ponytail: l'ombre suit la caméra au lieu de couvrir toute la ville
 const C={a:0xFFFFFF,b:0x2B3BFF,c:0xE9A4D6,d:0xA9F0E4,side:0xE4E1EA};
+// pièce preuve, téléphone seulement : la ville est en papier chaud, le parvis de chaque lieu en outremer plein. Réglé au chargement, comme la résolution.
+const PAPIER=form==='phone',SOL=PAPIER?{side:0xF6EFE2,top:0xEFE7D9,gris:0xF8F1E6,parvis:C.b}:{side:C.side,top:0xE6E3EC,gris:0xEFEDF3,parvis:0xF1EFFA};
 // ponytail: un matériau par couleur, partagé : aucun shader à compiler pendant une transition
 const MC={};const M=(c,iri)=>MC[c+(iri?'i':'')]||=(iri?new THREE.MeshPhysicalMaterial({color:c,roughness:.12,metalness:.1,clearcoat:1,iridescence:1,iridescenceIOR:1.6,iridescenceThicknessRange:[200,800]})
                    :new THREE.MeshStandardMaterial({color:c,roughness:.7}));
 const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
 const add=(p,g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const spin=[];
+// le panneau de Google Ads, vu de près sur téléphone : un panneau vide a l'air pas fini
+function affiche(g){const c=document.createElement('canvas');c.width=420;c.height=200;const x=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+ const o=add(g,new THREE.PlaneGeometry(2.1,1),new THREE.MeshBasicMaterial({map:t,toneMapped:false}),0,2.2,.13);o.castShadow=false;
+ const f='800 78px "Bricolage Grotesque"',d=()=>{x.fillStyle='#fff';x.fillRect(0,0,420,200);x.fillStyle='#2B3BFF';x.font=f;x.letterSpacing='-4px';x.textAlign='center';tr(['Votre pub','ici'],['Your ad','here']).forEach((l,i)=>x.fillText(l,210,88+i*74));t.needsUpdate=true};d();document.fonts.load(f).then(d)}
 const BUILD={
  'site-simple':g=>{add(g,B(1.8,1.4,1.8),M(C.a),0,.7,0);const r=add(g,new THREE.ConeGeometry(1.5,1.1,4),M(C.b,1),0,1.95,0);r.rotation.y=Math.PI/4;add(g,B(.5,.8,.05),M(C.c),0,.4,.92);return 3},
  'boutique':g=>{add(g,B(2.2,1,1.4),M(C.c,1),0,.5,0);add(g,B(2.5,.18,1.7),M(C.b),0,1.9,.15);[-1.05,1.05].forEach(x=>add(g,B(.12,1.9,.12),M(C.a),x,.95,.7));add(g,B(.5,.4,.5),M(C.a),-.5,1.2,0);add(g,B(.5,.4,.5),M(C.b),.3,1.2,0);return 2.6},
  'refonte':g=>{add(g,B(1.6,2.4,1.6),M(C.c,1),0,1.2,0);[.7,1.5,2.3].forEach(y=>add(g,B(2.1,.1,2.1),M(C.a),0,y,0));[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([x,z])=>add(g,B(.08,2.5,.08),M(C.a),x,1.25,z));return 3},
  'automatisation':g=>{add(g,B(2.2,1.3,2),M(C.a),0,.65,0);add(g,B(.4,1.2,.4),M(C.c),-.7,1.6,-.6);const t=add(g,new THREE.TorusGeometry(.62,.22,10,8),M(C.b,1),.25,1.95,.2);spin.push(t);return 2.9},
- 'google-ads':g=>{[-.8,.8].forEach(x=>add(g,B(.14,1.6,.14),M(C.a),x,.8,0));add(g,B(2.4,1.3,.18),M(C.b,1),0,2.2,0);add(g,B(2.1,1,.05),M(C.a),0,2.2,.1);const pin=add(g,new THREE.ConeGeometry(.28,.6,16),M(C.c,1),0,3.4,0);pin.rotation.x=Math.PI;add(g,new THREE.SphereGeometry(.3,16,12),M(C.c,1),0,3.8,0);return 4.4},
+ 'google-ads':g=>{[-.8,.8].forEach(x=>add(g,B(.14,1.6,.14),M(C.a),x,.8,0));add(g,B(2.4,1.3,.18),M(C.b,1),0,2.2,0);add(g,B(2.1,1,.05),M(C.a),0,2.2,.1);if(PAPIER)affiche(g);const pin=add(g,new THREE.ConeGeometry(.28,.6,16),M(C.c,1),0,3.4,0);pin.rotation.x=Math.PI;add(g,new THREE.SphereGeometry(.3,16,12),M(C.c,1),0,3.8,0);return 4.4},
  'social-ads':g=>{add(g,B(1.8,2.6,1.6),M(C.a),0,1.3,0);add(g,B(1.1,1.9,.1),M(C.c,1),0,1.4,.84);add(g,B(.3,.06,.12),M(C.a),0,.55,.9);[[.9,3,.5],[-.7,3.3,.2],[.3,3.7,-.3]].forEach(([x,y,z],i)=>spin.push(add(g,new THREE.SphereGeometry(.22+i*.06,16,12),M(i%2?C.b:C.d,1),x,y,z)));return 4.1},
  'seo':g=>{add(g,new THREE.CylinderGeometry(.55,.75,3.2,16),M(C.a),0,1.6,0);[.8,1.8].forEach(y=>add(g,new THREE.CylinderGeometry(.62,.68,.22,16),M(C.b),0,y,0));add(g,new THREE.CylinderGeometry(.5,.5,.6,16),M(C.d,1),0,3.5,0);add(g,new THREE.ConeGeometry(.6,.5,16),M(C.b,1),0,4.05,0);return 4.6},
  'maintenance':g=>{add(g,B(2.4,1.5,2),M(C.a),0,.75,0);add(g,B(1.6,1.1,.08),M(C.b,1),0,.6,1.02);[.3,.55,.8].forEach(y=>add(g,B(1.6,.03,.1),M(C.a),0,y,1.05));add(g,B(2.5,.16,2.1),M(C.c),0,1.58,0);add(g,B(.9,.45,.5),M(C.b,1),.4,1.9,-.2);add(g,new THREE.TorusGeometry(.22,.05,8,16,Math.PI),M(C.a),.4,2.12,-.2);return 2.6},
@@ -442,7 +461,7 @@ function kit(){const L=new Map(),k={
  box(mat,x,y,z,w,h,d,cast=true){return k.put('box',mat,x,y+h/2,z,w,h,d,0,cast)}, // y = pied de la boîte
  build(parent){L.forEach(({g,mat,cast,m})=>{const im=new THREE.InstancedMesh(GEO[g],mat,m.length);m.forEach((x,i)=>im.setMatrixAt(i,x));im.castShadow=cast;im.receiveShadow=true;im.computeBoundingSphere();parent.add(im)});return parent}};return k}
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const WHITE=M(0xFFFFFF),GREY=M(0xEFEDF3),GLASS=M(0xD5DAF6),GLASS2=new THREE.MeshStandardMaterial({color:0xD5DAF6,roughness:.7}),LAMP=new THREE.MeshStandardMaterial({color:C.c,roughness:.4}),TRUNK=M(0xD8D2CB),LEAF=[M(0xBFEDE3),M(0xF3CBE6),M(0xD9F5EF)];
+const WHITE=M(0xFFFFFF),GREY=M(SOL.gris),GLASS=M(0xD5DAF6),GLASS2=new THREE.MeshStandardMaterial({color:0xD5DAF6,roughness:.7}),LAMP=new THREE.MeshStandardMaterial({color:C.c,roughness:.4}),TRUNK=M(0xD8D2CB),PARVIS=new THREE.MeshStandardMaterial({color:SOL.parvis,roughness:.7}),LEAF=[M(0xBFEDE3),M(0xF3CBE6),M(0xD9F5EF)];
 const tree=(k,x,z,s=1)=>{k.box(TRUNK,x,0,z,.14*s,.7*s,.14*s);k.put(rnd()<.5?'sph':'cone',LEAF[Math.floor(rnd()*3)],x,(rnd()<.5?1.15:1.25)*s,z,.55*s,.7*s,.55*s)};
 // bâtiment de remplissage : blanc ou gris, fenêtres sur les deux façades vues par la caméra
 const house=(k,x,z,w,d,h)=>{k.box(rnd()<.6?WHITE:GREY,x,0,z,w,h,d);k.box(WHITE,x,h,z,w+.12,.12,d+.12);
@@ -450,8 +469,8 @@ const house=(k,x,z,w,d,h)=>{k.box(rnd()<.6?WHITE:GREY,x,0,z,w,h,d);k.box(WHITE,x
 const world=new THREE.Group();S.add(world);if(mobile)world.scale.setScalar(.8);
 const BW=7.2,COLS=[-15,-5,5,15],ROWS=[-10,0,10],EX=21,EZ=16;
 const PLAN=[['musee','entreprise','seo','site-simple'],['maintenance','plaza','refonte','google-ads'],['park','boutique','social-ads','automatisation']];
-const slab=new THREE.Mesh(B(EX*2,1.4,EZ*2),[M(C.side),M(C.side),M(0xE6E3EC),M(C.side),M(C.side),M(C.side)]);slab.position.y=-.7;slab.receiveShadow=true;world.add(slab);
-const blocks=[],HOME={},spots=[],anch=[];
+const slab=new THREE.Mesh(B(EX*2,1.4,EZ*2),[M(SOL.side),M(SOL.side),M(SOL.top),M(SOL.side),M(SOL.side),M(SOL.side)]);slab.position.y=-.7;slab.receiveShadow=true;world.add(slab);
+const blocks=[],HOME={},spots=[],anch=[],PHARES=['site-simple','google-ads'].map(id=>NEEDS.findIndex(n=>n.id===id)); // téléphone : « des sites et des pubs », le titre et la ville montrent la même chose
 PLAN.forEach((row,r)=>row.forEach((type,c)=>{const g=new THREE.Group();g.position.set(COLS[c],0,ROWS[r]);world.add(g);blocks.push(g);const k=kit();
  k.box(type==='park'?M(0xE3F5F0):type==='plaza'?M(0xF7F5FB):WHITE,0,0,0,BW,.18,BW,false);
  const T=BW/2-.45;[[-T,-T],[T,-T],[-T,T],[T,T]].forEach(([x,z])=>tree(k,x,z,.9));
@@ -459,7 +478,7 @@ PLAN.forEach((row,r)=>row.forEach((type,c)=>{const g=new THREE.Group();g.positio
  else if(type==='plaza'){k.put('cyl',WHITE,-1.2,.38,-1.2,1.7,.4,1.7);k.put('cyl',M(C.d,1),-1.2,.6,-1.2,1.4,.06,1.4,0,false);k.put('cyl',WHITE,-1.2,.9,-1.2,.2,1,.2);k.put('sph',M(C.c,1),-1.2,1.5,-1.2,.3,.3,.3);[[2.5,-2.5],[-2.6,2.4]].forEach(([x,z])=>k.box(WHITE,x,.18,z,1,.12,.3))}
  else if(type==='fill'){house(k,-1.6,-1.6,2.6,2.6,5.2);house(k,1.7,-1.6,2.2,2.6,3.4);house(k,-1.6,1.7,2.6,2.2,2.6);house(k,1.8,1.8,2,2,4.3)}
  else{house(k,-2,-2,2.4,2.2,2+rnd()*2.2);house(k,1.7,-2.2,2.4,1.8,1.6+rnd()*1.4);house(k,-2.3,1.2,1.6,2.4,1.4+rnd()*1.2);
-  k.box(M(0xF1EFFA),.6,.18,.6,4.2,.04,4.2,false); // le parvis du lieu
+  k.box(PARVIS,.6,.18,.6,4.2,.04,4.2,false); // le parvis du lieu
   const n=NEEDS.findIndex(x=>x.id===type),o=new THREE.Group();o.position.set(COLS[c]+.7,0,ROWS[r]+.7);o.scale.setScalar(1.3);world.add(o);HOME[n]=o.position.clone();spots[n]=o;anch[n]=BUILD[type](o)}
  k.build(g)}));
 const kiosk=new THREE.Group();kiosk.position.set(-3.2,0,2.4);kiosk.scale.setScalar(1.1);BUILD.kiosk(kiosk);world.add(kiosk);
@@ -571,7 +590,7 @@ const renCar=new THREE.Group(),renMan=new THREE.Group();world.add(renCar,renMan)
 Pm(renCar,'box',BLi,0,.32,0,1.3,.36,.66);Pm(renCar,'box',PKi,-.12,.64,0,.72,.3,.56);Pm(renCar,'sph',MIi,-.12,.86,0,.08,.08,.08);
 [[.42,.33],[-.42,.33],[.42,-.33],[-.42,-.33]].forEach(([x,z])=>Pm(renCar,'cyl',DARK,x,.16,z,.16,.1,.16,Math.PI/2));
 [-.18,.18].forEach(z=>Pm(renCar,'box',HEAD,.66,.36,z,.04,.1,.14));
-renCar.position.set(-3.6,0,4.45);
+if(PAPIER){renCar.position.set(19.6,0,-5.55);renCar.rotation.y=Math.PI}else renCar.position.set(-3.6,0,4.45); // téléphone : garée dans le cadre d'arrivée, entre les deux lieux vedettes
 Pm(renMan,'cyl',BLi,0,.32,0,.15,.5,.15);Pm(renMan,'sph',M(0xF3E3D6),0,.72,0,.14,.14,.14);Pm(renMan,'cyl',PKi,0,.56,0,.17,.08,.17);renMan.visible=false;
 // ponytail: un vrai rendu (ombres comprises) au chargement, tout le mobilier visible, pour que l'entrée ne compile plus rien
 renMan.visible=true;walls.scale.y=.0001;fit();R.render(S,cam);walls.visible=renMan.visible=false;for(const id in PROPS)PROPS[id].visible=false;
@@ -584,7 +603,8 @@ const clampZ=z=>Math.min(2.6,Math.max(Math.min(.72,HOMEZ),z));
 function camForm(){homeOff.set(...(mobile?[1,4.2,1]:[-7.4,.6,4.6]));roomOff.set(...(mobile?[4.9,-11,4.9]:[-10.5,2.8,4.8]));ROOMZ=mobile?.92:1.2;/* téléphone : la pièce dans le tiers haut, au-dessus du panneau */PANX=(EX-3)*(mobile?.8:1);PANZ=(EZ-3)*(mobile?.8:1);focus.copy(homeOff);focusT.copy(homeOff)}
 camForm();
 // on ne perd jamais la ville : plus on dézoome, moins on peut s'éloigner du centre
-const clampPan=()=>{const f=Math.min(1,zoomT/HOMEZ);pan.x=Math.max(-PANX*f,Math.min(PANX*f,pan.x));pan.z=Math.max(-PANZ*f,Math.min(PANZ*f,pan.z))};
+const piv=new THREE.Vector3(); // téléphone : le point du sol cadré à l'arrivée ; ailleurs, le centre
+const clampPan=()=>{const f=Math.min(1,zoomT/HOMEZ);pan.x=Math.max(-PANX*f,Math.min(PANX*f,pan.x+piv.x))-piv.x;pan.z=Math.max(-PANZ*f,Math.min(PANZ*f,pan.z+piv.z))-piv.z};
 addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
 // iPhone : l'inclinaison du téléphone demande une autorisation, au premier toucher ; refusée, rien ne change
 addEventListener('pointerdown',()=>{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().catch(()=>{})},{once:true});
@@ -611,7 +631,7 @@ function layout(ci){TW.length=0;const into=ci>=0,c0=into?spots[ci].position.clon
 
 /* ================= ÉTIQUETTES, CLAVIER, FEUILLE MOBILE ================= */
 const tagBox=document.getElementById('tags');
-const tags=NEEDS.map((n,i)=>{const a=document.createElement('a');a.href='#'+n.id;a.innerHTML=`<i>${n.court}</i><span>${n.n}</span><b>${n.price}</b>`;tagBox.appendChild(a);a.onpointerenter=()=>sel(i);return a});
+const tags=NEEDS.map((n,i)=>{const a=document.createElement('a');a.href='#'+n.id;a.innerHTML=`<i>${n.court}</i><span>${n.n}</span><b>${n.price}</b>`;tagBox.appendChild(a);if(PHARES.includes(i))a.className='phare';a.onpointerenter=()=>sel(i);return a});
 const signTag=document.createElement('a');signTag.href='#guide';signTag.innerHTML=tr('<i>Guide</i><span>Je ne sais pas</span><b>le kiosque du guide</b>',"<i>Guide</i><span>I'm not sure</span><b>the guide's kiosk</b>");tagBox.appendChild(signTag);
 signTag.onclick=e=>{e.preventDefault();openGuide()};
 const phoneTag=document.createElement('a');phoneTag.href=L+'/contact';phoneTag.innerHTML=tr('<i>Contact</i><span>Me contacter</span><b>le taxiphone</b>','<i>Contact</i><span>Contact me</span><b>the phone booth</b>');tagBox.appendChild(phoneTag);
@@ -621,23 +641,23 @@ const LIENS=tr('<a href="#guide">Je ne sais pas<small>le guide vous oriente</sma
 // téléphone : une page de site qu'on fait défiler ; la ville reste en bandeau, toucher une offre entre dans sa pièce
 const tel=()=>form==='phone';
 const pageEl=document.getElementById('page');
-pageEl.innerHTML=`<div class="band"><button id="explorer">${tr('Explorer la ville, touchez un lieu','Explore the city, tap a place')}</button></div><div class="ct"><div class="qui">${tr('Dev full stack · Ads · Automatisation IA','Full stack dev · Ads · AI automation')}</div>
-<div class="d titre" role="heading" aria-level="1">${tr('Des sites et des pubs qui vous ramènent des clients.','Websites and ads that bring you customers.')}</div><p>${tr('Sites, boutiques, publicité et automatisations. Je vous dis quoi faire, combien, et en combien de temps.','Websites, shops, ads and automations. I tell you what to do, how much it costs, and how long it takes.')}</p>
+pageEl.innerHTML=`<div class="band"><button id="explorer">${tr('Explorer toute la ville','Explore the whole city')}</button></div><div class="ct"><div class="qui">${tr('Dev full stack · Ads · Automatisation IA','Full stack dev · Ads · AI automation')}</div>
+<div class="d titre" role="heading" aria-level="1">${tr('Des sites et des pubs qui\u00a0vous ramènent des\u00a0clients.','Websites and ads that bring you customers.')}</div><p>${tr('Sites, boutiques, publicité et automatisations. Je vous dis quoi faire, combien, et en combien de temps.','Websites, shops, ads and automations. I tell you what to do, how much it costs, and how long it takes.')}</p>
 <button class="btn" id="p-guide">${tr('Me faire guider','Guide me')}</button>
 <h2>${tr('Ce que je construis pour vous','What I build for you')}</h2><div class="l">${NEEDS.filter(n=>!n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
 <h2>${tr('Déjà en ligne','Already live')}</h2><div class="l">${NEEDS.filter(n=>n.musee).map(n=>`<a href="#${n.id}"><b>${n.n}</b><span>${n.line}</span><small>${n.price}</small></a>`).join('')}</div>
 <h2>${tr('On en parle ?','Shall we talk?')}</h2><div class="l"><a href="${L}/contact"><b>${tr('Parlons de votre projet','Tell me about your project')}</b><span>${tr('Cinq questions courtes, réponse sous 24 h','Five short questions, reply within 24 hours')}</span></a></div>
 <p class="pied">${EN?'':'<a href="/qui-je-suis">Qui je suis</a> · '}<a href="${tr('/mentions-legales','/en/legal-notice')}">${tr('Mentions légales','Legal notice')}</a> · <a href="/confidentialite" hreflang="fr">${tr('Confidentialité','Privacy policy (in French)')}</a> · <a class="lang" href="${EN?'/':'/en/'}" hreflang="${EN?'fr':'en'}" lang="${EN?'fr':'en'}">${EN?'Version française':'English version'}</a></p></div>`;
-document.getElementById('p-guide').onclick=()=>openGuide();
+document.getElementById('p-guide').onclick=()=>openGuide();new IntersectionObserver(([e])=>document.body.classList.toggle('cta-vu',e.isIntersecting)).observe(document.getElementById('p-guide'));
 // lien d'évitement : le router lit location.hash, on déplace le focus sans le changer
 document.getElementById('skip').onclick=e=>{e.preventDefault();(inside?insideEl.querySelector('a,button,input'):tel()?pageEl.querySelector('.l a'):document.querySelector('#kbd a'))?.focus()};
 function setTel(){document.body.classList.toggle('tel',tel());if(!tel())document.body.classList.remove('ctl-open')}
 setTel(); // avant le premier cadrage : il mesure le bandeau
-let explore=false;
-function setExplore(on){explore=on;document.body.classList.toggle('explore',on);pan.set(0,0,0);fitted=false;heroR=sheetR=zoomR=null}
+let explore=false,glisse=false;
+function setExplore(on){explore=on;glisse=!still;/* la caméra recule ou revient, sans coupure */document.body.classList.toggle('explore',on);pan.set(0,0,0);fitted=false;heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._s=null)}
 document.getElementById('explorer').onclick=e=>{e.stopPropagation();setExplore(true)};
 document.getElementById('explorer-fin').onclick=()=>setExplore(false);
-pageEl.querySelector('.band').addEventListener('click',e=>{if(e.target.id!=='explorer')touche(e.clientX,e.clientY)}); // le bandeau laisse voir la ville : on la touche à travers
+pageEl.querySelector('.band').addEventListener('click',e=>{if(e.target.id==='explorer')return;const a=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.closest('#tags a'));a?a.closest('a').click():touche(e.clientX,e.clientY)}); // le bandeau laisse voir la ville : on la touche à travers, étiquettes comprises
 document.querySelector('header .logo').onclick=()=>{if(explore)setExplore(false);if(location.hash)location.hash='';else leave();pageEl.scrollTo({top:0,behavior:'smooth'})};
 document.querySelectorAll('a.lang').forEach(a=>a.onclick=()=>{a.href=a.getAttribute('href').split('#')[0]+location.hash}); // on change de langue sans quitter le lieu
 const plus=document.getElementById('plus');plus.onclick=()=>plus.setAttribute('aria-expanded',document.body.classList.toggle('ctl-open'));
@@ -981,9 +1001,10 @@ function stepTrip(now,dt){const T=trip,e=(now-T.t0)/(T.ms||1);
  (T.ph==='walk'?renMan:renCar).getWorldPosition(focusT);focusT.y+=.4;zoomT=tripZ()}
 
 /* ================= LA NUIT ================= */
-const DAYC=new THREE.Color(0xF4F2EE),NIGHTC=new THREE.Color(0x15172E),_c=new THREE.Color();let night=0,nightT=0;
-function applyNight(v){S.background.lerpColors(DAYC,NIGHTC,v);S.fog.color.copy(S.background);hemi.intensity=1.1-.72*v;hemi.color.setHex(0xffffff).lerp(_c.setHex(0x8C9BFF),v);hemi.groundColor.setHex(0xE4E1EA).lerp(_c.setHex(0x2A2D55),v);
- sun.intensity=2-1.45*v;sun.color.setHex(0xffffff).lerp(_c.setHex(0xA9B8FF),v);GLASS.emissive.setHex(0xFFC36A).multiplyScalar(v*1.15);LAMP.emissive.setHex(0xFFD9A0).multiplyScalar(v*2.4);HEAD.color.setHex(0xFFF1C4).multiplyScalar(1+v*.6)}
+const DAYC=new THREE.Color(0xF4F2EE),NIGHTC=new THREE.Color(0x15172E),_c=new THREE.Color();const JOUR=PAPIER?[1.9,2.7]:[1.1,2]; // lumière du jour : ciel, soleil
+let night=0,nightT=0,lum=1; // lum : l'allumage des lumières à l'arrivée, lampadaires puis fenêtres
+function applyNight(v){S.background.lerpColors(DAYC,NIGHTC,v);S.fog.color.copy(S.background);hemi.intensity=JOUR[0]+(.38-JOUR[0])*v;hemi.color.setHex(0xffffff).lerp(_c.setHex(0x8C9BFF),v);hemi.groundColor.setHex(SOL.side).lerp(_c.setHex(0x2A2D55),v);
+ sun.intensity=JOUR[1]+(.55-JOUR[1])*v;sun.color.setHex(0xffffff).lerp(_c.setHex(0xA9B8FF),v);GLASS.emissive.setHex(0xFFC36A).multiplyScalar(v*1.15*cl(lum*2-1));LAMP.emissive.setHex(0xFFD9A0).multiplyScalar(v*2.4*cl(lum*2));if(PAPIER)[[PARVIS,.75],[M(C.b,1),.55],[M(C.b),.55],[M(C.c,1),.35],[M(C.d,1),.2]].forEach(([m,f])=>m.emissive.copy(m.color).multiplyScalar(v*f*cl(lum*2-.5)));HEAD.color.setHex(0xFFF1C4).multiplyScalar(1+v*.6)}
 const nb=document.getElementById('b-night');
 function setNight(on){nightT=on?1:0;document.body.classList.toggle('night',on);nb.setAttribute('aria-pressed',on);try{localStorage.setItem('sirven-nuit',on?'1':'0')}catch(e){}}
 nb.onclick=()=>{setNight(!nightT);sfx.pop()};
@@ -1019,7 +1040,7 @@ function stepBounce(now){for(let i=BOUNCE.length;i--;){const b=BOUNCE[i],p=(now-
  b.o.setMatrixAt(b.id,_m.compose(_p,_q,_s));b.o.instanceMatrix.needsUpdate=true;if(p>=1)BOUNCE.splice(i,1)}}
 
 /* ================= BOUCLE ================= */
-const tmp=new THREE.Vector3(),clock=new THREE.Clock();let last=performance.now();
+const tmp=new THREE.Vector3(),clock=new THREE.Clock();let last=performance.now(),horsPage=-1e9;
 // ?fps dans l'adresse : compteur d'images par seconde, pour mesurer sur un vrai téléphone
 const FPS=new URLSearchParams(location.search).has('fps')?Object.assign(document.body.appendChild(document.createElement('div')),{id:'fps',style:'position:fixed;z-index:99;left:8px;top:8px;background:#111;color:#fff;font:600 12px monospace;padding:4px 7px;border-radius:6px'}):null;let fpsN=0,fpsT=0;
 function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000){FPS.textContent=Math.round(fpsN*1000/(now-fpsT))+' fps';fpsN=0;fpsT=now}}const dt=Math.max(0,Math.min(.05,(now-last)/1000)); /* jamais négatif : une horloge qui recule ferait diverger les amortis */last=now;const t=clock.getElapsedTime()+(SHOT?2:0);
@@ -1032,37 +1053,48 @@ function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000)
  const ang=Math.PI/4+px*(inside?.22:.3)+(inside?sp*.55:0);
  cam.position.set(Math.sin(ang)*30,19-py*4-(inside?sp*3:0),Math.cos(ang)*30).add(focus);tmp.copy(focus);if(inside)tmp.y-=sp*1.5;cam.lookAt(tmp);
  cam.zoom=zoom;cam.updateProjectionMatrix();
+ {const o=tel()&&zoom>1.5?12:22,c=sun.shadow.camera;if(c.right!==o){c.left=c.bottom=-o;c.right=c.top=o;c.updateProjectionMatrix()}} // de près, la même carte d'ombre couvre moins de ville : ombres nettes sans calcul en plus
  sun.position.copy(focus).add(SUN);sun.target.position.copy(focus);sun.target.updateMatrixWorld();
  if(!inside&&!TW.length&&!still)spots.forEach((o,i)=>{o.position.y+=((i===cur&&!tel()?.3:0)-o.position.y)*k*.7});
  if(!still){spin.forEach((o,i)=>o.rotation.z=t*.8+i);if(life.visible)animLife(t);if(inside&&walls.visible)PANIM[inside]?.(t)}
  if(!fitted)fitHome();
- if(!(tel()&&!inside&&!trip&&!explore&&pageEl.scrollTop>=pageEl.firstElementChild.offsetHeight))R.render(S,cam); // téléphone : la ville a défilé sous la page, on économise la batterie
- if(!inside&&!TW.length&&!trip&&(!tel()||explore))placeTags();
+ // téléphone, page affichée : on ne dessine que le bandeau visible, et les pixels gagnés servent à la netteté. Ville défilée sous la page : rien.
+ const page=tel()&&!inside&&!trip&&!explore;if(!page)horsPage=now;
+ const bh=page?pageEl.firstElementChild.offsetHeight-pageEl.scrollTop:Infinity,coupe=page&&now-horsPage>500,pr=coupe?Math.min(devicePixelRatio,1.6):PR0; // 500 ms : la page est revenue en fondu, on ne voit plus la ville à travers
+ if(bh>0){if(tel()&&R.getPixelRatio()!==pr)R.setPixelRatio(pr);R.setScissorTest(coupe);if(coupe)R.setScissor(0,innerHeight-bh-24,innerWidth,bh+24);R.render(S,cam)}
+ if(!inside&&!TW.length&&!trip)placeTags();
  requestAnimationFrame(frame)}
 /* étiquettes : jamais sous le titre ni sous la feuille du bas, jamais l'une sur l'autre ; le lieu choisi passe en premier.
    ponytail: tailles mises en cache, remises à zéro au redimensionnement */
 const ALLT=[...tags,signTag,phoneTag],ALLO=[...spots,...EXTRA];let heroR=null,sheetR=null,zoomR=null;
 const hit=(a,b)=>a.x<b.right&&b.x<a.x+a.w&&a.y<b.bottom&&b.y<a.y+a.h;
-function placeTags(){heroR||=document.querySelector('.hero').getBoundingClientRect();sheetR||=mobile?sheet.getBoundingClientRect():{x:0,y:1e9,right:0,bottom:0};zoomR||=document.getElementById('zoom').getBoundingClientRect();
+function placeTags(){heroR||=document.querySelector('.hero').getBoundingClientRect();sheetR||=mobile?sheet.getBoundingClientRect():{x:0,y:1e9,right:0,bottom:0};zoomR||=document.getElementById(tel()&&!explore?'explorer':'zoom').getBoundingClientRect();
  const order=[cur,...ALLT.keys()].filter((v,k,a)=>a.indexOf(v)===k),put=[];
  for(const i of order){const el=ALLT[i],o=ALLO[i];tmp.set(0,i<NS?anch[i]:3,0);o.localToWorld(tmp);tmp.project(cam);
-  const sx=(tmp.x*.5+.5)*innerWidth,sy=(-tmp.y*.5+.5)*innerHeight-8,w=el._w||=el.offsetWidth,h=el._h||=el.offsetHeight,b={x:sx-w/2-3,y:sy-h-3,w:w+6,h:h+6};
-  const off=b.x<0||b.x+b.w>innerWidth||b.y<0||Math.abs(tmp.y)>1.02||hit(b,heroR)||hit(b,sheetR)||hit(b,zoomR)||put.some(p=>hit(b,p));
-  el.style.visibility=off?'hidden':'';if(!off){put.push({x:b.x,y:b.y,right:b.x+b.w,bottom:b.y+b.h});el.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-100%)`}}}
+  const ax=(tmp.x*.5+.5)*innerWidth,sy=(-tmp.y*.5+.5)*innerHeight-8;const pres=tel()&&ax>-24&&ax<innerWidth+24;let sx,b,off,w,h,m;
+  // téléphone : une étiquette gênée se décale un peu (sa pointe reste sur le lieu), puis perd son prix, avant de disparaître
+  for(m of tel()&&explore?[0,1]:[0]){[w,h]=(el._s||=[])[m]||=(el.classList.toggle('mini',!!m),[el.offsetWidth,el.offsetHeight]);for(const dx of pres?[0,-14,14,-26,26,-48,48]:[0]){sx=ax+dx;if(pres)sx=Math.max(w/2+8,Math.min(innerWidth-w/2-8,sx));b={x:sx-w/2-3,y:sy-h-3,w:w+6,h:h+6};
+   off=Math.abs(sx-ax)>w/2-10||b.x<0||b.x+b.w>innerWidth||b.y<(tel()?54:0)||Math.abs(tmp.y)>1.02||hit(b,heroR)||hit(b,sheetR)||hit(b,zoomR)||put.some(p=>hit(b,p));if(!off)break}if(!off)break}
+  if(tel())el.classList.toggle('mini',!!m);
+  el.style.visibility=off?'hidden':'';if(!off){put.push({x:b.x,y:b.y,right:b.x+b.w,bottom:b.y+b.h});if(tel())el.style.setProperty('--dx',(ax-sx).toFixed(0)+'px');el.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-100%)`}}}
 let lastW=innerWidth,lastMobile=mobile;
-addEventListener('resize',()=>{setForm();setTel();fit();heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._w=el._h=0);
+addEventListener('resize',()=>{setForm();setTel();fit();heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._s=null);
  if(innerWidth===lastW&&mobile===lastMobile){if(tel())fitted=false;return} // seule la hauteur bouge : sur téléphone le bandeau change, on recadre (fitHome attend la sortie de pièce)
  lastW=innerWidth;lastMobile=mobile;camForm();pan.set(0,0,0);if(mobile){fitted=false}else{HOMEZ=1;zoom=zoomT=1}
  if(inside){focusT.copy(roomOff);zoomT=ROOMZ}});
 // mobile : on cadre la ville pour que tous les lieux et le kiosque tiennent entre le titre et la feuille du bas
 let fitted=!mobile; // ordinateur : on garde le cadrage large, le 01 se rejoint en glissant
 function fitHome(){if(inside||trip||TW.length)return; // refait au retour en ville, lieux posés
- fitted=true;cam.zoom=1;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(homeOff);cam.lookAt(homeOff);cam.updateMatrixWorld();const P=[...spots,...EXTRA].map((o,i)=>{const v=new THREE.Vector3(0,i<NS?anch[i]:3,0);o.localToWorld(v);return v.project(cam)});
+ fitted=true;cam.zoom=1;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(homeOff);cam.lookAt(homeOff);cam.updateMatrixWorld();const pj=(o,y)=>o.localToWorld(new THREE.Vector3(0,y,0)).project(cam),P=tel()&&!explore?PHARES.flatMap(i=>[pj(spots[i],anch[i]),pj(spots[i],0)]):[...spots,...EXTRA].map((o,i)=>pj(o,i<NS?anch[i]:3)); // téléphone : deux lieux en grand, pas toute la ville au loin
  const xs=P.map(v=>v.x),ys=P.map(v=>v.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
- const tb=explore?innerHeight-96:tel()?pageEl.querySelector('.band').offsetHeight:0,top=tel()?1-2*58/innerHeight:mobile?1-2*(document.querySelector('.hero').getBoundingClientRect().bottom+24)/innerHeight:1-2*150/innerHeight,bot=tel()?1-2*(tb-14)/innerHeight:-1+2*(mobile?150:70)/innerHeight,L=mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=mobile?.84:.9,z0=Math.max(.3,Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),mobile?1.3:1)),z=tel()&&!explore?Math.min(1.3,z0*1.35):z0;/* téléphone : on ne cadre pas toute la ville au loin, on arrive zoomé sur le début de la carte, ville ramenée dans le bandeau */
+ const tb=explore?innerHeight-96:tel()?pageEl.querySelector('.band').offsetHeight:0,top=tel()?1-2*128/innerHeight:mobile?1-2*(document.querySelector('.hero').getBoundingClientRect().bottom+24)/innerHeight:1-2*150/innerHeight,bot=tel()?1-2*(tb-(explore?84:44))/innerHeight:-1+2*(mobile?150:70)/innerHeight,L=tel()?-1+2*84/innerWidth:mobile?-.84:-1+2*Math.min(720,innerWidth*.5)/innerWidth,Rr=tel()?1-2*78/innerWidth:mobile?.84:.9,z0=Math.max(.3,Math.min((Rr-L)/(x1-x0),(top-bot)/(y1-y0),tel()?3:mobile?1.3:1)),z=tel()&&explore?z0*1.75:z0;/* explorer : assez près pour lire les lieux, on glisse pour voir le reste */
  const hw=(cam.right-cam.left)/2/z,hh=(cam.top-cam.bottom)/2/z,r=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),u=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);
- homeOff.addScaledVector(r,((x0+x1)/2*z-(L+Rr)/2)*hw).addScaledVector(u,((y0+y1)/2*z-(top+bot)/2)*hh);focus.copy(homeOff);focusT.copy(homeOff);zoom=zoomT=HOMEZ=z;cam.zoom=z;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(focus);cam.lookAt(focus)}
+ homeOff.addScaledVector(r,((x0+x1)/2*z-(L+Rr)/2)*hw).addScaledVector(u,((y0+y1)/2*z-(top+bot)/2)*hh);focusT.copy(homeOff);zoomT=HOMEZ=z;if(!glisse){focus.copy(homeOff);zoom=z}glisse=false;cam.zoom=zoom;cam.updateProjectionMatrix();cam.position.set(Math.sin(Math.PI/4)*30,19,Math.cos(Math.PI/4)*30).add(focus);cam.lookAt(focus);
+ if(tel()){const d=new THREE.Vector3();cam.getWorldDirection(d);piv.copy(homeOff).addScaledVector(d,-homeOff.y/d.y)}else piv.set(0,0,0)}
 if(mobile)fitHome();/* premier rendu déjà cadré : la ville ne démarre plus tout en haut */
+// téléphone : l'arrivée. La caméra pousse du plan large vers les deux lieux, les lumières s'allument, puis les étiquettes se posent. Une seule fois.
+{const pose=()=>{lum=1;applyNight(night);document.body.classList.add('pose')};
+ if(tel()&&!still&&!location.hash){lum=0;applyNight(night);tween(1800,p=>{if(trip||inside)return;const e=1-Math.pow(1-p,3);zoom=zoomT=HOMEZ*(.5+.5*e);lum=p;applyNight(night)}).then(pose);setTimeout(pose,2600)}else pose()} // le minuteur : si on entre dans un lieu pendant l'arrivée, le mouvement est coupé
 frame();
 // les captures du musée arrivent après le chargement, et sont envoyées à la carte graphique tout de suite : l'entrée n'a rien à charger
 function chargeMusee(){const L=new THREE.TextureLoader();MUSEE_MATS.splice(0).forEach(([m,k])=>L.load(`/musee/${k}.jpg`,tx=>{tx.colorSpace=THREE.SRGBColorSpace;R.initTexture(tx);m.map=tx}))} // à la première entrée au musée, pas au chargement
