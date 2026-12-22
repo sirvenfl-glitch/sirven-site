@@ -51,15 +51,16 @@ body:not(.tel){touch-action:pan-x pan-y} /* ville, trajet ou pièce : un pinceme
 #zoom button{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 8px 20px rgba(20,20,60,.12);font-size:20px;font-weight:600;display:grid;place-items:center}
 #zoom svg{width:18px;height:18px}
 .inside #zoom,.trip #zoom{opacity:0;pointer-events:none}
-.night #zoom button{background:rgba(30,32,62,.95);color:#fff}
+@media(max-height:480px){#zoom{display:none!important}}/* téléphone couché : ils recouvraient « Je sais ce qu'il me faut », on zoome à deux doigts */
+.night #zoom button{background:#fff;color:#111}
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-size:13px;font-weight:600}
 .logo{font-size:22px}.logo i{font-style:normal;color:var(--acc)}
 .lang span{opacity:.45}
-.ctl .lang{padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.16);font-size:12.5px;font-weight:600;text-decoration:none;color:inherit;text-align:center}
+.ctl .lang{background:var(--bg);padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.16);font-size:12.5px;font-weight:600;text-decoration:none;color:inherit;text-align:center}
 .night .ctl .lang{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
 .crumb{display:none;font-size:13px;font-weight:600;gap:8px;align-items:center}
 .inside .crumb{display:flex}.inside header{background:linear-gradient(var(--bg) 65%,rgba(244,242,238,0))}.inside .lang{display:none}
-.crumb button{opacity:.55}.crumb button:hover{opacity:1}
+.crumb button{opacity:.65}.crumb button:hover{opacity:1}
 /* ISLAND */
 .veil{position:fixed;z-index:1;pointer-events:none;left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,rgba(244,242,238,.96) 0,rgba(244,242,238,.88) 62%,rgba(244,242,238,0));transition:opacity .35s var(--ease)}
 .inside .veil{opacity:0}
@@ -87,7 +88,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 #tags a i{display:none;font-style:normal}
 #tags a:after{content:'';position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
 #tags a.on{background:var(--acc);color:#fff}#tags a.on b{color:#fff}
-.hint{position:fixed;z-index:3;left:44px;bottom:34px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mut);display:flex;gap:10px;align-items:center}
+.hint{background:var(--bg);border-radius:6px;box-shadow:0 0 0 5px var(--bg);position:fixed;z-index:3;left:44px;bottom:34px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mut);display:flex;gap:10px;align-items:center}
 .inside #pied,.trip #pied{opacity:0;pointer-events:none}
 #pied{position:fixed;z-index:3;left:44px;bottom:6px;font-size:12px;color:var(--mut)}#pied a{color:inherit;padding:6px 0}
 #sheet .legal{grid-column:1/-1;text-align:center;font-size:12px;color:var(--mut)}#sheet .grid .legal a{display:inline-block;background:none;padding:6px 0;color:inherit;font-weight:500;text-decoration:underline}
@@ -164,7 +165,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 #guide .top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eee}
 #guide .top i{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,#2B3BFF,#E9A4D6,#A9F0E4,#2B3BFF)}
 #guide .top b{font-size:14px}#guide .top .ia{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:var(--acc);color:#fff;margin-left:6px;vertical-align:2px}#guide .top small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
-#guide .top button{margin-left:auto;font-size:20px;opacity:.5}
+#guide .top button{margin-left:auto;font-size:20px;opacity:.65}
 #log{padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
 .m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;background:#F1F0F5}
 .m.me{align-self:flex-end;background:var(--acc);color:#fff}
@@ -224,7 +225,6 @@ header .logo{cursor:pointer}
 .tel #tags a.phare~a.phare{transition-delay:.14s}
 .tel.explore #tags a,.night.tel.explore #tags a{padding:7px 12px;min-height:44px;font-size:13px}.tel.explore #tags a b{font-size:12px!important}.tel.explore #tags a:before{content:'';inset:-7px -4px;width:auto;height:auto;margin:0;background:none}/* zone tactile */
 .tel.explore #tags a.mini{min-height:0;padding:6px 11px}.tel.explore #tags a.mini b{display:none!important}
-.night.tel #zoom button{background:#fff;color:#111}
 .tel.cta-vu:not(.explore):not(.inside):not(.trip) #guide-btn{visibility:hidden}/* « Me faire guider » est à l'écran : le bouton rond ferait doublon et mordrait dessus */
 #page .ct{position:relative;z-index:1;background:var(--bg);border-radius:24px 24px 0 0;padding:26px 20px 90px;box-shadow:0 -20px 40px -24px rgba(20,20,60,.3);min-height:60dvh}
 #page .qui{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
@@ -281,7 +281,7 @@ a.work:hover{transform:translateY(-4px)}
 @media(min-width:600px) and (max-width:999px){.works{grid-template-columns:1fr 1fr}}
 /* header controls */
 .ctl{display:flex;gap:8px;align-items:center}
-.ctl button{padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.16);font-size:12.5px;font-weight:600;display:flex;gap:7px;align-items:center}
+.ctl button{background:var(--bg);padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.16);font-size:12.5px;font-weight:600;display:flex;gap:7px;align-items:center}
 .ctl button:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25}
 .ctl button[aria-pressed=true]:before{opacity:1;background:var(--acc)}
 /* le trajet */
@@ -298,7 +298,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#4A58F0;--card:rgba(30,
 .night #inside{background:linear-gradient(180deg,rgba(21,23,46,.94) 0,rgba(21,23,46,.82) 340px,rgba(21,23,46,.25) 620px,rgba(21,23,46,0) 100%)}
 .night.inside header{background:linear-gradient(var(--bg) 65%,rgba(21,23,46,0))}
 .night .board{background:rgba(30,32,62,.94);border-color:rgba(255,255,255,.08)}
-.night #tags a{background:rgba(30,32,62,.95);color:var(--fg)}.night #tags a.on{background:var(--acc)}
+.night #tags a{background:#fff;color:#111}.night #tags a b{color:#2B3BFF}.night #tags a.on{background:var(--acc);color:#fff;box-shadow:0 0 0 2px #fff}
 .night .tier{background:rgba(255,255,255,.06)}.night .tier.top{background:var(--acc)}.night .tier.top span{color:#fff}
 .night #guide{background:#1E2040}.night #guide .top{border-color:#2C2F58}.night .m{background:#2C2F58}.night .m.me{background:var(--acc)}
 .night #gin input{background:#15172E;color:var(--fg);border-color:#3A3D6A}
@@ -313,7 +313,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#4A58F0;--card:rgba(30,
 .night .cta button{background:#2C2F58;color:#fff}.night .cta #cta-sais{background:var(--acc)}
 .night #f-msg{color:#FF8FA8}
 /* nuit : l'accent en petit texte passe en clair, --acc reste le fond des boutons (blanc dessus lisible) */
-.night .logo i,.night .hero h1 em,.night #liste a small,.night #tags a b,.night .room-head .k,.night .board .t:before,.night .tier span,.night #sheet .cur i,.night #sheet .cur small,.night #sheet .grid a small,.night #page .qui,.night #page .l a:after,.night .work small{color:#A3ACFF}
+.night .logo i,.night .hero h1 em,.night #liste a small,.night .room-head .k,.night .board .t:before,.night .tier span,.night #sheet .cur i,.night #sheet .cur small,.night #sheet .grid a small,.night #page .qui,.night #page .l a:after,.night .work small{color:#A3ACFF}
 .night #tags a.on b,.night .tier.top span{color:#fff}
 .night #choices button{color:#A3ACFF;box-shadow:inset 0 0 0 1.5px #A3ACFF}
 @media(min-width:1000px){
@@ -422,16 +422,16 @@ fit();
 const hemi=new THREE.HemisphereLight(0xffffff,0xE4E1EA,1.1);S.add(hemi);
 const sun=new THREE.DirectionalLight(0xffffff,2.0),SUN=new THREE.Vector3(-8,17,10);sun.castShadow=true;sun.shadow.mapSize.setScalar(form==='phone'?512:mobile?1024:2048);sun.shadow.bias=-.0004;if(form==='phone')sun.shadow.normalBias=.04;
 Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,far:80});S.add(sun,sun.target); // ponytail: l'ombre suit la caméra au lieu de couvrir toute la ville
-const C={a:0xFFFFFF,b:0x2B3BFF,c:0xE9A4D6,d:0xA9F0E4,side:0xE4E1EA};
-// pièce preuve, téléphone seulement : la ville est en papier chaud, le parvis de chaque lieu en outremer plein. Réglé au chargement, comme la résolution.
-const PAPIER=form==='phone',SOL=PAPIER?{side:0xF6EFE2,top:0xEFE7D9,gris:0xF8F1E6,parvis:C.b}:{side:C.side,top:0xE6E3EC,gris:0xEFEDF3,parvis:0xF1EFFA};
+const C={a:0xFFFFFF,b:0x2B3BFF,c:0xE9A4D6,d:0xA9F0E4};
+// la ville est en papier chaud, le parvis de chaque lieu en outremer plein
+const SOL={side:0xF6EFE2,top:0xEFE7D9,gris:0xF8F1E6,parvis:C.b};
 // ponytail: un matériau par couleur, partagé : aucun shader à compiler pendant une transition
 const MC={};const M=(c,iri)=>MC[c+(iri?'i':'')]||=(iri?new THREE.MeshPhysicalMaterial({color:c,roughness:.12,metalness:.1,clearcoat:1,iridescence:1,iridescenceIOR:1.6,iridescenceThicknessRange:[200,800]})
                    :new THREE.MeshStandardMaterial({color:c,roughness:.7}));
 const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
 const add=(p,g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
 const spin=[];
-// le panneau de Google Ads, vu de près sur téléphone : un panneau vide a l'air pas fini
+// le panneau de Google Ads : vide, il a l'air pas fini
 function affiche(g){const c=document.createElement('canvas');c.width=420;c.height=200;const x=c.getContext('2d'),t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
  const o=add(g,new THREE.PlaneGeometry(2.1,1),new THREE.MeshBasicMaterial({map:t,toneMapped:false}),0,2.2,.13);o.castShadow=false;
  const f='800 78px "Bricolage Grotesque"',d=()=>{x.fillStyle='#fff';x.fillRect(0,0,420,200);x.fillStyle='#2B3BFF';x.font=f;x.letterSpacing='-4px';x.textAlign='center';tr(['Votre pub','ici'],['Your ad','here']).forEach((l,i)=>x.fillText(l,210,88+i*74));t.needsUpdate=true};d();document.fonts.load(f).then(d)}
@@ -440,7 +440,7 @@ const BUILD={
  'boutique':g=>{add(g,B(2.2,1,1.4),M(C.c,1),0,.5,0);add(g,B(2.5,.18,1.7),M(C.b),0,1.9,.15);[-1.05,1.05].forEach(x=>add(g,B(.12,1.9,.12),M(C.a),x,.95,.7));add(g,B(.5,.4,.5),M(C.a),-.5,1.2,0);add(g,B(.5,.4,.5),M(C.b),.3,1.2,0);return 2.6},
  'refonte':g=>{add(g,B(1.6,2.4,1.6),M(C.c,1),0,1.2,0);[.7,1.5,2.3].forEach(y=>add(g,B(2.1,.1,2.1),M(C.a),0,y,0));[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([x,z])=>add(g,B(.08,2.5,.08),M(C.a),x,1.25,z));return 3},
  'automatisation':g=>{add(g,B(2.2,1.3,2),M(C.a),0,.65,0);add(g,B(.4,1.2,.4),M(C.c),-.7,1.6,-.6);const t=add(g,new THREE.TorusGeometry(.62,.22,10,8),M(C.b,1),.25,1.95,.2);spin.push(t);return 2.9},
- 'google-ads':g=>{[-.8,.8].forEach(x=>add(g,B(.14,1.6,.14),M(C.a),x,.8,0));add(g,B(2.4,1.3,.18),M(C.b,1),0,2.2,0);add(g,B(2.1,1,.05),M(C.a),0,2.2,.1);if(PAPIER)affiche(g);const pin=add(g,new THREE.ConeGeometry(.28,.6,16),M(C.c,1),0,3.4,0);pin.rotation.x=Math.PI;add(g,new THREE.SphereGeometry(.3,16,12),M(C.c,1),0,3.8,0);return 4.4},
+ 'google-ads':g=>{[-.8,.8].forEach(x=>add(g,B(.14,1.6,.14),M(C.a),x,.8,0));add(g,B(2.4,1.3,.18),M(C.b,1),0,2.2,0);add(g,B(2.1,1,.05),M(C.a),0,2.2,.1);affiche(g);const pin=add(g,new THREE.ConeGeometry(.28,.6,16),M(C.c,1),0,3.4,0);pin.rotation.x=Math.PI;add(g,new THREE.SphereGeometry(.3,16,12),M(C.c,1),0,3.8,0);return 4.4},
  'social-ads':g=>{add(g,B(1.8,2.6,1.6),M(C.a),0,1.3,0);add(g,B(1.1,1.9,.1),M(C.c,1),0,1.4,.84);add(g,B(.3,.06,.12),M(C.a),0,.55,.9);[[.9,3,.5],[-.7,3.3,.2],[.3,3.7,-.3]].forEach(([x,y,z],i)=>spin.push(add(g,new THREE.SphereGeometry(.22+i*.06,16,12),M(i%2?C.b:C.d,1),x,y,z)));return 4.1},
  'seo':g=>{add(g,new THREE.CylinderGeometry(.55,.75,3.2,16),M(C.a),0,1.6,0);[.8,1.8].forEach(y=>add(g,new THREE.CylinderGeometry(.62,.68,.22,16),M(C.b),0,y,0));add(g,new THREE.CylinderGeometry(.5,.5,.6,16),M(C.d,1),0,3.5,0);add(g,new THREE.ConeGeometry(.6,.5,16),M(C.b,1),0,4.05,0);return 4.6},
  'maintenance':g=>{add(g,B(2.4,1.5,2),M(C.a),0,.75,0);add(g,B(1.6,1.1,.08),M(C.b,1),0,.6,1.02);[.3,.55,.8].forEach(y=>add(g,B(1.6,.03,.1),M(C.a),0,y,1.05));add(g,B(2.5,.16,2.1),M(C.c),0,1.58,0);add(g,B(.9,.45,.5),M(C.b,1),.4,1.9,-.2);add(g,new THREE.TorusGeometry(.22,.05,8,16,Math.PI),M(C.a),.4,2.12,-.2);return 2.6},
@@ -590,7 +590,7 @@ const renCar=new THREE.Group(),renMan=new THREE.Group();world.add(renCar,renMan)
 Pm(renCar,'box',BLi,0,.32,0,1.3,.36,.66);Pm(renCar,'box',PKi,-.12,.64,0,.72,.3,.56);Pm(renCar,'sph',MIi,-.12,.86,0,.08,.08,.08);
 [[.42,.33],[-.42,.33],[.42,-.33],[-.42,-.33]].forEach(([x,z])=>Pm(renCar,'cyl',DARK,x,.16,z,.16,.1,.16,Math.PI/2));
 [-.18,.18].forEach(z=>Pm(renCar,'box',HEAD,.66,.36,z,.04,.1,.14));
-if(PAPIER){renCar.position.set(19.6,0,-5.55);renCar.rotation.y=Math.PI}else renCar.position.set(-3.6,0,4.45); // téléphone : garée dans le cadre d'arrivée, entre les deux lieux vedettes
+if(form==='phone'){renCar.position.set(19.6,0,-5.55);renCar.rotation.y=Math.PI}else renCar.position.set(-3.6,0,4.45); // téléphone : garée dans le cadre d'arrivée, entre les deux lieux vedettes
 Pm(renMan,'cyl',BLi,0,.32,0,.15,.5,.15);Pm(renMan,'sph',M(0xF3E3D6),0,.72,0,.14,.14,.14);Pm(renMan,'cyl',PKi,0,.56,0,.17,.08,.17);renMan.visible=false;
 // ponytail: un vrai rendu (ombres comprises) au chargement, tout le mobilier visible, pour que l'entrée ne compile plus rien
 renMan.visible=true;walls.scale.y=.0001;fit();R.render(S,cam);walls.visible=renMan.visible=false;for(const id in PROPS)PROPS[id].visible=false;
@@ -654,7 +654,7 @@ document.getElementById('skip').onclick=e=>{e.preventDefault();(inside?insideEl.
 function setTel(){document.body.classList.toggle('tel',tel());if(!tel())document.body.classList.remove('ctl-open')}
 setTel(); // avant le premier cadrage : il mesure le bandeau
 let explore=false,glisse=false;
-function setExplore(on){explore=on;glisse=!still;/* la caméra recule ou revient, sans coupure */document.body.classList.toggle('explore',on);pan.set(0,0,0);fitted=false;heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._s=null)}
+function setExplore(on){explore=on;glisse=!still;/* la caméra recule ou revient, sans coupure */document.body.classList.toggle('explore',on);pan.set(0,0,0);fitted=false;heroR=sheetR=zoomR=headR=null;ALLT.forEach(el=>el._s=null)}
 document.getElementById('explorer').onclick=e=>{e.stopPropagation();setExplore(true)};
 document.getElementById('explorer-fin').onclick=()=>setExplore(false);
 pageEl.querySelector('.band').addEventListener('click',e=>{if(e.target.id==='explorer')return;const a=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.closest('#tags a'));a?a.closest('a').click():touche(e.clientX,e.clientY)}); // le bandeau laisse voir la ville : on la touche à travers, étiquettes comprises
@@ -1001,10 +1001,10 @@ function stepTrip(now,dt){const T=trip,e=(now-T.t0)/(T.ms||1);
  (T.ph==='walk'?renMan:renCar).getWorldPosition(focusT);focusT.y+=.4;zoomT=tripZ()}
 
 /* ================= LA NUIT ================= */
-const DAYC=new THREE.Color(0xF4F2EE),NIGHTC=new THREE.Color(0x15172E),_c=new THREE.Color();const JOUR=PAPIER?[1.9,2.7]:[1.1,2]; // lumière du jour : ciel, soleil
+const DAYC=new THREE.Color(0xF4F2EE),NIGHTC=new THREE.Color(0x15172E),_c=new THREE.Color();const JOUR=[1.9,2.7]; // lumière du jour : ciel, soleil
 let night=0,nightT=0,lum=1; // lum : l'allumage des lumières à l'arrivée, lampadaires puis fenêtres
 function applyNight(v){S.background.lerpColors(DAYC,NIGHTC,v);S.fog.color.copy(S.background);hemi.intensity=JOUR[0]+(.38-JOUR[0])*v;hemi.color.setHex(0xffffff).lerp(_c.setHex(0x8C9BFF),v);hemi.groundColor.setHex(SOL.side).lerp(_c.setHex(0x2A2D55),v);
- sun.intensity=JOUR[1]+(.55-JOUR[1])*v;sun.color.setHex(0xffffff).lerp(_c.setHex(0xA9B8FF),v);GLASS.emissive.setHex(0xFFC36A).multiplyScalar(v*1.15*cl(lum*2-1));LAMP.emissive.setHex(0xFFD9A0).multiplyScalar(v*2.4*cl(lum*2));if(PAPIER)[[PARVIS,.75],[M(C.b,1),.55],[M(C.b),.55],[M(C.c,1),.35],[M(C.d,1),.2]].forEach(([m,f])=>m.emissive.copy(m.color).multiplyScalar(v*f*cl(lum*2-.5)));HEAD.color.setHex(0xFFF1C4).multiplyScalar(1+v*.6)}
+ sun.intensity=JOUR[1]+(.55-JOUR[1])*v;sun.color.setHex(0xffffff).lerp(_c.setHex(0xA9B8FF),v);GLASS.emissive.setHex(0xFFC36A).multiplyScalar(v*1.15*cl(lum*2-1));LAMP.emissive.setHex(0xFFD9A0).multiplyScalar(v*2.4*cl(lum*2));[[PARVIS,.75],[M(C.b,1),.55],[M(C.b),.55],[M(C.c,1),.35],[M(C.d,1),.2]].forEach(([m,f])=>m.emissive.copy(m.color).multiplyScalar(v*f*cl(lum*2-.5)));HEAD.color.setHex(0xFFF1C4).multiplyScalar(1+v*.6)}
 const nb=document.getElementById('b-night');
 function setNight(on){nightT=on?1:0;document.body.classList.toggle('night',on);nb.setAttribute('aria-pressed',on);try{localStorage.setItem('sirven-nuit',on?'1':'0')}catch(e){}}
 nb.onclick=()=>{setNight(!nightT);sfx.pop()};
@@ -1066,19 +1066,20 @@ function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000)
  requestAnimationFrame(frame)}
 /* étiquettes : jamais sous le titre ni sous la feuille du bas, jamais l'une sur l'autre ; le lieu choisi passe en premier.
    ponytail: tailles mises en cache, remises à zéro au redimensionnement */
-const ALLT=[...tags,signTag,phoneTag],ALLO=[...spots,...EXTRA];let heroR=null,sheetR=null,zoomR=null;
+const ALLT=[...tags,signTag,phoneTag],ALLO=[...spots,...EXTRA];let heroR=null,sheetR=null,zoomR=null,headR=null;
 const hit=(a,b)=>a.x<b.right&&b.x<a.x+a.w&&a.y<b.bottom&&b.y<a.y+a.h;
-function placeTags(){heroR||=document.querySelector('.hero').getBoundingClientRect();sheetR||=mobile?sheet.getBoundingClientRect():{x:0,y:1e9,right:0,bottom:0};zoomR||=document.getElementById(tel()&&!explore?'explorer':'zoom').getBoundingClientRect();
+function placeTags(){heroR||=document.querySelector('.hero').getBoundingClientRect();headR||=tel()?[]:['.logo','.ctl'].map(q=>document.querySelector('header '+q).getBoundingClientRect());sheetR||=mobile?sheet.getBoundingClientRect():{x:0,y:1e9,right:0,bottom:0};zoomR||=document.getElementById(tel()&&!explore?'explorer':'zoom').getBoundingClientRect();
  const order=[cur,...ALLT.keys()].filter((v,k,a)=>a.indexOf(v)===k),put=[];
  for(const i of order){const el=ALLT[i],o=ALLO[i];tmp.set(0,i<NS?anch[i]:3,0);o.localToWorld(tmp);tmp.project(cam);
-  const ax=(tmp.x*.5+.5)*innerWidth,sy=(-tmp.y*.5+.5)*innerHeight-8;const pres=tel()&&ax>-24&&ax<innerWidth+24;let sx,b,off,w,h,m;
+  const ax=(tmp.x*.5+.5)*innerWidth;let sy=(-tmp.y*.5+.5)*innerHeight-8;const pres=tel()&&ax>-24&&ax<innerWidth+24;let sx,b,off,w,h,m;
   // téléphone : une étiquette gênée se décale un peu (sa pointe reste sur le lieu), puis perd son prix, avant de disparaître
   for(m of tel()&&explore?[0,1]:[0]){[w,h]=(el._s||=[])[m]||=(el.classList.toggle('mini',!!m),[el.offsetWidth,el.offsetHeight]);for(const dx of pres?[0,-14,14,-26,26,-48,48]:[0]){sx=ax+dx;if(pres)sx=Math.max(w/2+8,Math.min(innerWidth-w/2-8,sx));b={x:sx-w/2-3,y:sy-h-3,w:w+6,h:h+6};
-   off=Math.abs(sx-ax)>w/2-10||b.x<0||b.x+b.w>innerWidth||b.y<(tel()?54:0)||Math.abs(tmp.y)>1.02||hit(b,heroR)||hit(b,sheetR)||hit(b,zoomR)||put.some(p=>hit(b,p));if(!off)break}if(!off)break}
+   for(const r of headR)if(hit(b,r)){const d=r.bottom+6-b.y;if(d<64){sy+=d;b.y+=d}} // sous l'en-tête, jamais derrière
+   off=Math.abs(sx-ax)>w/2-10||b.x<0||b.x+b.w>innerWidth||b.y<(tel()?54:0)||Math.abs(tmp.y)>1.02||hit(b,heroR)||hit(b,sheetR)||hit(b,zoomR)||headR.some(r=>hit(b,r))||put.some(p=>hit(b,p));if(!off)break}if(!off)break}
   if(tel())el.classList.toggle('mini',!!m);
   el.style.visibility=off?'hidden':'';if(!off){put.push({x:b.x,y:b.y,right:b.x+b.w,bottom:b.y+b.h});if(tel())el.style.setProperty('--dx',(ax-sx).toFixed(0)+'px');el.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-100%)`}}}
 let lastW=innerWidth,lastMobile=mobile;
-addEventListener('resize',()=>{setForm();setTel();fit();heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._s=null);
+addEventListener('resize',()=>{setForm();setTel();fit();heroR=sheetR=zoomR=headR=null;ALLT.forEach(el=>el._s=null);
  if(innerWidth===lastW&&mobile===lastMobile){if(tel())fitted=false;return} // seule la hauteur bouge : sur téléphone le bandeau change, on recadre (fitHome attend la sortie de pièce)
  lastW=innerWidth;lastMobile=mobile;camForm();pan.set(0,0,0);if(mobile){fitted=false}else{HOMEZ=1;zoom=zoomT=1}
  if(inside){focusT.copy(roomOff);zoomT=ROOMZ}});
