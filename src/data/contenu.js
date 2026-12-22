@@ -53,7 +53,7 @@ export const NEEDS=[
 // Le musée : ajoutez une réalisation ici (capture 1280×800 dans public/musee/<k>.jpg). Une salle vide n'est pas affichée.
 export const WORKS=[
  {cat:'Applications web et mobiles',items:[
-  {k:'flaynn',name:'Flaynn',url:'https://flaynn.io/',tag:'SaaS',angle:'Plateforme de scoring de startups pre-seed, avec un verdict investisseur expliqué'},
+  {k:'flaynn',name:'Flaynn',url:'https://flaynn.io/',tag:'SaaS',angle:'Outil de pré-diligence pour business angels : ce qui est vérifié, déclaré ou inféré dans un dossier'},
   {k:'nakama',name:'Nakama',url:'https://www.nakama-app.fr/',tag:'Plateforme',angle:'Matching comportemental entre sportifs et coachs, réservation et suivi'},
   {k:'okeat',name:'Okeat',url:'https://okeat.app/',tag:'Application mobile',angle:'On scanne un produit, l\'appli dit s\'il est compatible avec ses allergies'},
   {k:'secureats',name:'SecurEats',url:'https://secure-site-weld.vercel.app/',tag:'Site + application',angle:'Fast-food 2-en-1 : site vitrine et application installable'}]},

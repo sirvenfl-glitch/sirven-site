@@ -51,7 +51,7 @@ export const NEEDS_EN={
 };
 export const CATS_EN={'Applications web et mobiles':'Web and mobile apps','Boutiques en ligne':'Online shops','Sites sur mesure':'Custom websites','Maquettes par métier':'Mockups by trade','Publicité':'Advertising','Logiciels internes et devis automatiques':'Internal software and automatic quotes'};
 export const WORKS_EN={
- 'flaynn':['SaaS','Scoring platform for pre-seed startups, with an explained investor verdict'],
+ 'flaynn':['SaaS','Pre-diligence tool for business angels: what is verified, declared or inferred in a deal'],
  'nakama':['Platform','Behavior-based matching between athletes and coaches, with booking and tracking'],
  'okeat':['Mobile app','Scan a product and the app tells you if it fits your allergies'],
  'secureats':['Website + app','Two-in-one fast food: showcase site and installable app'],
