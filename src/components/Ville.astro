@@ -287,7 +287,7 @@ a.work:hover{transform:translateY(-4px)}
 /* le trajet */
 #tags{transition:opacity .3s var(--ease)}
 #trip{position:fixed;z-index:6;left:50%;bottom:30px;transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease),transform .3s var(--ease);background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:14px;text-align:center;font-weight:600;font-size:14px;white-space:nowrap}
-#trip small{display:block;font-weight:500;font-size:12px;opacity:.6;margin-top:3px}
+#trip small{display:block;font-weight:500;font-size:12px;opacity:.75;margin-top:3px}
 .trip #trip{opacity:1;transform:translate(-50%,0)}
 .trip .hero,.trip #tags,.trip #sheet,.trip .hint,.trip .veil{opacity:0;pointer-events:none}
 /* la nuit */
@@ -1061,7 +1061,7 @@ function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000)
  // téléphone, page affichée : on ne dessine que le bandeau visible, et les pixels gagnés servent à la netteté. Ville défilée sous la page : rien.
  const page=tel()&&!inside&&!trip&&!explore;if(!page)horsPage=now;
  const bh=page?pageEl.firstElementChild.offsetHeight-pageEl.scrollTop:Infinity,coupe=page&&now-horsPage>500,pr=coupe?Math.min(devicePixelRatio,1.6):PR0; // 500 ms : la page est revenue en fondu, on ne voit plus la ville à travers
- if(bh>0){if(tel()&&R.getPixelRatio()!==pr)R.setPixelRatio(pr);R.setScissorTest(coupe);if(coupe)R.setScissor(0,innerHeight-bh-24,innerWidth,bh+24);R.render(S,cam)}
+ if(bh>0){if(R.getPixelRatio()!==pr)R.setPixelRatio(pr);R.setScissorTest(coupe);if(coupe)R.setScissor(0,innerHeight-bh-24,innerWidth,bh+24);R.render(S,cam)}
  if(!inside&&!TW.length&&!trip)placeTags();
  requestAnimationFrame(frame)}
 /* étiquettes : jamais sous le titre ni sous la feuille du bas, jamais l'une sur l'autre ; le lieu choisi passe en premier.

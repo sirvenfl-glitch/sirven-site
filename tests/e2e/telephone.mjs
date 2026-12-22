@@ -117,7 +117,8 @@ await check('ville sortie de l\'écran : plus de rendu 3D', async () => {
 const m = await page(phone, '', { reducedMotion: 'reduce' });
 await check('mouvement réduit : une offre ouvre sa pièce', async () => { await m.click('#page a[href="#seo"]'); await m.waitForTimeout(600); assert.ok(await open(m)) });
 await check('rotation vers tablette : la ville interactive revient', async () => {
-  await m.click('#back'); await m.waitForTimeout(600); await m.setViewportSize({ width: 1024, height: 768 }); await m.waitForTimeout(800);
+  await m.click('#back'); await m.evaluate(() => document.getElementById('page').scrollTop = 0); await m.waitForFunction(() => window.__pr > 1.25, null, { timeout: 5000 }); await m.setViewportSize({ width: 1024, height: 768 }); await m.waitForTimeout(800);
+  assert.ok(await m.evaluate(() => window.__pr) <= 1.25, 'la finesse du bandeau ne passe pas en plein écran');
   assert.ok(!(await m.evaluate(() => document.body.classList.contains('tel')))); assert.ok(!(await m.locator('#page').isVisible()));
   assert.ok(await m.locator('#tags a:visible').count() > 0) });
 // relecture : tourner l'appareil ne doit jamais casser le cadrage (ville ou pièce)
