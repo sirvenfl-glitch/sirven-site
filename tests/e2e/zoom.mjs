@@ -25,6 +25,12 @@ await check('bouton recentrer revient au cadrage', async () => {
   await t.click('#zoom-home'); assert.equal(await t.evaluate(() => window.__zoomT), await t.evaluate(() => window.__homeZ)) });
 await check('étiquettes avec noms sur tablette', async () => {
   const noms = await t.locator('#tags a:visible').allInnerTexts(); assert.ok(noms.some(x => /Boutique|Site|SEO/.test(x)), noms.join('|')) });
+const l = await page({ viewport: { width: 1024, height: 768 }, hasTouch: true });
+await check("étiquettes jamais derrière le logo ni les boutons de l'en-tête, même en déplaçant la ville", async () => {
+  for (const [dx, dy] of [[0, 0], [-120, -90], [-250, -160], [300, -60]]) {
+    await l.evaluate(([x, y]) => { const c = document.querySelector('canvas'), f = (t, X, Y) => c.dispatchEvent(new PointerEvent(t, { clientX: X, clientY: Y, bubbles: true, pointerId: 1, isPrimary: true, button: 0, buttons: 1 })); f('pointerdown', 700, 400); f('pointermove', 700 + x, 400 + y); f('pointerup', 700 + x, 400 + y) }, [dx, dy]); await l.waitForTimeout(900);
+    const [tetes, r] = await l.evaluate(() => [['.logo', '.ctl'].map(q => document.querySelector('header ' + q).getBoundingClientRect().toJSON()), [...document.querySelectorAll('#tags a')].filter(e => e.style.visibility !== 'hidden').map(e => ({ ...e.getBoundingClientRect().toJSON(), n: e.innerText }))]);
+    assert.ok(r.length > 1, 'étiquettes affichées'); for (const h of tetes) for (const x of r) assert.ok(!overlap(h, x), `${x.n} après ${dx},${dy}`) } });
 await check('étiquettes visibles sans chevauchement', async () => {
   const r = await t.locator('#tags a').evaluateAll(els => els.filter(e => e.style.visibility !== 'hidden').map(e => e.getBoundingClientRect().toJSON()));
   for (let i = 0; i < r.length; i++) for (let j = i + 1; j < r.length; j++) assert.ok(!overlap(r[i], r[j]), `${i}/${j}`) });

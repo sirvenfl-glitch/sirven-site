@@ -51,15 +51,16 @@ body:not(.tel){touch-action:pan-x pan-y} /* ville, trajet ou pièce : un pinceme
 #zoom button{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.94);box-shadow:0 8px 20px rgba(20,20,60,.12);font-size:20px;font-weight:600;display:grid;place-items:center}
 #zoom svg{width:18px;height:18px}
 .inside #zoom,.trip #zoom{opacity:0;pointer-events:none}
+@media(max-height:480px){#zoom{display:none!important}}/* téléphone couché : ils recouvraient « Je sais ce qu'il me faut », on zoome à deux doigts */
 .night #zoom button{background:#fff;color:#111}
 header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-size:13px;font-weight:600}
 .logo{font-size:22px}.logo i{font-style:normal;color:var(--acc)}
 .lang span{opacity:.45}
-.ctl .lang{padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.16);font-size:12.5px;font-weight:600;text-decoration:none;color:inherit;text-align:center}
+.ctl .lang{background:var(--bg);padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.16);font-size:12.5px;font-weight:600;text-decoration:none;color:inherit;text-align:center}
 .night .ctl .lang{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
 .crumb{display:none;font-size:13px;font-weight:600;gap:8px;align-items:center}
 .inside .crumb{display:flex}.inside header{background:linear-gradient(var(--bg) 65%,rgba(244,242,238,0))}.inside .lang{display:none}
-.crumb button{opacity:.55}.crumb button:hover{opacity:1}
+.crumb button{opacity:.65}.crumb button:hover{opacity:1}
 /* ISLAND */
 .veil{position:fixed;z-index:1;pointer-events:none;left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,rgba(244,242,238,.96) 0,rgba(244,242,238,.88) 62%,rgba(244,242,238,0));transition:opacity .35s var(--ease)}
 .inside .veil{opacity:0}
@@ -87,7 +88,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 #tags a i{display:none;font-style:normal}
 #tags a:after{content:'';position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
 #tags a.on{background:var(--acc);color:#fff}#tags a.on b{color:#fff}
-.hint{position:fixed;z-index:3;left:44px;bottom:34px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mut);display:flex;gap:10px;align-items:center}
+.hint{background:var(--bg);border-radius:6px;box-shadow:0 0 0 5px var(--bg);position:fixed;z-index:3;left:44px;bottom:34px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mut);display:flex;gap:10px;align-items:center}
 .inside #pied,.trip #pied{opacity:0;pointer-events:none}
 #pied{position:fixed;z-index:3;left:44px;bottom:6px;font-size:12px;color:var(--mut)}#pied a{color:inherit;padding:6px 0}
 #sheet .legal{grid-column:1/-1;text-align:center;font-size:12px;color:var(--mut)}#sheet .grid .legal a{display:inline-block;background:none;padding:6px 0;color:inherit;font-weight:500;text-decoration:underline}
@@ -164,7 +165,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-conten
 #guide .top{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #eee}
 #guide .top i{width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,#2B3BFF,#E9A4D6,#A9F0E4,#2B3BFF)}
 #guide .top b{font-size:14px}#guide .top .ia{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;padding:2px 6px;border-radius:6px;background:var(--acc);color:#fff;margin-left:6px;vertical-align:2px}#guide .top small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
-#guide .top button{margin-left:auto;font-size:20px;opacity:.5}
+#guide .top button{margin-left:auto;font-size:20px;opacity:.65}
 #log{padding:14px 16px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;flex:1}
 .m{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4;background:#F1F0F5}
 .m.me{align-self:flex-end;background:var(--acc);color:#fff}
@@ -280,7 +281,7 @@ a.work:hover{transform:translateY(-4px)}
 @media(min-width:600px) and (max-width:999px){.works{grid-template-columns:1fr 1fr}}
 /* header controls */
 .ctl{display:flex;gap:8px;align-items:center}
-.ctl button{padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.16);font-size:12.5px;font-weight:600;display:flex;gap:7px;align-items:center}
+.ctl button{background:var(--bg);padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(17,17,17,.16);font-size:12.5px;font-weight:600;display:flex;gap:7px;align-items:center}
 .ctl button:before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25}
 .ctl button[aria-pressed=true]:before{opacity:1;background:var(--acc)}
 /* le trajet */
@@ -297,7 +298,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#4A58F0;--card:rgba(30,
 .night #inside{background:linear-gradient(180deg,rgba(21,23,46,.94) 0,rgba(21,23,46,.82) 340px,rgba(21,23,46,.25) 620px,rgba(21,23,46,0) 100%)}
 .night.inside header{background:linear-gradient(var(--bg) 65%,rgba(21,23,46,0))}
 .night .board{background:rgba(30,32,62,.94);border-color:rgba(255,255,255,.08)}
-.night #tags a{background:#fff;color:#111}.night #tags a b{color:#2B3BFF}.night #tags a.on{background:var(--acc);color:#fff}
+.night #tags a{background:#fff;color:#111}.night #tags a b{color:#2B3BFF}.night #tags a.on{background:var(--acc);color:#fff;box-shadow:0 0 0 2px #fff}
 .night .tier{background:rgba(255,255,255,.06)}.night .tier.top{background:var(--acc)}.night .tier.top span{color:#fff}
 .night #guide{background:#1E2040}.night #guide .top{border-color:#2C2F58}.night .m{background:#2C2F58}.night .m.me{background:var(--acc)}
 .night #gin input{background:#15172E;color:var(--fg);border-color:#3A3D6A}
@@ -653,7 +654,7 @@ document.getElementById('skip').onclick=e=>{e.preventDefault();(inside?insideEl.
 function setTel(){document.body.classList.toggle('tel',tel());if(!tel())document.body.classList.remove('ctl-open')}
 setTel(); // avant le premier cadrage : il mesure le bandeau
 let explore=false,glisse=false;
-function setExplore(on){explore=on;glisse=!still;/* la caméra recule ou revient, sans coupure */document.body.classList.toggle('explore',on);pan.set(0,0,0);fitted=false;heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._s=null)}
+function setExplore(on){explore=on;glisse=!still;/* la caméra recule ou revient, sans coupure */document.body.classList.toggle('explore',on);pan.set(0,0,0);fitted=false;heroR=sheetR=zoomR=headR=null;ALLT.forEach(el=>el._s=null)}
 document.getElementById('explorer').onclick=e=>{e.stopPropagation();setExplore(true)};
 document.getElementById('explorer-fin').onclick=()=>setExplore(false);
 pageEl.querySelector('.band').addEventListener('click',e=>{if(e.target.id==='explorer')return;const a=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.closest('#tags a'));a?a.closest('a').click():touche(e.clientX,e.clientY)}); // le bandeau laisse voir la ville : on la touche à travers, étiquettes comprises
@@ -1065,19 +1066,20 @@ function frame(now){now=now||performance.now();if(FPS){fpsN++;if(now-fpsT>=1000)
  requestAnimationFrame(frame)}
 /* étiquettes : jamais sous le titre ni sous la feuille du bas, jamais l'une sur l'autre ; le lieu choisi passe en premier.
    ponytail: tailles mises en cache, remises à zéro au redimensionnement */
-const ALLT=[...tags,signTag,phoneTag],ALLO=[...spots,...EXTRA];let heroR=null,sheetR=null,zoomR=null;
+const ALLT=[...tags,signTag,phoneTag],ALLO=[...spots,...EXTRA];let heroR=null,sheetR=null,zoomR=null,headR=null;
 const hit=(a,b)=>a.x<b.right&&b.x<a.x+a.w&&a.y<b.bottom&&b.y<a.y+a.h;
-function placeTags(){heroR||=document.querySelector('.hero').getBoundingClientRect();sheetR||=mobile?sheet.getBoundingClientRect():{x:0,y:1e9,right:0,bottom:0};zoomR||=document.getElementById(tel()&&!explore?'explorer':'zoom').getBoundingClientRect();
+function placeTags(){heroR||=document.querySelector('.hero').getBoundingClientRect();headR||=tel()?[]:['.logo','.ctl'].map(q=>document.querySelector('header '+q).getBoundingClientRect());sheetR||=mobile?sheet.getBoundingClientRect():{x:0,y:1e9,right:0,bottom:0};zoomR||=document.getElementById(tel()&&!explore?'explorer':'zoom').getBoundingClientRect();
  const order=[cur,...ALLT.keys()].filter((v,k,a)=>a.indexOf(v)===k),put=[];
  for(const i of order){const el=ALLT[i],o=ALLO[i];tmp.set(0,i<NS?anch[i]:3,0);o.localToWorld(tmp);tmp.project(cam);
-  const ax=(tmp.x*.5+.5)*innerWidth,sy=(-tmp.y*.5+.5)*innerHeight-8;const pres=tel()&&ax>-24&&ax<innerWidth+24;let sx,b,off,w,h,m;
+  const ax=(tmp.x*.5+.5)*innerWidth;let sy=(-tmp.y*.5+.5)*innerHeight-8;const pres=tel()&&ax>-24&&ax<innerWidth+24;let sx,b,off,w,h,m;
   // téléphone : une étiquette gênée se décale un peu (sa pointe reste sur le lieu), puis perd son prix, avant de disparaître
   for(m of tel()&&explore?[0,1]:[0]){[w,h]=(el._s||=[])[m]||=(el.classList.toggle('mini',!!m),[el.offsetWidth,el.offsetHeight]);for(const dx of pres?[0,-14,14,-26,26,-48,48]:[0]){sx=ax+dx;if(pres)sx=Math.max(w/2+8,Math.min(innerWidth-w/2-8,sx));b={x:sx-w/2-3,y:sy-h-3,w:w+6,h:h+6};
-   off=Math.abs(sx-ax)>w/2-10||b.x<0||b.x+b.w>innerWidth||b.y<(tel()?54:0)||Math.abs(tmp.y)>1.02||hit(b,heroR)||hit(b,sheetR)||hit(b,zoomR)||put.some(p=>hit(b,p));if(!off)break}if(!off)break}
+   for(const r of headR)if(hit(b,r)){const d=r.bottom+6-b.y;if(d<64){sy+=d;b.y+=d}} // sous l'en-tête, jamais derrière
+   off=Math.abs(sx-ax)>w/2-10||b.x<0||b.x+b.w>innerWidth||b.y<(tel()?54:0)||Math.abs(tmp.y)>1.02||hit(b,heroR)||hit(b,sheetR)||hit(b,zoomR)||headR.some(r=>hit(b,r))||put.some(p=>hit(b,p));if(!off)break}if(!off)break}
   if(tel())el.classList.toggle('mini',!!m);
   el.style.visibility=off?'hidden':'';if(!off){put.push({x:b.x,y:b.y,right:b.x+b.w,bottom:b.y+b.h});if(tel())el.style.setProperty('--dx',(ax-sx).toFixed(0)+'px');el.style.transform=`translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0) translate(-50%,-100%)`}}}
 let lastW=innerWidth,lastMobile=mobile;
-addEventListener('resize',()=>{setForm();setTel();fit();heroR=sheetR=zoomR=null;ALLT.forEach(el=>el._s=null);
+addEventListener('resize',()=>{setForm();setTel();fit();heroR=sheetR=zoomR=headR=null;ALLT.forEach(el=>el._s=null);
  if(innerWidth===lastW&&mobile===lastMobile){if(tel())fitted=false;return} // seule la hauteur bouge : sur téléphone le bandeau change, on recadre (fitHome attend la sortie de pièce)
  lastW=innerWidth;lastMobile=mobile;camForm();pan.set(0,0,0);if(mobile){fitted=false}else{HOMEZ=1;zoom=zoomT=1}
  if(inside){focusT.copy(roomOff);zoomT=ROOMZ}});
