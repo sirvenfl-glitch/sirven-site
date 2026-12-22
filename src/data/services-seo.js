@@ -23,6 +23,7 @@ export const SERVICES_SEO = [
   faq:[
    ['Quelles formules et quels prix ?','Entrée à 490 € : 1 page, mobile, formulaire, mise en ligne. Standard à 790 € : 5 pages, SEO de base, fiche Google. Premium à 1 290 € : 8 pages, français et anglais, textes rédigés.'],
    ['En combien de temps mon site est-il en ligne ?','5 jours pour la formule Entrée.'],
+   ['Pourquoi 490 € ici et 890 € chez 4Dayvelopment ?','Ce n\'est pas la même offre. Ici, la formule Entrée à 490 €, c\'est 1 page simple, en ligne en 5 jours. Chez 4Dayvelopment, dès 890 € TTC, c\'est jusqu\'à 3 pages, la maquette de la page d\'accueil avant paiement, et le site en ligne en 4 jours ouvrés.'],
    ['Que dois-je préparer ?','Un brief de 5 questions, puis un échange de 20 minutes. Je vous montre une première version avant la mise en ligne.'],
    ['Et si j\'ai besoin d\'une boutique ou d\'une refonte ?','Ce sont d\'autres offres : voir la création de boutique en ligne et la refonte de site.']]},
 

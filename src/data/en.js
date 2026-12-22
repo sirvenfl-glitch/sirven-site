@@ -4,6 +4,7 @@ export const NEEDS_EN={
   lieu:'This is where we build the page that gets you found and contacted.',
   ensemble:['A clear page, designed for phones','A contact form that lands in your inbox','Publishing the site online','You review, I adjust, we publish'],
   tiers:[['Premium','€1,290','8 pages, French and English, copy written for you'],['Standard','€790','5 pages, basic SEO, Google Business Profile'],['Starter','€490','1 page, mobile-ready, form, publishing']],
+  precision:'€490 here, €890 at 4Dayvelopment: not the same offer. Here, Starter is 1 simple page, online in 5 days. At 4Dayvelopment, it is up to 3 pages, the homepage mockup before payment, and the site online in 4 business days from €890 incl. tax. Two doors, you pick the one that fits your project.',
   delai:'5 days for Starter',
   ensuite:['You fill in the brief (5 questions)','We talk for 20 minutes','I show you a first version','Going live']},
  'boutique':{court:'Shop',n:'An online shop',line:'Sell your products online',price:'from €890',

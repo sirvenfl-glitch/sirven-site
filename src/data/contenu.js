@@ -5,6 +5,7 @@ export const NEEDS=[
   lieu:'Ici, on construit la page qui vous fait trouver et contacter.',
   ensemble:['Une page claire, pensée pour le téléphone','Un formulaire de contact qui arrive dans votre boîte','La mise en ligne, en français','Vous relisez, je corrige, on publie'],
   tiers:[['Premium','1 290 €','8 pages, français et anglais, textes rédigés'],['Standard','790 €','5 pages, SEO de base, fiche Google'],['Entrée','490 €','1 page, mobile, formulaire, mise en ligne']],
+  precision:'490 € ici, 890 € chez 4Dayvelopment : ce n\'est pas la même offre. Ici, la formule Entrée, c\'est 1 page simple, en ligne en 5 jours. Chez 4Dayvelopment, c\'est jusqu\'à 3 pages, la maquette de la page d\'accueil avant paiement, et le site en ligne en 4 jours ouvrés dès 890 € TTC. Deux portes, vous choisissez celle qui correspond à votre projet.',
   delai:'5 jours pour l\'entrée',
   ensuite:['Vous remplissez le brief (5 questions)','On échange 20 minutes','Je vous montre une première version','Mise en ligne']},
  {id:'boutique',court:'Boutique',fourchette:{min:890,max:3000,unite:'€',par:{produits:{'Moins de 20':[890,1500],'20 à 100':[1500,2200],'Plus de 100':[2200,3000]}}},n:'Une boutique en ligne',line:'Vendre vos produits en ligne',price:'dès 890 €',

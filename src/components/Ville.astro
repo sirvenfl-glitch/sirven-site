@@ -365,6 +365,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#4A58F0;--card:rgba(30,
   <h3>{n.n} : {n.price}</h3><p>{n.line}. {n.lieu}{!EN&&SLUG_PAR_ID[n.id]&&<> <a href={'/'+SLUG_PAR_ID[n.id]} tabindex="-1">Voir le détail</a></>}</p>
   {n.ensemble&&<ul>{n.ensemble.map(e=><li>{e}</li>)}</ul>}
   {n.tiers&&<ul>{n.tiers.map(([t,pr,d])=><li>{t} : {pr}, {d}</li>)}</ul>}
+  {n.precision&&<p>{n.precision}</p>}
   {n.garantie&&<p>{n.garantie}</p>}
   {n.delai&&<p>{tr('Délai : ','Timeline: ')}{n.delai}.</p>}
  </article>)}
@@ -738,6 +739,7 @@ function renderRoom(n){setStep('lieu');crumbCur(n);
  const box=(t,body,c='')=>`<section class="board ${c}"><div class="t">${t}</div>${body}</section>`,f=fourchette(n.id,{});
  const combien=`<div class="price d">${f?f.texte:tr('Audit offert','Free audit')}</div>${f&&!f.exact&&n.fourchette?.min?`<p class="note">${tr("Selon votre projet. La fourchette exacte s'affiche après deux questions.",'Depends on your project. The exact range shows after two questions.')}</p>`:''}`
   +(n.tiers?`<div class="tiers">${n.tiers.map((t,i)=>`<div class="tier${i===0?' top':''}"><b>${t[0]}</b><span>${t[1]}</span><em>${t[2]}</em></div>`).join('')}</div>`:'')
+  +(n.precision?`<p class="note" style="color:var(--fg);font-weight:600">${n.precision}</p>`:'')
   +(n.garantie?`<p class="note" style="color:var(--fg);font-weight:600">${n.garantie}</p>`:'')+(n.options?`<p class="note">${tr('En option :','Optional:')}</p><ul>${n.options.map(o=>`<li>${o}</li>`).join('')}</ul>`:'')+(n.credit?`<p class="note">${n.credit}</p>`:'')
   +(n.sim==='devis'?`<h3 class="d" style="margin-top:18px">${tr('Essayez un devis automatique','Try an automatic quote')}</h3>${devisHTML()}`:n.sim?simHTML(n.sim):'');
  const ex=(EXEMPLES[n.id]||[]).map(k=>WK[k]).filter(Boolean);
