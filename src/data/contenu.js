@@ -84,7 +84,7 @@ export const WORKS=[
   {k:'metier-creation',name:'Clé de 15',url:'https://4dayvelopment.fr/exemples/creation',tag:'Atelier vélo',angle:'Horaires en direct, dépôt de vélo et tarifs clairs'},
   {k:'metier-page-ads',name:'Montagnon Chauffage',url:'https://4dayvelopment.fr/exemples/page-ads',tag:'Page Google Ads',angle:'Page de dépannage pensée pour transformer un clic en appel'},
   {k:'maquette-club',name:'Orbe',url:'https://maquettes.4dayvelopment.fr/orbe/',tag:'Club de sport',angle:'Maquette proposée à un club de combat parisien : planning, coachs, cours d\'essai. Nom changé.'},
-  {k:'nakama-apercu',name:'Nakama, aperçu',url:'https://nakama-apercu.vercel.app/',tag:'Maquette, sportifs et coachs',angle:'Aperçu de la plateforme Nakama : trouver un coach près de chez soi, réserver et suivre ses séances'}]},
+  {k:'nakama',name:'Nakama, aperçu',url:'https://nakama-apercu.vercel.app/',tag:'Maquette, sportifs et coachs',angle:'Aperçu de la plateforme Nakama : trouver un coach près de chez soi, réserver et suivre ses séances'}]},
  {cat:'Publicité',items:[
   {k:'nexity',name:'Nexity',tag:'2022 à 2024',angle:'Assistant chef de projet SEA/SMA puis chef de projet digital. Campagnes nationales sur l\'immobilier neuf, sur Google, Meta, LinkedIn, TikTok, Snapchat et Pinterest.'}]},
  {cat:'Logiciels internes et devis automatiques',items:[{k:'devis-auto',name:'Du brief au devis PDF',tag:'Outil interne',angle:'Le guide de ce site pose les questions, le devis se remplit, un bouton sort le PDF. Exemple sur un brief fictif.'}]},
