@@ -53,6 +53,7 @@ export const CATS_EN={'Applications web et mobiles':'Web and mobile apps','Bouti
 export const WORKS_EN={
  'flaynn':['SaaS','Pre-diligence tool for business angels: what is verified, declared or inferred in a deal'],
  'nakama':['Platform','Behavior-based matching between athletes and coaches, with booking and tracking'],
+ 'nakama-apercu':['Mockup, athletes and coaches','Preview of the Nakama platform: find a coach near you, book and track your sessions','Nakama, preview'],
  'okeat':['Mobile app','Scan a product and the app tells you if it fits your allergies'],
  'secureats':['Website + app','Two-in-one fast food: showcase site and installable app'],
  'ozk-shop':['Shop','CBD shop in Paris 15th: full catalog, in-store pickup within 2 hours'],
