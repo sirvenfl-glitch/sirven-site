@@ -69,7 +69,8 @@ export const WORKS=[
   {k:'scory',name:'Scory',url:'https://scory.dev/',tag:'Portfolio',angle:'Portfolio immersif en 3D d\'un développeur créatif'},
   {k:'emoi-agency',name:'Emoi Agency',url:'https://emoi-agency.fr/',tag:'Agence digitale',angle:'Identité forte pour une agence en lancement'},
   {k:'inspi-officiel',name:'Inspi Officiel',url:'https://inspiofficiel.fr/',tag:'École de cinéma',angle:'Présence digitale qui reflète l\'univers créatif'},
-  {k:'secours-pare-brise',name:'Secours Pare-Brise',url:'https://www.secoursparebrise.fr/',tag:'Services auto',angle:'Site vitrine avec devis en ligne, pensé pour le référencement local'}]},
+  {k:'secours-pare-brise',name:'Secours Pare-Brise',url:'https://www.secoursparebrise.fr/',tag:'Services auto',angle:'Site vitrine avec devis en ligne, pensé pour le référencement local'},
+  {k:'amont-paris',name:'Amont Paris',url:'https://amont-paris.fr/',tag:'Chauffeur privé',img:'/musee/amont-paris.svg',angle:'Chauffeur privé à Paris en BMW i7 ou van : devis et réservation en ligne'}]},
  {cat:'Maquettes par métier',maquettes:true,items:[
   {k:'metier-restaurant',name:'La Craie',url:'https://4dayvelopment.fr/exemples/restaurant',tag:'Restaurant',angle:'Bistrot parisien : l\'ardoise du jour mise en avant, réservation en un clic'},
   {k:'metier-coiffeur',name:'Trois Fauteuils',url:'https://4dayvelopment.fr/exemples/coiffeur',tag:'Coiffeur et barbier',angle:'Chaque coiffeur avec ses dispos du jour, réservation directe'},
