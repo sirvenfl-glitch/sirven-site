@@ -274,7 +274,7 @@ header .logo{cursor:pointer}
 a.work:hover{transform:translateY(-4px)}
 .work img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .work div{padding:16px 18px 18px;display:grid;gap:4px}.work small{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
-.work b{font-size:18px}.work span{font-size:14px;line-height:1.45;color:var(--mut)}.work em{font-style:normal;font-size:13px;font-weight:600;margin-top:4px}
+.work blockquote{margin:8px 0 2px;padding:12px 14px;border-left:3px solid var(--acc);background:rgba(43,59,255,.06);border-radius:0 12px 12px 0}.work blockquote p{margin:0;font-size:14.5px;line-height:1.55}.work blockquote cite{display:block;margin-top:8px;font-size:12.5px;font-weight:700;font-style:normal;color:var(--acc)}.work b{font-size:18px}.work span{font-size:14px;line-height:1.45;color:var(--mut)}.work em{font-style:normal;font-size:13px;font-weight:600;margin-top:4px}
 .night .work{background:rgba(30,32,62,.94);border-color:rgba(255,255,255,.08)}
 .inside .wing{animation:board .6s var(--ease) backwards .3s}
 @media(min-width:1000px){.wing{margin-left:0}.works{grid-template-columns:repeat(2,1fr)}}
@@ -369,7 +369,7 @@ body.night{--bg:#15172E;--fg:#F1F0F8;--mut:#A3A5C2;--acc:#4A58F0;--card:rgba(30,
   {n.delai&&<p>{tr('Délai : ','Timeline: ')}{n.delai}.</p>}
  </article>)}
  <h2>{tr('Réalisations','Work')}</h2>
- <ul>{works.map(w=><li>{w.url?<a href={w.url} tabindex="-1">{w.name}</a>:w.name} ({w.cat}, {w.tag}) : {w.angle}</li>)}</ul>
+ <ul>{works.map(w=><li>{w.url?<a href={w.url} tabindex="-1">{w.name}</a>:w.name} ({w.cat}, {w.tag}) : {w.angle}{w.avis&&<blockquote lang="fr"><p>{w.avis}</p><cite>{w.avisCite}</cite></blockquote>}</li>)}</ul>
  <p>{!EN&&<><a href="/qui-je-suis" tabindex="-1">Qui je suis</a> · </>}<a href={L+'/contact'} tabindex="-1">{tr('Me contacter','Contact me')}</a> · <a href={tr('/mentions-legales','/en/legal-notice')} tabindex="-1">{tr('Mentions légales','Legal notice')}</a> · <a href="/confidentialite" hreflang="fr" tabindex="-1">{tr('Confidentialité','Privacy policy (in French)')}</a></p>
 </section>
 <main id="inside" aria-live="polite" tabindex="-1"></main>
@@ -964,7 +964,7 @@ async function envoyer(t){if(iaOff||busy)return;ch.innerHTML='';say(t,1);gtxt.va
  else if(a.type==='fourchette')setTimeout(()=>{closeGuide();openFourchette(a.id)},700);
  else if(a.type==='contact')setTimeout(()=>{location.href=CONTACT},900)}
 function openGuide(){document.body.classList.add('guide-open');if(!log.children.length)iaOff?start():ia();if(location.hash==='#guide')history.replaceState(null,'',inside?'#'+inside:location.pathname+location.search)}
-const card=w=>{const inner=`<img src="${w.img||`/musee/${w.k}.jpg`}" alt="${tr("Page d'accueil : ",'Home page: ')}${w.name}" loading="lazy" width="1280" height="800"><div><small>${w.tag}</small><b>${w.name}</b><span>${w.angle}</span>${w.url?`<em>${w.url.replace(/^https?:\/\/(www\.)?|\/$/g,'')} ↗</em>`:''}</div>`;
+const card=w=>{const inner=`<img src="${w.img||`/musee/${w.k}.jpg`}" alt="${tr("Page d'accueil : ",'Home page: ')}${w.name}" loading="lazy" width="1280" height="800"><div><small>${w.tag}</small><b>${w.name}</b><span>${w.angle}</span>${w.avis?`<blockquote lang="fr"><p>${w.avis}</p><cite>${w.avisCite}</cite></blockquote>`:''}${w.url?`<em>${w.url.replace(/^https?:\/\/(www\.)?|\/$/g,'')} ↗</em>`:''}</div>`;
   return w.url?`<a class="work" href="${w.url}" target="_blank" rel="noopener">${inner}</a>`:`<div class="work">${inner}</div>`};
 function renderMusee(n){
  document.getElementById('inside').innerHTML=`<div class="room-head"><div class="k">${ICON[n.id]} · ${n.price}</div><h2 class="d">${n.lieu}</h2><p>${tr('Des applications, une boutique, des sites sur mesure, des maquettes par métier et des outils internes. Cliquez sur une réalisation pour la voir en vrai.','Apps, shops, custom websites, mockups by trade and internal tools. Click a project to see it live.')}</p><div class="scroll">${tr('Faites défiler, la pièce tourne avec vous','Scroll, the room turns with you')}</div></div>
