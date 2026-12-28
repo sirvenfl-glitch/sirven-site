@@ -67,6 +67,7 @@ export const WORKS_EN={
  'emoi-agency':['Digital agency','A strong identity for an agency at launch'],
  'inspi-officiel':['Film school','A digital presence that reflects its creative world'],
  'secours-pare-brise':['Auto services','Showcase site with online quotes, built for local search'],
+ 'amont-paris':['Private chauffeur','Private chauffeur in Paris, BMW i7 or van: online quote and booking'],
  'metier-restaurant':['Restaurant','Parisian bistro: the daily chalkboard up front, booking in one click'],
  'metier-coiffeur':['Hair salon and barber',"Each stylist with today's openings, direct booking"],
  'metier-institut':['Nail salon','Try your polish color on screen before booking'],
